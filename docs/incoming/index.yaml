@@ -1,0 +1,9 @@
+# Входящие документы как получены. Не требования: канон — specs/.
+- path: docs/incoming/2026-12-04-chatgpt-brief.md
+  received: "2026-12-04"
+  source: владелец проекта (текст ТЗ, составленный ChatGPT)
+  status: distilled
+  distilled_into: [specs/offers.md, specs/runs.md, specs/evidence.md, specs/dashboard.md]
+  origin:
+    path: Pasted-text.txt
+    sha256: ebb14e467053840d9128f82f4b234c101ee9fe763d2b36981431e21d71b9d450
