@@ -210,7 +210,7 @@ def test_task_0004_expired_running_run_fails_with_timeout(tmp_path: Path) -> Non
 def test_task_0004_manual_empty_run_completes(tmp_path: Path) -> None:
     settings = Settings(database_path=tmp_path / "radar.db", schedule_enabled=False)
 
-    result = run_once(settings, TriggerKind.MANUAL, clock=lambda: AT, collectors=())
+    result = run_once(settings, TriggerKind.MANUAL, clock=lambda: AT, collectors=(), pages=())
 
     assert result.created is True
     assert result.state is RunState.SUCCEEDED

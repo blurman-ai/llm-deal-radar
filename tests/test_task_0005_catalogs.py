@@ -119,6 +119,7 @@ def test_task_0005_injected_429_fails_one_source_and_rest_stay_ok(tmp_path: Path
         settings,
         TriggerKind.MANUAL,
         fetcher=FixtureFetcher({openrouter_url: failure}),
+        pages=(),
     )
 
     assert result.state is RunState.PARTIAL
@@ -153,8 +154,8 @@ def test_task_0005_injected_429_fails_one_source_and_rest_stay_ok(tmp_path: Path
 def test_task_0005_second_identical_catalog_is_unchanged(tmp_path: Path) -> None:
     settings = Settings(database_path=tmp_path / "radar.db", schedule_enabled=False)
 
-    first = run_once(settings, TriggerKind.MANUAL, fetcher=FixtureFetcher())
-    second = run_once(settings, TriggerKind.MANUAL, fetcher=FixtureFetcher())
+    first = run_once(settings, TriggerKind.MANUAL, fetcher=FixtureFetcher(), pages=())
+    second = run_once(settings, TriggerKind.MANUAL, fetcher=FixtureFetcher(), pages=())
 
     assert first.state is RunState.SUCCEEDED
     assert second.state is RunState.SUCCEEDED
@@ -180,7 +181,7 @@ def test_task_0005_empty_catalog_is_parse_failure_not_success(tmp_path: Path) ->
             return super().fetch(url)
 
     settings = Settings(database_path=tmp_path / "radar.db", schedule_enabled=False)
-    result = run_once(settings, TriggerKind.MANUAL, fetcher=EmptyFetcher())
+    result = run_once(settings, TriggerKind.MANUAL, fetcher=EmptyFetcher(), pages=())
 
     assert result.state is RunState.PARTIAL
     connection = sqlite3.connect(settings.database_path)

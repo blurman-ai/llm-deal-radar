@@ -2,7 +2,7 @@ import sqlite3
 from dataclasses import dataclass
 from datetime import datetime
 
-from llm_deal_radar.domain import ChangeStatus
+from llm_deal_radar.domain import ChangeStatus, OfferType
 from llm_deal_radar.domain.catalogs import CatalogOffer
 from llm_deal_radar.storage.db import StorageError, immediate_transaction
 from llm_deal_radar.storage.records import format_time
@@ -46,6 +46,30 @@ def upsert_offer(
 ) -> OfferUpsert:
     if offer.offer_type is None:
         raise StorageError(OFFER_TYPE_REQUIRED)
+    return upsert_offer_by_key(
+        connection,
+        offer.offer_key,
+        offer.provider,
+        offer.model_id,
+        offer.product_name,
+        offer.offer_type,
+        offer.endpoint,
+        run_id,
+        at,
+    )
+
+
+def upsert_offer_by_key(
+    connection: sqlite3.Connection,
+    offer_key: str,
+    provider: str,
+    model_id: str,
+    product_name: str,
+    offer_type: "OfferType",
+    endpoint: str,
+    run_id: int,
+    at: datetime,
+) -> OfferUpsert:
     with immediate_transaction(connection) as transaction:
         transaction.execute(
             """
@@ -56,19 +80,19 @@ def upsert_offer(
             ON CONFLICT(offer_key) DO NOTHING
             """,
             (
-                offer.offer_key,
-                offer.provider,
-                offer.model_id,
-                offer.product_name,
-                offer.offer_type.value,
-                offer.endpoint,
+                offer_key,
+                provider,
+                model_id,
+                product_name,
+                offer_type.value,
+                endpoint,
                 run_id,
                 format_time(at),
             ),
         )
         row = transaction.execute(
             "SELECT id, first_seen_run_id FROM offers WHERE offer_key = ?",
-            (offer.offer_key,),
+            (offer_key,),
         ).fetchone()
     if row is None or not isinstance(row["id"], int):
         raise StorageError(OFFER_INSERT_WITHOUT_ID)

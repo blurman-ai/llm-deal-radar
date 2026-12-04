@@ -74,6 +74,7 @@ def run(settings: Settings, fetcher: MutableFetcher):
         TriggerKind.MANUAL,
         fetcher=fetcher,
         collectors=(collector(),),
+        pages=(),
     )
 
 

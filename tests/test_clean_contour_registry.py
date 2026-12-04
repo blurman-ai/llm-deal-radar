@@ -8,6 +8,7 @@ STATE_FIELD_REGISTRY = {
     "sources.state": "declared: SourceState and SOURCE_TRANSITIONS",
     "offer_snapshots.change_status": "not lifecycle: immutable snapshot verdict",
     "changes.change_status": "not lifecycle: immutable change event",
+    "assertions.state": "declared: AssertionState and ASSERTION_TRANSITIONS",
 }
 
 STATE_WRITE_GUARDS = {
@@ -17,6 +18,8 @@ STATE_WRITE_GUARDS = {
     "INSERT INTO source_checks": {"src/llm_deal_radar/pipeline/source_check.py"},
     "UPDATE sources": {"src/llm_deal_radar/pipeline/source_registry.py"},
     "INSERT INTO sources": {"src/llm_deal_radar/pipeline/source_registry.py"},
+    "UPDATE assertions": {"src/llm_deal_radar/pipeline/assertions.py"},
+    "INSERT INTO assertions": {"src/llm_deal_radar/pipeline/assertions.py"},
 }
 
 

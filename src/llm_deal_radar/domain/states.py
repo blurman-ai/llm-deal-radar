@@ -56,6 +56,17 @@ class FailureCode(StrEnum):
     RUN_ALREADY_ACTIVE = "run_already_active"
     INVALID_TRANSITION = "invalid_transition"
     INTERNAL_ERROR = "internal_error"
+    MODEL_NETWORK = "model_network"
+    MODEL_AUTH = "model_auth"
+    MODEL_NO_BALANCE = "model_no_balance"
+    MODEL_RATE_LIMITED = "model_rate_limited"
+    MODEL_BAD_JSON = "model_bad_json"
+    MODEL_EMPTY = "model_empty"
+    MODEL_ERROR = "model_error"
+    SEARCH_NETWORK = "search_network"
+    SEARCH_RATE_LIMITED = "search_rate_limited"
+    SEARCH_ERROR = "search_error"
+    FETCH_EMPTY_TEXT = "fetch_empty_text"
 
 
 RUN_TRANSITIONS: dict[RunState, frozenset[RunState]] = {

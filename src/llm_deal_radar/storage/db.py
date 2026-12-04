@@ -5,6 +5,7 @@ from enum import Enum
 from pathlib import Path
 
 from llm_deal_radar.domain import (
+    AssertionState,
     ChangeStatus,
     EvidenceKind,
     FailureCode,
@@ -166,6 +167,23 @@ def initialize_schema(connection: sqlite3.Connection) -> None:
             source_input_price REAL,
             source_output_price REAL,
             UNIQUE (offer_id, run_id, evidence_id)
+        );
+
+        CREATE TABLE IF NOT EXISTS assertions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            run_id INTEGER NOT NULL REFERENCES runs(id),
+            evidence_id INTEGER NOT NULL REFERENCES evidence(id),
+            source_check_id INTEGER REFERENCES source_checks(id),
+            offer_id INTEGER REFERENCES offers(id),
+            state TEXT NOT NULL {_check_in("state", AssertionState)},
+            provider TEXT NOT NULL,
+            product TEXT NOT NULL,
+            offer_type TEXT NOT NULL,
+            payload_json TEXT NOT NULL,
+            quote TEXT NOT NULL,
+            verdict TEXT,
+            created_at TEXT NOT NULL,
+            verified_at TEXT
         );
 
         CREATE TABLE IF NOT EXISTS changes (

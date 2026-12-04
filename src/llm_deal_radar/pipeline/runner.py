@@ -7,7 +7,14 @@ import structlog
 
 from llm_deal_radar.config import Settings
 from llm_deal_radar.domain import FailureCode, RunState, TriggerKind
+from llm_deal_radar.extraction.deepseek import DeepseekExtractor
 from llm_deal_radar.pipeline.catalogs import run_catalog_stage
+from llm_deal_radar.pipeline.pages import (
+    BudgetExceededError,
+    Extractor,
+    RunBudget,
+    run_pages_stage,
+)
 from llm_deal_radar.pipeline.run_state import (
     RunTransitionData,
     fail_expired_runs,
@@ -17,6 +24,7 @@ from llm_deal_radar.pipeline.run_state import (
 )
 from llm_deal_radar.sources.catalogs.registry import CATALOG_COLLECTORS, CatalogCollector
 from llm_deal_radar.sources.http import Fetcher
+from llm_deal_radar.sources.pages.registry import PRICING_PAGES, PricingPage
 from llm_deal_radar.storage.db import connect, initialize_schema
 
 Clock = Callable[[], datetime]
@@ -33,25 +41,60 @@ class RunOnceResult:
     state: RunState
 
 
+def build_extractor(settings: Settings) -> tuple[Extractor | None, str | None]:
+    if settings.deepseek_api_key is None:
+        return None, None
+    key = settings.deepseek_api_key.get_secret_value()
+    return DeepseekExtractor(key), key
+
+
 def execute_run(
     connection: sqlite3.Connection,
     run_id: int,
     clock: Clock = utc_now,
     fetcher: Fetcher | None = None,
     collectors: tuple[CatalogCollector, ...] = CATALOG_COLLECTORS,
+    extractor: Extractor | None = None,
+    api_key: str | None = None,
+    budget_limit_usd: float | None = None,
+    pages: "tuple[PricingPage, ...]" = PRICING_PAGES,
 ) -> RunState:
     logger = structlog.get_logger(__name__)
     transition_run(connection, run_id, RunState.RUNNING, RunTransitionData(at=clock()))
+    budget = RunBudget(budget_limit_usd if budget_limit_usd is not None else 0.50)
+    failed_sources = 0
     try:
-        summary = run_catalog_stage(
+        catalog_summary = run_catalog_stage(
             connection,
             run_id,
             clock(),
             fetcher=fetcher,
             collectors=collectors,
         )
-        final_state = RunState.PARTIAL if summary.failed_sources else RunState.SUCCEEDED
+        failed_sources += catalog_summary.failed_sources
+        pages_summary = run_pages_stage(
+            connection,
+            run_id,
+            clock(),
+            today=clock().date().isoformat(),
+            extractor=extractor,
+            api_key=api_key,
+            fetcher=fetcher,
+            budget=budget,
+            pages=pages,
+        )
+        failed_sources += pages_summary.failed
+        final_state = RunState.PARTIAL if failed_sources else RunState.SUCCEEDED
         transition_run(connection, run_id, final_state, RunTransitionData(at=clock()))
+    except BudgetExceededError:
+        logger.info("run_budget_exceeded", run_id=run_id, spent_usd=budget.spent_usd)
+        transition_run(
+            connection,
+            run_id,
+            RunState.FAILED,
+            RunTransitionData(at=clock(), failure_code=FailureCode.BUDGET_EXCEEDED),
+        )
+        return RunState.FAILED
     except Exception as exc:
         logger.exception("run_failed", run_id=run_id, failure_code=FailureCode.INTERNAL_ERROR.value)
         transition_run(
@@ -89,6 +132,7 @@ def run_once(
     clock: Clock = utc_now,
     fetcher: Fetcher | None = None,
     collectors: tuple[CatalogCollector, ...] = CATALOG_COLLECTORS,
+    pages: "tuple[PricingPage, ...]" = PRICING_PAGES,
 ) -> RunOnceResult:
     connection = connect(settings.database_path)
     try:
@@ -100,8 +144,19 @@ def run_once(
             clock(),
             timedelta(seconds=settings.run_timeout_seconds),
         )
+        extractor, api_key = build_extractor(settings)
         state = (
-            execute_run(connection, request.run_id, clock, fetcher, collectors)
+            execute_run(
+                connection,
+                request.run_id,
+                clock,
+                fetcher,
+                collectors,
+                extractor=extractor,
+                api_key=api_key,
+                budget_limit_usd=settings.run_budget_usd,
+                pages=pages,
+            )
             if request.created
             else None
         )

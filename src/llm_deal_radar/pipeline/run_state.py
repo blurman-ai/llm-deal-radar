@@ -164,6 +164,32 @@ def transition_run(
         )
 
 
+def record_run_usage(
+    connection: sqlite3.Connection,
+    run_id: int,
+    *,
+    input_tokens: int,
+    output_tokens: int,
+    cost_usd: float,
+) -> None:
+    """Стоимость и токены прогона накапливаются по мере работы этапов.
+
+    Перехода состояния здесь нет, но писатель тот же, что у прогона: счётчики
+    — часть записи прогона, снаружи их никто не меняет.
+    """
+    with immediate_transaction(connection) as transaction:
+        transaction.execute(
+            """
+            UPDATE runs
+            SET input_tokens = input_tokens + ?,
+                output_tokens = output_tokens + ?,
+                cost_usd = cost_usd + ?
+            WHERE id = ?
+            """,
+            (input_tokens, output_tokens, cost_usd, run_id),
+        )
+
+
 def fail_expired_runs(connection: sqlite3.Connection, at: datetime) -> tuple[int, ...]:
     rows = connection.execute(
         "SELECT id, deadline_at FROM runs WHERE state = ?",
