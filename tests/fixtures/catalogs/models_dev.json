@@ -1,0 +1,24 @@
+{
+  "acme": {
+    "id": "acme",
+    "name": "Acme Cloud",
+    "models": {
+      "coder-zero": {
+        "id": "coder-zero",
+        "name": "Coder Zero",
+        "tool_call": true,
+        "reasoning": true,
+        "limit": {"context": 100000, "output": 8000},
+        "cost": {"input": 0, "output": 0}
+      },
+      "writer-paid": {
+        "id": "writer-paid",
+        "name": "Writer Paid",
+        "tool_call": false,
+        "reasoning": false,
+        "limit": {"context": 32000, "output": 4000},
+        "cost": {"input": 0.25, "output": 1.5}
+      }
+    }
+  }
+}

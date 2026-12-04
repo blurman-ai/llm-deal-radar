@@ -160,7 +160,12 @@ def initialize_schema(connection: sqlite3.Connection) -> None:
             change_status TEXT NOT NULL {_check_in("change_status", ChangeStatus)},
             payload_json TEXT NOT NULL,
             checked_at TEXT NOT NULL,
-            UNIQUE (offer_id, run_id)
+            input_price_usd_per_million REAL,
+            output_price_usd_per_million REAL,
+            source_price_unit TEXT,
+            source_input_price REAL,
+            source_output_price REAL,
+            UNIQUE (offer_id, run_id, evidence_id)
         );
 
         CREATE TABLE IF NOT EXISTS changes (

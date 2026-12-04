@@ -21,6 +21,7 @@ class SourceCheckTransitionData:
     failure_code: FailureCode | None = None
     http_status: int | None = None
     evidence_id: int | None = None
+    retry_count: int = 0
 
 
 def create_source_check(
@@ -78,7 +79,8 @@ def transition_source_check(
                 finished_at = ?,
                 failure_code = ?,
                 http_status = ?,
-                evidence_id = ?
+                evidence_id = ?,
+                retry_count = ?
             WHERE id = ?
             """,
             (
@@ -88,6 +90,7 @@ def transition_source_check(
                 None if data.failure_code is None else data.failure_code.value,
                 data.http_status,
                 data.evidence_id,
+                data.retry_count,
                 check_id,
             ),
         )

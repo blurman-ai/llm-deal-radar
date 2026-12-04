@@ -1,3 +1,4 @@
+from llm_deal_radar.domain.catalogs import CatalogOffer, CatalogParseResult
 from llm_deal_radar.domain.offers import ChangeStatus, Confidence, OfferType
 from llm_deal_radar.domain.states import (
     ASSERTION_TRANSITIONS,
@@ -23,6 +24,8 @@ __all__ = [
     "SOURCE_CHECK_TRANSITIONS",
     "SOURCE_TRANSITIONS",
     "AssertionState",
+    "CatalogOffer",
+    "CatalogParseResult",
     "ChangeStatus",
     "Confidence",
     "EvidenceKind",

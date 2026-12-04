@@ -7,6 +7,7 @@ import structlog
 
 from llm_deal_radar.config import Settings
 from llm_deal_radar.domain import FailureCode, RunState, TriggerKind
+from llm_deal_radar.pipeline.catalogs import run_catalog_stage
 from llm_deal_radar.pipeline.run_state import (
     RunTransitionData,
     fail_expired_runs,
@@ -14,6 +15,8 @@ from llm_deal_radar.pipeline.run_state import (
     request_run,
     transition_run,
 )
+from llm_deal_radar.sources.catalogs.registry import CATALOG_COLLECTORS, CatalogCollector
+from llm_deal_radar.sources.http import Fetcher
 from llm_deal_radar.storage.db import connect, initialize_schema
 
 Clock = Callable[[], datetime]
@@ -30,11 +33,24 @@ class RunOnceResult:
     state: RunState
 
 
-def execute_run(connection: sqlite3.Connection, run_id: int, clock: Clock = utc_now) -> RunState:
+def execute_run(
+    connection: sqlite3.Connection,
+    run_id: int,
+    clock: Clock = utc_now,
+    fetcher: Fetcher | None = None,
+    collectors: tuple[CatalogCollector, ...] = CATALOG_COLLECTORS,
+) -> RunState:
     logger = structlog.get_logger(__name__)
     transition_run(connection, run_id, RunState.RUNNING, RunTransitionData(at=clock()))
     try:
-        final_state = RunState.SUCCEEDED
+        summary = run_catalog_stage(
+            connection,
+            run_id,
+            clock(),
+            fetcher=fetcher,
+            collectors=collectors,
+        )
+        final_state = RunState.PARTIAL if summary.failed_sources else RunState.SUCCEEDED
         transition_run(connection, run_id, final_state, RunTransitionData(at=clock()))
     except Exception as exc:
         logger.exception("run_failed", run_id=run_id, failure_code=FailureCode.INTERNAL_ERROR.value)
@@ -71,6 +87,8 @@ def run_once(
     settings: Settings,
     trigger_kind: TriggerKind,
     clock: Clock = utc_now,
+    fetcher: Fetcher | None = None,
+    collectors: tuple[CatalogCollector, ...] = CATALOG_COLLECTORS,
 ) -> RunOnceResult:
     connection = connect(settings.database_path)
     try:
@@ -82,7 +100,11 @@ def run_once(
             clock(),
             timedelta(seconds=settings.run_timeout_seconds),
         )
-        state = execute_run(connection, request.run_id, clock) if request.created else None
+        state = (
+            execute_run(connection, request.run_id, clock, fetcher, collectors)
+            if request.created
+            else None
+        )
         if state is None:
             state = fetch_run(connection, request.run_id).state
         return RunOnceResult(run_id=request.run_id, created=request.created, state=state)

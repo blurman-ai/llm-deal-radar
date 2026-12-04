@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "id": "acme/free-coder:free",
+      "canonical_slug": "acme/free-coder",
+      "name": "Acme Free Coder",
+      "context_length": 128000,
+      "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]},
+      "pricing": {"prompt": "0", "completion": "0"},
+      "supported_parameters": ["tools", "reasoning", "temperature"]
+    },
+    {
+      "id": "acme/paid-coder",
+      "canonical_slug": "acme/paid-coder",
+      "name": "Acme Paid Coder",
+      "context_length": 64000,
+      "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]},
+      "pricing": {"prompt": "0.0000002", "completion": "0.000001"},
+      "supported_parameters": ["tools"]
+    }
+  ]
+}
