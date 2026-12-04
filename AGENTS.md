@@ -16,7 +16,11 @@ Cursor читают его нативно, Claude Code подхватывает 
 Замысел — [specs/](specs/README.md), исходное ТЗ как получено —
 [docs/incoming/](docs/incoming/), устройство — [docs/architecture.md](docs/architecture.md).
 
-**Состояние на 04.12.2026:** кода нет, есть спеки, архитектура и задачи.
+**Состояние на 05.12.2026:** каркас, модель данных, коллекторы каталогов и
+статусы изменения готовы (task-0003…0006), спайк обнаружения закрыт (task-0002):
+поиск и загрузка страниц — Search и Fetch API DeepSeek тем же ключом, что и
+извлечение. Дальше — task-0007…0010: тарифные страницы, обнаружение, выгодность,
+дашборд.
 
 ## Первое действие в незнакомом клоне
 
@@ -52,7 +56,7 @@ Cursor читают его нативно, Claude Code подхватывает 
 |---|---|
 | понять систему целиком | [specs/README.md](specs/README.md), затем [docs/architecture.md](docs/architecture.md) |
 | какая задача следующая | [docs/tasks/INDEX.md](docs/tasks/INDEX.md) |
-| запустить локально | появится в task-0003 |
+| запустить локально | «Команды» ниже, `.env` по образцу `.env.example` |
 | что уже пробовали и на чём споткнулись | [docs/journal/JOURNAL.md](docs/journal/JOURNAL.md), [docs/journal/INSIGHTS.md](docs/journal/INSIGHTS.md) |
 | что за задача, что мы про неё поняли, заводили ли уже похожую | [docs/tasks/](docs/tasks/) — обычным `grep` |
 | что здесь настроено | `.agents/bin/doctor.sh` |
@@ -60,12 +64,20 @@ Cursor читают его нативно, Claude Code подхватывает 
 ## Команды
 
 ```bash
-uv run ruff check
-uv run ruff format --check
-uv run mypy
-uv run pytest
-uv run lint-imports
+uv sync                                              # окружение и зависимости
+uv run ruff check                                    # линт
+uv run mypy                                          # типы, strict
+uv run lint-imports                                  # границы слоёв
+uv run pytest --cov=llm_deal_radar                   # тесты и покрытие
+uv run python -m llm_deal_radar.pipeline             # пустой прогон, --trigger schedule для таймера
+uv run uvicorn llm_deal_radar.main:app --port 8000   # сервис, нужен DEEPSEEK_API_KEY
 ```
+
+## Гейт
+
+Локально — команды выше; в CI — `.github/workflows/ci.yml` на self-hosted
+раннере `hostvds-xr2` (метки `self-hosted, Linux, X64`, переменная репозитория
+`CI_RUNNER`). Хостинг GitHub запрещён: минуты оплачивает CEO.
 
 ## Что стоит знать до того, как трогать код
 

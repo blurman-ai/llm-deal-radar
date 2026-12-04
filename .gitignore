@@ -22,7 +22,17 @@ CLAUDE.local.md
 # в `.agents/modules`. Замер 13.09.2026 — там же, неотслеживаемым.
 .agents/modules/**/__pycache__/
 
-# Python и локальный контур сервиса
+# --- проектные строки ---
+# Ключи и локальные настройки: только на машине, не в истории.
+.env
+.env.*
+!.env.example
+# Спайк task-0002: текст страниц — производное от URL и перекачивается прогоном;
+# в истории остаются run.json и REPORT.md. Логи и кэш не нужны вовсе.
+spikes/discovery/runs/*/pages/
+spikes/discovery/runs/logs/
+spikes/discovery/**/__pycache__/
+# Сервис: окружение uv, кэши приборов, данные прогонов.
 .venv/
 __pycache__/
 .pytest_cache/
@@ -30,7 +40,7 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
-data/
-.env
-uv.lock.tmp
+var/
+# кэш serena и старый путь данных
 .serena/
+data/

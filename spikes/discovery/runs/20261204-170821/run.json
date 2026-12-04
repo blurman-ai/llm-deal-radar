@@ -1,0 +1,3895 @@
+{
+  "run_id": "20261204-170821",
+  "started": "2026-12-04T17:11:29",
+  "elapsed_sec": 188.0,
+  "model": "deepseek-flash",
+  "peak_pricing": false,
+  "cost_usd": 0.02431,
+  "usage": {
+    "input": 115309,
+    "output": 22007,
+    "reasoning": 0,
+    "input_cache_hit": 42112,
+    "input_cache_miss": 73197
+  },
+  "queries": [
+    {
+      "query": "free unlimited tokens coding agent",
+      "source": "general",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "LLM API free tier credits",
+      "source": "general",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "coding agent unlimited plan promo",
+      "source": "general",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "free LLM API no credit card",
+      "source": "general",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "LLM API price cut discount",
+      "source": "general",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "free tokens developer promo",
+      "source": "general",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "DeepSeek free",
+      "source": "grid:DeepSeek",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "DeepSeek coding plan",
+      "source": "grid:DeepSeek",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "GLM unlimited",
+      "source": "grid:GLM",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "GLM % off",
+      "source": "grid:GLM",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Kimi promo",
+      "source": "grid:Kimi",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Kimi free",
+      "source": "grid:Kimi",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "MiniMax free until",
+      "source": "grid:MiniMax",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Qwen credits",
+      "source": "grid:Qwen",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Qwen price cut",
+      "source": "grid:Qwen",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "SWE coding plan",
+      "source": "grid:SWE",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "SWE off-peak",
+      "source": "grid:SWE",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Devin price cut",
+      "source": "grid:Devin",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Devin unlimited",
+      "source": "grid:Devin",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Cursor discount",
+      "source": "grid:Cursor",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Cursor credits",
+      "source": "grid:Cursor",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "OpenCode % off",
+      "source": "grid:OpenCode",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "OpenCode discount",
+      "source": "grid:OpenCode",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "OpenRouter off-peak",
+      "source": "grid:OpenRouter",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "OpenRouter unlimited tokens",
+      "source": "grid:OpenRouter",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "NVIDIA NIM unlimited tokens",
+      "source": "grid:NVIDIA NIM",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "NVIDIA NIM promo",
+      "source": "grid:NVIDIA NIM",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Groq free",
+      "source": "grid:Groq",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Groq coding plan",
+      "source": "grid:Groq",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Google AI Studio unlimited",
+      "source": "grid:Google AI Studio",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Google AI Studio % off",
+      "source": "grid:Google AI Studio",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Mistral promo",
+      "source": "grid:Mistral",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Mistral free",
+      "source": "grid:Mistral",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "SambaNova free until",
+      "source": "grid:SambaNova",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Cerebras credits",
+      "source": "grid:Cerebras",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Cerebras price cut",
+      "source": "grid:Cerebras",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Cloudflare Workers AI coding plan",
+      "source": "grid:Cloudflare Workers AI",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Cloudflare Workers AI off-peak",
+      "source": "grid:Cloudflare Workers AI",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Kilo price cut",
+      "source": "grid:Kilo",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Kilo unlimited",
+      "source": "grid:Kilo",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Cline discount",
+      "source": "grid:Cline",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Cline credits",
+      "source": "grid:Cline",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Codex % off",
+      "source": "grid:Codex",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Codex discount",
+      "source": "grid:Codex",
+      "results": 0,
+      "error": null
+    }
+  ],
+  "counts": {
+    "queries": 44,
+    "query_errors": 0,
+    "candidates": 400,
+    "fetched": 27,
+    "model_calls": 27,
+    "verified_offers": 175,
+    "unverified_offers": 44
+  },
+  "candidates": [
+    {
+      "url": "https://openrouter.ai/collections/discounted-models",
+      "title": "Discounted AI Model Prices: Current Provider Deals | OpenRouter",
+      "snippet": "Favicon for z-ai · Z.ai: GLM 5GLM 5. 40% off. 39.1B tokens. Roleplay (#33) · GLM-5 is Z.ai's flagship open-source foundation model engineered for complex ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "GLM % off",
+      "state": "verified",
+      "code": null,
+      "sha256": "e9a7ac79482aed322606afa3960507ce8688cb4bd96cbbf7238a6ca4398b5aac",
+      "text_chars": 20037,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Upstage",
+          "offer_type": "discount",
+          "models": [
+            "Solar Mini 4.5"
+          ],
+          "price": "$0.01/M input tokens, $0.04/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates; promotions start and end without notice.",
+          "quote": "Solar Mini 4.5\n90% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "DeepSeek",
+          "offer_type": "discount",
+          "models": [
+            "DeepSeek V4.1 Flash"
+          ],
+          "price": "$0.0501/M input tokens, $0.2004/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates; promotions start and end without notice.",
+          "quote": "DeepSeek V4.1 Flash\n83% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Upstage",
+          "offer_type": "discount",
+          "models": [
+            "Solar Pro 4 Contributor"
+          ],
+          "price": "$0.09/M input tokens, $0.36/M output tokens",
+          "ends_at": null,
+          "conditions": "Lower rate in exchange for allowing Upstage to use interaction data to improve its models; prompts and completions may be used for training.",
+          "quote": "Solar Pro 4 Contributor\n70% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "inclusionAI",
+          "offer_type": "discount",
+          "models": [
+            "Ling 3.0 Flash"
+          ],
+          "price": "$0.021/M input tokens, $0.063/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Ling 3.0 Flash\n65% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "DeepSeek",
+          "offer_type": "discount",
+          "models": [
+            "DeepSeek V4 Flash Vision Exp"
+          ],
+          "price": "$0.2156/M input tokens, $0.6468/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "DeepSeek V4 Flash Vision Exp\n51% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cloudflare",
+          "offer_type": "discount",
+          "models": [
+            "Clef Flash"
+          ],
+          "price": "$0.019/M input tokens, $0/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Clef Flash\n50% off",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "Google",
+          "offer_type": "discount",
+          "models": [
+            "Gemini 3.7 Flash"
+          ],
+          "price": "$0.75/M input tokens, $3.75/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Gemini 3.7 Flash\n50% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Google",
+          "offer_type": "discount",
+          "models": [
+            "Gemini 3.7 Flash (batch)"
+          ],
+          "price": "$0.375/M input tokens, $1.875/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Gemini 3.7 Flash (batch)\n50% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Google",
+          "offer_type": "discount",
+          "models": [
+            "Gemini 3.8 Flash"
+          ],
+          "price": "$0.75/M input tokens, $3.75/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Gemini 3.8 Flash\n50% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Google",
+          "offer_type": "discount",
+          "models": [
+            "Gemini 3.8 Flash (batch)"
+          ],
+          "price": "$0.375/M input tokens, $1.875/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Gemini 3.8 Flash (batch)\n50% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Nace.AI",
+          "offer_type": "discount",
+          "models": [
+            "Drex Max"
+          ],
+          "price": "$0.06/M input tokens, $0/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Drex Max\n50% off",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "Nace.AI",
+          "offer_type": "discount",
+          "models": [
+            "Drex Max Finance"
+          ],
+          "price": "$0.06/M input tokens, $0/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Drex Max Finance\n50% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Tencent",
+          "offer_type": "discount",
+          "models": [
+            "Hy4"
+          ],
+          "price": "$0.417/M input tokens, $1.251/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Hy4\n50% off",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "Upstage",
+          "offer_type": "discount",
+          "models": [
+            "Solar Decide"
+          ],
+          "price": "$0.05/M input tokens, $0/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Solar Decide\n50% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Upstage",
+          "offer_type": "discount",
+          "models": [
+            "Solar Decide Flash"
+          ],
+          "price": "$0.05/M input tokens, $0/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Solar Decide Flash\n50% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Upstage",
+          "offer_type": "discount",
+          "models": [
+            "Solar Pro 4"
+          ],
+          "price": "$0.15/M input tokens, $0.60/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Solar Pro 4\n50% off",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "Xiaomi",
+          "offer_type": "discount",
+          "models": [
+            "MiMo-V2.6-Flash-MOPD"
+          ],
+          "price": "$0.25/M input tokens, $0.50/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "MiMo-V2.6-Flash-MOPD\n50% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Alibaba",
+          "offer_type": "discount",
+          "models": [
+            "Wan 3.0"
+          ],
+          "price": "from $0.03/second",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Wan 3.0\n40% off",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "Z.ai",
+          "offer_type": "discount",
+          "models": [
+            "GLM 5"
+          ],
+          "price": "$0.60/M input tokens, $1.92/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "GLM 5\n40% off",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "Alibaba",
+          "offer_type": "discount",
+          "models": [
+            "Wan 3.0 Prime"
+          ],
+          "price": "from $0.0476/second",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Wan 3.0 Prime\n30% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "RadixArk",
+          "offer_type": "discount",
+          "models": [
+            "DaisyRose 27B"
+          ],
+          "price": "$0.15/M input tokens, $1.875/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "DaisyRose 27B\n25% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Mistral",
+          "offer_type": "discount",
+          "models": [
+            "Mistral Nemo"
+          ],
+          "price": "$0.01748/M input tokens, $0.0228/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Mistral Nemo\n24% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cloudflare",
+          "offer_type": "discount",
+          "models": [
+            "Clef"
+          ],
+          "price": "$0.192/M input tokens, $0/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Clef\n20% off",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "ScaleDown",
+          "offer_type": "discount",
+          "models": [
+            "Classify-1"
+          ],
+          "price": "$0.04/M input tokens, $0/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Classify-1\n20% off",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "ScaleDown",
+          "offer_type": "discount",
+          "models": [
+            "Extract"
+          ],
+          "price": "$0.04/M input tokens, $0/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Extract\n20% off",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "ScaleDown",
+          "offer_type": "discount",
+          "models": [
+            "Summarize"
+          ],
+          "price": "$0.04/M input tokens, $0/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Summarize\n20% off",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "DeepSeek",
+          "offer_type": "discount",
+          "models": [
+            "DeepSeek V3"
+          ],
+          "price": "$0.2574/M input tokens, $1.029/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "DeepSeek V3\n10% off",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "Xiaomi",
+          "offer_type": "discount",
+          "models": [
+            "MiMo-V2.6-Pro"
+          ],
+          "price": "$0.387/M input tokens, $0.783/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "MiMo-V2.6-Pro\n10% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Qwen",
+          "offer_type": "discount",
+          "models": [
+            "Qwen4 Max"
+          ],
+          "price": "$1.425/M input tokens, $4.275/M output tokens",
+          "ends_at": null,
+          "conditions": "Promotional discount on cheapest provider; prices shown are discounted rates.",
+          "quote": "Qwen4 Max\n5% off",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        }
+      ]
+    },
+    {
+      "url": "https://www.kimi.com/en/help/kimi-api/api-free-trial",
+      "title": "Kimi API Free Trial Credit Guide - Kimi Help Center",
+      "snippet": "Voucher Grant Rules · Eligible users: New users who register with a mainland China mobile number. · Voucher amount: An RMB 15 voucher is granted upon ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Kimi free",
+      "state": "verified",
+      "code": null,
+      "sha256": "ee2ca387706eecf32163a4447a8014dadc1f5e6c6e23950e2fc13909fbaef327",
+      "text_chars": 3101,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Kimi",
+          "offer_type": "credits",
+          "models": [],
+          "price": "RMB 15",
+          "ends_at": null,
+          "conditions": "New users who register with a mainland China mobile number; voucher valid for 3 months from issuance",
+          "quote": "Kimi API provides newly registered users with free trial credit, so you can fully experience the platform before you start using it formally.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://www.cerebras.ai/inference",
+      "title": "Fastest AI Inference Cloud and API - Cerebras",
+      "snippet": "Straightforward Pricing · Free Trial. Get started with $5 in free credit after creating an account. Prototype prompts, agents, and real-time apps before you ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Cerebras credits",
+      "state": "verified",
+      "code": null,
+      "sha256": "22844b6fdce6c7c8ed8e61b12010fbabc2765eea2a58798d2b86fb3e1dedda07",
+      "text_chars": 14287,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Cerebras",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$5",
+          "ends_at": null,
+          "conditions": "after creating an account",
+          "quote": "Get started with $5 in free credit after creating an account.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cerebras",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free tier with lower rate limits than Developer",
+          "quote": "get 10x higher rate limits than Free",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cerebras",
+          "offer_type": "price_cut",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "compared to GPU clouds",
+          "quote": "Slash AI infrastructure costs compared to GPU clouds while achieving up to 30x faster inference.",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "title": "Pricing · Cloudflare Workers AI docs",
+      "snippet": "Nov 18, 2026 ... Workers AI is included in both the Free and Paid Workers plans and is priced at $0.011 per 1,000 Neurons. Our free allocation allows anyone ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Cloudflare Workers AI coding plan",
+      "state": "verified",
+      "code": null,
+      "sha256": "bb80f14696b95b4267b4ebf1f19dc281b4b1d3e2d3e3278f79ad05861b85066f",
+      "text_chars": 16079,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Cloudflare Workers AI",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "10,000 Neurons per day at no charge; limits reset daily at 00:00 UTC; some models require a paid billing method",
+          "quote": "Our free allocation allows anyone to use a total of\n10,000 Neurons per day at no charge",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cloudflare Workers AI",
+          "offer_type": "promo",
+          "models": [
+            "@cf/cloudflare/clairic"
+          ],
+          "price": "$0.100 per M input tokens (9091 neurons)",
+          "ends_at": "2026-12-01",
+          "conditions": "Launch promo 58% off; from December 1, 2026 price becomes $0.240 per M input tokens (21818 neurons)",
+          "quote": "Launch promo: Clairic 58% off",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/mnfst/awesome-free-llm-apis",
+      "title": "GitHub - mnfst/awesome-free-llm-apis",
+      "snippet": "LLM APIs with permanent free tiers for text inference. Most providers ... Free \"Trial\" API key, no credit card. 1,000 API calls/month. Non-commercial ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "LLM API free tier credits",
+      "state": "verified",
+      "code": null,
+      "sha256": "7f52a20332cfee9f63600b7b226502b08e109fbd4b5686ac046b9659fed2090c",
+      "text_chars": 20880,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Aion Labs",
+          "offer_type": "free_tier",
+          "models": [
+            "aion-labs/aion-2.0",
+            "aion-labs/aion-rp-llama-3.1-8b",
+            "aion-labs/aion-3.0",
+            "aion-labs/aion-3.0-mini"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "API access requires verifying a payment card, which is never charged. 15 RPM, 20K tokens/day.",
+          "quote": "Permanent free tier. API access requires verifying a payment card, which is never charged. 15 RPM, 20K tokens/day.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cohere",
+          "offer_type": "free_tier",
+          "models": [
+            "Command A+ (218B)",
+            "Command A (111B)",
+            "Command R+",
+            "Command R",
+            "Command R7B",
+            "Command A Reasoning",
+            "Command A Translate",
+            "Command A Vision",
+            "Command R7B Arabic",
+            "Aya Expanse 32B",
+            "Aya Vision 32B"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No credit card. 1,000 API calls/month. Non-commercial use only.",
+          "quote": "Free \"Trial\" API key, no credit card. 1,000 API calls/month. Non-commercial use only.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Google Gemini",
+          "offer_type": "free_tier",
+          "models": [
+            "Gemini 3.8 Flash",
+            "Gemini 3.6 Flash",
+            "Gemini 3.5 Flash-Lite",
+            "Gemini 3.1 Flash-Lite",
+            "Gemini 2.5 Flash",
+            "Gemini 2.5 Flash-Lite",
+            "Gemma 4 31B",
+            "Gemma 4 26B A4B"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No credit card. Free-tier prompts may be used by Google to improve products.",
+          "quote": "Free tier, no credit card. Free-tier prompts may be used by Google to improve products.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Z AI (Zhipu AI)",
+          "offer_type": "free_tier",
+          "models": [
+            "GLM-4.7-Flash",
+            "GLM-4.5-Flash (retirement announced)",
+            "GLM-4.6V-Flash"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No credit card required.",
+          "quote": "Permanent free models, no credit card required.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "AxForge",
+          "offer_type": "free_tier",
+          "models": [
+            "qwen3.8-27b",
+            "qwen3.8-flash-next",
+            "glm-5.3-flash",
+            "mimo-v2.6-flash"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "3M tokens every 30 days, shared across models, after a card check (nothing charged).",
+          "quote": "Permanent free tier: 3M tokens every 30 days, shared across models, after a card check (nothing charged).",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cloudflare Workers AI",
+          "offer_type": "free_tier",
+          "models": [
+            "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "@cf/meta/llama-4-scout-17b-16e-instruct",
+            "@cf/openai/gpt-oss-120b",
+            "@cf/google/gemma-4-26b-a4b-it",
+            "@cf/zai-org/glm-4.7-flash",
+            "@cf/mistralai/mistral-small-3.1-24b-instruct"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "10,000 Neurons/day free, no credit card required. 60+ models available on the free tier.",
+          "quote": "10,000 Neurons/day free, no credit card required. 60+ models available on the free tier.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Gonka Broker",
+          "offer_type": "free_tier",
+          "models": [
+            "MiniMaxAI/MiniMax-M2.7",
+            "deepseek-ai/DeepSeek-V4-Flash-0731",
+            "zai-org/GLM-5.3-Flash",
+            "BAAI/bge-m3"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No credit card required; phone verification required. ~1M tokens/month (shared, varies by model), resets monthly.",
+          "quote": "Permanent free tier, no credit card required; phone verification required. ~1M tokens/month (shared, varies by model), resets monthly.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Groq",
+          "offer_type": "free_tier",
+          "models": [
+            "openai/gpt-oss-120b",
+            "openai/gpt-oss-20b",
+            "qwen/qwen3.8-27b"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No credit card. 30 RPM, 1,000 RPD, 8,000 TPM, 200,000 TPD.",
+          "quote": "Free tier, no credit card. Ultra-fast LPU inference.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Kilo Code",
+          "offer_type": "free_tier",
+          "models": [
+            "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+            "openrouter/free",
+            "nvidia/nemotron-3.5-lightning:free",
+            "kilo-auto/free",
+            "nvidia/nemotron-3.5-super-vl:free",
+            "stealth/glyph-cluster"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No credit card and no API key required. 200 req/hr.",
+          "quote": "Free models with no credit card and no API key required.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "LLM7.io",
+          "offer_type": "free_api",
+          "models": [
+            "gpt-oss:20b",
+            "codestral-latest"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No key and no account. LLM7 no longer documents this free access or its limits, so it can end without notice.",
+          "quote": "API gateway whose\nturbo\nmodels answer with no key and no account.",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "ModelScope",
+          "offer_type": "free_tier",
+          "models": [
+            "Qwen/Qwen3.5-35B-A3B",
+            "Qwen/Qwen3.5-27B"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Requires Alibaba Cloud account binding + real-name verification. 2,000 RPD total; <=500 RPD/model.",
+          "quote": "Free API-Inference for registered users. Requires Alibaba Cloud account binding + real-name verification.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "NVIDIA NIM",
+          "offer_type": "free_tier",
+          "models": [
+            "nvidia/nemotron-3-ultra-550b-a55b"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free with NVIDIA Developer Program membership. 100+ models. Rate-limited per model.",
+          "quote": "Free with NVIDIA Developer Program membership. 100+ models. Rate-limited per model.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OpenRouter",
+          "offer_type": "free_tier",
+          "models": [
+            "google/gemma-4-26b-a4b-it:free",
+            "google/gemma-4-31b-it:free",
+            "nvidia/nemotron-3.5-lightning:free",
+            "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "recursive/flint-v1.0:free",
+            "nvidia/nemotron-3.5-super-vl:free",
+            "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "20 RPM, 50 RPD counted across all free models. Accounts that bought at least 10 credits get 1,000 requests per day.",
+          "quote": "17 free models (marked with\n:free\nsuffix). OpenAI SDK-compatible.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OVHcloud AI Endpoints",
+          "offer_type": "free_api",
+          "models": [
+            "Qwen3.5-397B-A17B",
+            "gpt-oss-120b",
+            "gpt-oss-20b",
+            "Meta-Llama-3_3-70B-Instruct",
+            "Qwen3.8-27B",
+            "Qwen3.6-27B",
+            "Qwen3.5-9B",
+            "Qwen2.5-VL-72B-Instruct",
+            "Mistral-Small-3.2-24B-Instruct"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No API key, no signup. 2 RPM per IP per model.",
+          "quote": "Free anonymous tier (no API key, no signup): 2 RPM per IP per model.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Runcrate",
+          "offer_type": "free_tier",
+          "models": [
+            "deepseek-ai/DeepSeek-V4.1-Flash",
+            "zai-org/GLM-5.3-Flash",
+            "zai-org/GLM-5.3",
+            "Qwen/Qwen3.8-Flash",
+            "openai/gpt-oss-120b"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "GitHub sign-in, no credit card required. One allowance per GitHub account at least 30 days old, limited per week (resets every Monday).",
+          "quote": "Free usage on five open models with a GitHub sign-in, no credit card required",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "SiliconFlow",
+          "offer_type": "free_tier",
+          "models": [
+            "tencent/Hunyuan-MT-7B",
+            "XingChenAGI/Xing4.0-29B"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No credit card required. Identity verification required.",
+          "quote": "Permanently free models, no credit card required. Identity verification required.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://aihubmix.com/models/free",
+      "title": "Free AI Models - 80 Free LLM & Image APIs - AIHubMix",
+      "snippet": "Call 80 genuinely free AI models — GPT, Gemini, GLM, Kimi, MiniMax and more — through one OpenAI-compatible API. No credit card required, 10 trial calls on ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "free LLM API no credit card",
+      "state": "verified",
+      "code": null,
+      "sha256": "0ca37ba43977ca8b071e703293f8c8b1cbf16fe5cdded76cd67e379d15f19327",
+      "text_chars": 13137,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "AIHubMix",
+          "offer_type": "free_tier",
+          "models": [
+            "agents-a1-free",
+            "coding-glm-4.6-free",
+            "coding-glm-4.7-free",
+            "coding-glm-5-free",
+            "coding-glm-5-turbo-free",
+            "coding-glm-5.1-free",
+            "coding-glm-5.2-free",
+            "coding-glm-5.3-flash-free",
+            "coding-glm-5.3-free",
+            "coding-glm-5.4-free",
+            "coding-kimi-k3-free",
+            "coding-minimax-m2-free",
+            "coding-minimax-m2.1-free",
+            "coding-minimax-m2.5-free",
+            "coding-minimax-m2.7-free",
+            "coding-minimax-m3-free",
+            "dots-3-note-preview-free",
+            "elephant-1-free",
+            "ernie-5.5-flash-preview-free",
+            "flint-latest-free",
+            "flint-v1.0-free",
+            "flint-v1.1-free",
+            "gemma-4-26b-a4b-it-free",
+            "gemma-4-31b-it-free",
+            "glm-4.7-flash-free",
+            "intern-s2-free",
+            "k2.6-code-preview-free",
+            "kimi-for-coding-free",
+            "lfm-2.5-2.6b-free",
+            "lfm-3-1.7b-free",
+            "mammoth-1-free",
+            "mimo-v2-flash-free",
+            "nemotron-3-nano-omni-30b-a3b-reasoning-free",
+            "nemotron-3-ultra-550b-a55b-free",
+            "nemotron-3.5-lightning-free",
+            "nemotron-3.5-super-vl-free",
+            "north-mini-code-free",
+            "particle-1-free",
+            "qwen3.6-plus-preview-free",
+            "span-01-lite-free",
+            "xiaomi-mimo-v2.6-flash-free",
+            "xiaomi-mimo-v2.6-pro-free",
+            "crouton-alpha-free",
+            "gemini-3-flash-preview-free",
+            "gemini-3.1-flash-image-preview-free",
+            "gemini-3.5-flash-lite-free",
+            "gemini-3.6-flash-free",
+            "gemini-3.7-flash-free",
+            "gemini-3.8-flash-free",
+            "gpt-4.1-free",
+            "gpt-4.1-mini-free",
+            "gpt-4.1-nano-free",
+            "gpt-4o-free",
+            "gpt-5.5-free",
+            "gpt-image-2-free",
+            "gpt-oss-20b-free",
+            "hy3-free",
+            "inkling-2-small-free",
+            "laguna-s-2.1-free",
+            "laguna-xs-2.1-free",
+            "ling-3.0-flash-free",
+            "ling-3.0-tiny-free",
+            "ling-3.2-flash-free",
+            "minimax-m2.7-free",
+            "nemotron-3-nano-30b-a3b-free",
+            "nemotron-3-super-120b-a12b-free",
+            "nemotron-3.5-content-safety-free",
+            "nemotron-nano-12b-v2-vl-free",
+            "nemotron-nano-9b-v2-free",
+            "qwen3.8-flash-free",
+            "qwen3.8-max-free",
+            "toolcall-free",
+            "union-alpha-free",
+            "wan3.0-video-free",
+            "wan3.0-video-prime-free",
+            "xiaomi-mimo-v2-omni-free",
+            "xiaomi-mimo-v2-pro-free",
+            "xiaomi-mimo-v2.5-free",
+            "xiaomi-mimo-v2.5-pro-free",
+            "xing4.0-29b-a4b-free"
+          ],
+          "price": "$0 /M input & output",
+          "ends_at": null,
+          "conditions": "Free models are for experimenting, learning and shipping without a bill — AIHubMix covers the inference cost for all 80 models on this page, and every model answers all three protocols: Chat Completions, Messages and Responses",
+          "quote": "Free models are for experimenting, learning and shipping without a bill — AIHubMix covers the inference cost for all 80 models on this page, and every model answers all three protocols: Chat Completions, Messages and Responses",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "AIHubMix",
+          "offer_type": "credits",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Every account starts with 10 trial calls, no credit card, and a $1 top-up switches you to permanent daily quotas.",
+          "quote": "Every account starts with 10 trial calls, no credit card",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "AIHubMix",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "After a one-time $1 top-up: 100 requests/day, 10 requests/min, 1M tokens/day, resets daily, shared across all free models.",
+          "quote": "Top up once — any amount from $1 — and every free model switches to daily quotas with no expiry, reset every day.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=WoT5NBtPYXM",
+      "title": "FREE Grok Premium 100% OFF + FREE Cursor Premium (Step-by ...",
+      "snippet": "Nov 10, 2026 ... ... promo code\" 3. Open the Grok link and log in with your X account 4. Link your Cursor account 5. Check Settings → Billing: discount applied ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Cursor discount",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://resourify.com/resources/mistral",
+      "title": "Mistral AI Deals – ~60% Student Discount + Free API - Resourify",
+      "snippet": "3 hours ago ... How to Claim this Deal. 1. Sign in or create an account at Mistral Studio. 2. Open API Keys and click Create new key. No credit card is required ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Mistral promo",
+      "state": "verified",
+      "code": null,
+      "sha256": "b9b5334bf3a14acaffd5cdc57442b2cc57bda4ef501574453513d3aa12a0ed9f",
+      "text_chars": 12134,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Mistral AI",
+          "offer_type": "discount",
+          "models": [
+            "Mistral Pro",
+            "Vibe",
+            "Le Chat"
+          ],
+          "price": "$5.99/month",
+          "ends_at": null,
+          "conditions": "Requires verified student (.edu) email or student ID and a valid payment method; recurring paid subscription.",
+          "quote": "Mistral Pro for Students â ~60% Off at $5.99/Month",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Mistral AI",
+          "offer_type": "discount",
+          "models": [
+            "Mistral Team"
+          ],
+          "price": "~$19.99/user/month (20% off annual billing)",
+          "ends_at": null,
+          "conditions": "Must subscribe to or upgrade to the Mistral Team plan and select annual rather than monthly billing; valid payment method required.",
+          "quote": "20% Off Mistral Team With Annual Billing",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Mistral AI",
+          "offer_type": "free_api",
+          "models": [
+            "Mistral API",
+            "Mistral Studio"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Requires a Mistral account; no credit card required; usage and rate limits apply; Free-mode data may be used for model training unless opted out.",
+          "quote": "Free Mistral API Access â No Credit Card Required",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://www.aipromonow.com/en/deals/cline",
+      "title": "Cline Free Models, Cline Pass Promo Codes & Credit Discounts",
+      "snippet": "With a Cline account, set the provider to Cline and pick the FREE-tagged Mimo V2.6 Flash (model ID cline-free/mimo-v2.6-flash). It is a rotating free promotion ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Cline discount",
+      "state": "verified",
+      "code": null,
+      "sha256": "8479246b77e0abad7ffcd14ec0d25c1bcbafcf4d727aed7cf1d4dd1d9eea6f5a",
+      "text_chars": 5819,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Cline",
+          "offer_type": "free_tier",
+          "models": [
+            "nvidia/nemotron-3.5-lightning-free"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Requires a Cline account; available in the IDE extension or CLI; rotating limited-time free promotion with a usage quota; not available through the Cline API.",
+          "quote": "Cline has added NVIDIA's open Nemotron 3.5 Lightning to its free model list. With a Cline account, pick nvidia/nemotron-3.5-lightning-free in the IDE extension or CLI.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cline",
+          "offer_type": "free_tier",
+          "models": [
+            "cline-free/mimo-v2.6-flash"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Requires a Cline account; set provider to Cline; available only in the IDE extension and CLI, not through the Cline API; rotating free promotion with a usage quota.",
+          "quote": "With a Cline account, set the provider to Cline and pick the FREE-tagged Mimo V2.6 Flash (model ID cline-free/mimo-v2.6-flash).",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cline",
+          "offer_type": "discount",
+          "models": [],
+          "price": "~$2.12 first month, then ~$10.60/month",
+          "ends_at": null,
+          "conditions": "Use official promo code at checkout; codes LUKE80 and CC80; usually once per account.",
+          "quote": "Cline Pass drops to about US$2.12 for the first month when you check out with an official promo code, then about US$10.60/month.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cline",
+          "offer_type": "free_tier",
+          "models": [
+            "cline-free/minimax-m3.1-flash"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Requires a Cline account; available in the IDE extension or CLI; rotating limited-time free promotion with a usage quota; not available through the Cline API.",
+          "quote": "With a Cline account, pick the FREE-tagged Minimax M3.1 Flash (model ID cline-free/minimax-m3.1-flash) in the IDE extension or CLI.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cline",
+          "offer_type": "free_tier",
+          "models": [
+            "cline-free/step-5-preview"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Requires a Cline account; set provider to Cline; available only in the IDE extension and CLI; rotating free promotion with a usage quota.",
+          "quote": "With a Cline account, set the provider to Cline and pick the FREE-tagged Step 5 Preview (model ID cline-free/step-5-preview).",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cline",
+          "offer_type": "free_tier",
+          "models": [
+            "cline-free/muse-spark-1.3-contributor"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Requires a Cline account; set provider to Cline; available only in the IDE extension and CLI; rotating free promotion with a usage quota.",
+          "quote": "With a Cline account, set the provider to Cline and pick the FREE-tagged Muse Spark 1.3 Contributor (model ID cline-free/muse-spark-1.3-contributor).",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://devin.ai/pricing",
+      "title": "Plans and Pricing - Devin",
+      "snippet": "The Free plan includes a light quota to code with agents, limited model availability, unlimited inline edits, and unlimited Tab completions. Company. Careers ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "coding agent unlimited plan promo",
+      "state": "verified",
+      "code": null,
+      "sha256": "63e0bacae649ef1bc4a9adb283684f7571d9f77d0464e8d64bd97ba9bbb8f027",
+      "text_chars": 4733,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Devin",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "Light quota to code with agents; limited model availability; unlimited inline edits; unlimited Tab completions",
+          "quote": "Free\n$0\nLight quota to code with agents",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Devin",
+          "offer_type": "subscription",
+          "models": [
+            "OpenAI",
+            "Claude",
+            "Gemini",
+            "SpaceXAI"
+          ],
+          "price": "$20 per month",
+          "ends_at": null,
+          "conditions": "Pro plan: full model availability, increased quotas including frontier models, free SWE model, access to cloud agents, purchase extra usage at API pricing, 2 concurrent sessions in Free mode",
+          "quote": "Pro\n$20\nper month\nFull model availability and cloud agents",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Devin",
+          "offer_type": "subscription",
+          "models": [],
+          "price": "$200 per month",
+          "ends_at": null,
+          "conditions": "Max plan: everything in Pro plus access to Devin Bots, significantly higher quotas, 4 concurrent sessions in Free mode",
+          "quote": "Max\n$200\nper month\nSignificantly higher quotas",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Devin",
+          "offer_type": "subscription",
+          "models": [],
+          "price": "$80 per month",
+          "ends_at": null,
+          "conditions": "Teams: flat $80/month for up to 100 members, shared on-demand credits, SAML/OIDC SSO, cost controls with 3 usage tiers, centralized billing",
+          "quote": "Teams is self-serve at a flat $80/month.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Devin",
+          "offer_type": "credits",
+          "models": [],
+          "price": "API pricing",
+          "ends_at": null,
+          "conditions": "On Pro and Max, after allowance is used up, on-demand credits consumed at API pricing; Teams admins can top up shared on-demand credits or enable auto-reload",
+          "quote": "On Pro and Max, once you use up your allowance you can keep working with on-demand credits, consumed at API pricing.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://www.nvidia.com/en-us/learn/ai-learning-essentials/",
+      "title": "AI Learning Essentials | NVIDIA",
+      "snippet": "Leverage the ready-to-use NVIDIA NIM™ AI blueprints and models for drug ... Bonus for attendees: Receive an exclusive 50% off exam discount code.",
+      "engine": "google cse",
+      "published": "",
+      "query": "NVIDIA NIM promo",
+      "state": "verified",
+      "code": null,
+      "sha256": "5f690ce347c4ca8c6d2172b1b63f844da7c0552fe2d25ac37d4473ab8a3923f1",
+      "text_chars": 29961,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "NVIDIA",
+          "offer_type": "discount",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Attendees of the NVIDIA Certification webinar (two sessions on November 19) receive an exclusive 50% off exam discount code.",
+          "quote": "Bonus for attendees: Receive an exclusive 50% off exam discount code.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "NVIDIA",
+          "offer_type": "free_tier",
+          "models": [
+            "NVIDIA Nemotron"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Experiment with NVIDIA-hosted foundation models in the browser without setting up infrastructure.",
+          "quote": "Experiment with NVIDIA-hosted foundation models, compare responses, and explore AI APIs without setting up infrastructure.",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "NVIDIA",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free, open source learning path for OpenUSD with fundamentals, exercises, glossary, notebooks, and certification prep.",
+          "quote": "Free, open source learning path with fundamentals, exercises, glossary, notebooks, and certification prep.",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.mistral.ai/admin/billing-usage/subscriptions",
+      "title": "Subscription - Mistral documentation",
+      "snippet": "Students and teachers can check whether they are eligible for a discount in the student and teacher discount article . Included monthly usage. Copy section ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Mistral promo",
+      "state": "extracted",
+      "code": null,
+      "sha256": "3f83a552ed580d5936d32247642778c2f919f4b93b7674a0e4d41611e436c670",
+      "text_chars": 5402,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
+      "title": "Usage and rate limits | Mistral documentation",
+      "snippet": "Your Mistral plan defines the included monthly usage and limits available to your Organization. Free mode includes a monthly allowance for trying Vibe and ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Mistral free",
+      "state": "extracted",
+      "code": null,
+      "sha256": "3fdccef9f53fddfdc7576b1e6685c6c85320b199ad0cc4e0607d6c8388a6cd5a",
+      "text_chars": 5525,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://inference-docs.cerebras.ai/console/account-billing",
+      "title": "Account & Billing - Cerebras Inference",
+      "snippet": "New accounts receive $5 in free credits after adding a verified payment method. Credits expire 30 days after they're granted and can be used across all public ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Cerebras credits",
+      "state": "verified",
+      "code": null,
+      "sha256": "d52dfe8895db38b184bb56c1e44f35771733a117397903bc903049f0ad1e0fa8",
+      "text_chars": 4453,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Cerebras",
+          "offer_type": "credits",
+          "models": [
+            "all public models"
+          ],
+          "price": "$5",
+          "ends_at": null,
+          "conditions": "New accounts receive $5 in free credits after adding a verified payment method. Credits expire 30 days after they're granted and can be used across all public models.",
+          "quote": "New accounts receive\n$5 in free credits\nafter adding a verified payment method. Credits expire 30 days after they’re granted and can be used across all public models.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://kilo.ai/models/supernova",
+      "title": "Kilo - Code Supernova - Free Frontier AI Model",
+      "snippet": "This frontier model featured a 1 million context window (combined input/output) with unlimited usage - no throttling, no caps. What is a stealth model? It's an ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Kilo unlimited",
+      "state": "verified",
+      "code": null,
+      "sha256": "3b2e3774541a8cab6f8751e6a48dd4c6ca39211d12fc7044a23fcc1d477026ea",
+      "text_chars": 2591,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Kilo",
+          "offer_type": "free_tier",
+          "models": [
+            "Code Supernova 1M"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Stealth model: users opt in to share usage data with the model provider; free access for a limited time. Offer appears to have ended (\"Code Supernova may be gone\").",
+          "quote": "Code Supernova 1 million was a versatile agentic coding model that supported image inputs, launched in stealth mode with early access for Kilo Code users.",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Kilo",
+          "offer_type": "free_tier",
+          "models": [
+            "Code Supernova 1M"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Unlimited usage with no throttling and no caps, during the limited-time stealth period.",
+          "quote": "This frontier model featured a 1 million context window (combined input/output) with unlimited usage - no throttling, no caps.",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Kilo",
+          "offer_type": "free_tier",
+          "models": [
+            "Code Supernova 1M"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Requires opting in to share usage data with the model provider; limited time.",
+          "quote": "It's an AI model where users opt in to share usage data with the model provider to help improve the model. In return, you get free access to cutting-edge AI capabilities for a limited time.",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://cline.bot/faq",
+      "title": "Cline Frequently Asked Questions",
+      "snippet": "Yes, Cline itself is completely free to use. You only pay for token access from a wide selection of frontier AI models. We offer Cline credits that make it ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Cline credits",
+      "state": "verified",
+      "code": null,
+      "sha256": "83ac5d532c1a2cd675d4fccd492bdf02d331f0ff57a72df4b45858ebd46b7531",
+      "text_chars": 9532,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Cline",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Cline itself is free; you pay for token access from AI model providers.",
+          "quote": "Yes, Cline itself is completely free to use. You only pay for token access from a wide selection of frontier AI models.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cline",
+          "offer_type": "credits",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Cline credits make it easier to experiment with different models without managing multiple API keys.",
+          "quote": "We offer Cline credits that make it easier to experiment with different models without the hassle of sourcing and managing multiple API keys from different providers.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cline",
+          "offer_type": "free_tier",
+          "models": [
+            "Gemini"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free models have frequent rate limits; paid options recommended for production.",
+          "quote": "With free models (Gemini):",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.cline.bot/getting-started/free-models",
+      "title": "Cline Free Models",
+      "snippet": "Cline (usage-billing) — pay-as-you-go access with Cline credits across 100+ models. Both options let you keep working after your free quota is exhausted ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Cline credits",
+      "state": "verified",
+      "code": null,
+      "sha256": "3dd51adc7dbf6f9ad87b128c446122e39a9cf3f52d097c829246cdac63c9e0db",
+      "text_chars": 3408,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Cline",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Requires a Cline account; rotating limited-time promotions with a limited usage quota; not available through the Cline API, only in the Cline IDE Extension and CLI.",
+          "quote": "Cline periodically offers\nfree model promotions\nthat let you try select models at no cost, up to a limited usage quota.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cline",
+          "offer_type": "subscription",
+          "models": [],
+          "price": "$9.99/month",
+          "ends_at": null,
+          "conditions": "ClinePass subscription with 2-5x API rate limits on popular open coding models.",
+          "quote": "ClinePass\n— a flat $9.99/month subscription with 2-5x API rate limits on popular open coding models",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+      "title": "Using Codex with your ChatGPT plan | OpenAI Help Center",
+      "snippet": "Codex is included across ChatGPT plans, including Free and Go. Usage limits vary by plan. For more information, including higher-usage options for individuals ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Codex % off",
+      "state": "verified",
+      "code": null,
+      "sha256": "9cb7e366c933803ab025baeeff2d6a055601443ed75cb0095ea7a1f620f37e4f",
+      "text_chars": 25380,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "OpenAI",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Codex is included across ChatGPT plans, including Free and Go; Codex Cloud is not included with Free or Go.",
+          "quote": "Codex is included across ChatGPT plans, including Free and Go.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OpenAI",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Auto-review safety checks are free and don't count toward plan usage limits when signed in with a ChatGPT account.",
+          "quote": "When you’re signed in with a ChatGPT account, auto-review safety checks are free and don’t count toward your plan’s usage limits.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OpenAI",
+          "offer_type": "other",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "At launch, standard Codex Cloud environments have no separate VM charge; model usage counts toward normal Codex usage limits and applicable credits or billing.",
+          "quote": "At launch, standard Codex Cloud environments have no separate VM charge.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OpenAI",
+          "offer_type": "credits",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Eligible Plus and Pro users can buy credits without changing plans.",
+          "quote": "Eligible Plus and Pro users can\nbuy credits without changing plans",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OpenAI",
+          "offer_type": "promo",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "For some Plus and Pro promotions, a successful referral can add a banked Codex rate-limit reset; details vary by offer and plan.",
+          "quote": "For some Plus and Pro promotions, a successful referral can add a banked Codex rate-limit reset.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OpenAI",
+          "offer_type": "promo",
+          "models": [],
+          "price": null,
+          "ends_at": "2026-12-01",
+          "conditions": "Eligible ChatGPT Business users who received the November 24, 2026 banked reset have seven days from the grant to use it.",
+          "quote": "Eligible ChatGPT Business users who received the November 24, 2026, banked reset have seven days from the grant to use it.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://www.betterclaw.io/free-plan",
+      "title": "Free AI Agent (2026): No Credit Card, No Expiry | BetterClaw",
+      "snippet": "BetterClaw is a no-code AI agent builder, and the free plan includes the builder itself, not a cut-down demo of it: building an agent is 100% free. You describe ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "free unlimited tokens coding agent",
+      "state": "verified",
+      "code": null,
+      "sha256": "4c73febb6cc58d739ec4c330ea8b358c4c607b18a2527e31ac0bc2b59516e0d4",
+      "text_chars": 43926,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "BetterClaw",
+          "offer_type": "free_tier",
+          "models": [
+            "Claude Sonnet 5",
+            "GPT-6 Sol",
+            "Gemini 3.8 Flash",
+            "DeepSeek V4.1 Flash"
+          ],
+          "price": "$0 per month",
+          "ends_at": null,
+          "conditions": "1 agent, 100 credits/month, 3 connectors, 7-day memory, basic skills, BYOK only, no credit card, no expiry",
+          "quote": "BetterClaw's free plan is a hosted AI agent you can keep forever: 1 agent, 100 credits a month and 3 connectors, with no credit card and no expiry.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "BetterClaw",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "Free forever, no expiry, 1 agent, 100 credits/mo, 3 connectors, no credit card",
+          "quote": "Free forever · No expiry · 1 agent · 100 credits/mo · 3 connectors · Secrets auto-purge · No credit card",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "BetterClaw",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "Paid plans get a 7-day free trial on any plan",
+          "quote": "your first workspace gets a 7-day free trial on any of them",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "BetterClaw",
+          "offer_type": "price_cut",
+          "models": [],
+          "price": "$19/month",
+          "ends_at": null,
+          "conditions": "Starter plan, optional upgrade, 2,000 credits/month, Telegram + Slack included",
+          "quote": "Starter $19/month, Pro $49/month (optional, never forced)",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "BetterClaw",
+          "offer_type": "price_cut",
+          "models": [],
+          "price": "$49/month",
+          "ends_at": null,
+          "conditions": "Pro plan, 5 agents, 12,000 credits/month, unlimited connectors, 2 team seats",
+          "quote": "Pro is $49/month and adds 5 agents, 12,000 credits/month, unlimited connectors, and 2 team seats.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Google",
+          "offer_type": "free_tier",
+          "models": [
+            "Gemini 3.8 Flash"
+          ],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "Free tier, rate-limited, via AI Studio",
+          "quote": "Google Gemini 3.8 Flash: free tier, rate-limited (see AI Studio)",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OpenRouter",
+          "offer_type": "free_tier",
+          "models": [
+            "Gemma 4 31B",
+            "Nemotron 3 Ultra"
+          ],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "10 free models; 50 requests a day, 1,000 after a one-time $10 top-up",
+          "quote": "OpenRouter: 10 free models (Gemma 4 31B, Nemotron 3 Ultra); 50 requests a day, 1,000 after a one-time $10 top-up",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Groq",
+          "offer_type": "free_tier",
+          "models": [
+            "GPT-OSS 120B",
+            "GPT-OSS 20B",
+            "Qwen3.8 27B"
+          ],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "Free plan, 1,000 requests a day each",
+          "quote": "Groq: GPT-OSS 120B, GPT-OSS 20B and Qwen3.8 27B on the free plan, 1,000 requests a day each",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Zapier Agents",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "400 activities a month",
+          "quote": "Zapier Agents gives 400 activities a month",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Botpress",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "100 conversations, 3 agents",
+          "quote": "Botpress 100 conversations",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "MindPal",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "100 AI credits",
+          "quote": "MindPal 100 AI credits",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Flowise Cloud",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "100 predictions a month",
+          "quote": "Flowise Cloud 100 predictions a month",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Taskade",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "1 agent, no AI credits",
+          "quote": "Taskade 1 agent with no AI credits",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Lindy",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$50 credits",
+          "ends_at": null,
+          "conditions": "$50 credits for 7 days, then paid",
+          "quote": "Lindy $50 credits for 7 days, then paid",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Gumloop",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "No free plan, 14-day trial",
+          "quote": "Gumloop No free plan (14-day trial)",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Hermes Agent",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "Free MIT-licensed software, self-hosted; Nous hosting $20/mo",
+          "quote": "Hermes Agent Free (MIT); Nous hosting $20/mo",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OpenClaw",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "Free open-source, self-hosted",
+          "quote": "OpenClaw Free (open-source)",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Meta Muse",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$0",
+          "ends_at": null,
+          "conditions": "Free up to a usage limit, card needed",
+          "quote": "Meta Muse Free up to a usage limit",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/better_claw/comments/1xueeca/tested_every_free_llm_provider_on_an_actual_ai/",
+      "title": "Tested every free LLM provider on an actual AI agent. Nov 2026 ...",
+      "snippet": "Nov 13, 2026 ... Together.ai still gives you $5 of credit and calls it a free tier. My agent burned through it in 2.5 days. When it's gone, you pay. A free trial ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "LLM API free tier credits",
+      "state": "fetch_failed",
+      "code": "fetch_http_403"
+    },
+    {
+      "url": "https://apimaster.ai/docs/en/guides/free-llm-api",
+      "title": "Free LLM APIs in 2026: Which Ones Are Truly Free ... - APIMaster.AI",
+      "snippet": "A practical list of free LLM APIs in 2026, including always-free tiers, trial credits, and self-hosted open-source options. Quickly see which ones are truly ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "LLM API free tier credits",
+      "state": "verified",
+      "code": null,
+      "sha256": "1164525d6aeda317ab08c9e83624f821b92a2604b50b0b9172ad755498637413",
+      "text_chars": 9403,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Google Gemini",
+          "offer_type": "free_tier",
+          "models": [
+            "Gemini 1.5 Flash",
+            "Gemini 1.5 Pro"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free tier with rate limits: Gemini 1.5 Flash 15 RPM, 1M TPM, 1,500 RPD; Gemini 1.5 Pro 2 RPM, 32K TPD. Free tier may be deprecated.",
+          "quote": "Google offers a free tier for Gemini APIs with the following limits:",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Groq",
+          "offer_type": "free_tier",
+          "models": [
+            "Llama",
+            "Gemma",
+            "Mixtral",
+            "llama-3.1-70b-versatile"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free tier with 6,000 tokens/min; only open-source models, no Claude or GPT.",
+          "quote": "Groq offers a free tier with fast inference on open-source models:",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Together AI",
+          "offer_type": "credits",
+          "models": [
+            "Various open models"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free trial credits, limited.",
+          "quote": "Free trial credits",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "OpenRouter",
+          "offer_type": "free_tier",
+          "models": [
+            "Limited selection"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Some free models, varies, limited selection.",
+          "quote": "Some free models",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "Ollama",
+          "offer_type": "other",
+          "models": [
+            "llama3.1",
+            "Llama 3.1 8B",
+            "Llama 3.1 70B",
+            "Mistral 7B",
+            "DeepSeek V3 (local)",
+            "Phi-3 Mini"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Self-hosted open-source models with zero API costs; requires local hardware (7B ~8GB RAM, 70B ~40GB RAM or GPU).",
+          "quote": "Run models locally with zero API costs:",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "APIMaster",
+          "offer_type": "price_cut",
+          "models": [
+            "Claude",
+            "GPT-5",
+            "DeepSeek"
+          ],
+          "price": "$1 minimum top-up",
+          "ends_at": null,
+          "conditions": "Minimum top-up is $1, lower than most paid providers, with no monthly subscription.",
+          "quote": "APIMaster's minimum top-up is $1—lower than most paid providers—with no monthly subscription.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://plugsky.com/free-llm-api",
+      "title": "Free LLM API Limits (Nov 2026): 54 Providers, 66 Models - Plugsky",
+      "snippet": "Nov 20, 2026 ... Short answer. Free LLM APIs are not one market. As of 19 November 2026, 43 providers claim a free tier or trial credit, but only a handful ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "LLM API free tier credits",
+      "state": "verified",
+      "code": null,
+      "sha256": "f39ec24b839255c921bd912edb3a9f1c665c6d0fefa08eb6814be131a71fa4bf",
+      "text_chars": 37503,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Google Gemini",
+          "offer_type": "free_tier",
+          "models": [
+            "gemini-3.8-flash",
+            "gemini-3.6-flash",
+            "gemini-2.5-flash",
+            "gemini-2.5-flash-lite"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card required; limits are per-project and console-only; free-tier content used to improve products outside EEA/CH/UK",
+          "quote": "Google Gemini\nFree tier\ngemini-3.8-flash\nconsole-only — not public",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Groq",
+          "offer_type": "free_tier",
+          "models": [
+            "openai/gpt-oss-120b",
+            "openai/gpt-oss-20b",
+            "qwen/qwen3.8-27b"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card required; 30 RPM, 1,000 RPD, 8,000 TPM, 200,000 TPD; organisation-level limits; no training on API data",
+          "quote": "Groq\nFree tier\nopenai/gpt-oss-120b\n30\n1,000\n8,000\n200,000\n131,072\nNo\nNo",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OpenRouter",
+          "offer_type": "free_tier",
+          "models": [
+            "any model ending :free"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card required; 20 RPM, 50 RPD (1,000 after $10 all-time credits); data policy varies by model",
+          "quote": "OpenRouter\nFree models\nany model ending :free\n20\n50 (1,000 after $10)",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cloudflare Workers AI",
+          "offer_type": "free_tier",
+          "models": [
+            "@cf/openai/gpt-oss-120b",
+            "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card required; 10,000 Neurons/day free allocation; 300 RPM; some models require Workers Paid plan",
+          "quote": "Cloudflare Workers AI\nFree allocation\n@cf/openai/gpt-oss-120b\n300\n—\n[VERIFY]\n10K neurons/day\n128,000\nNo\nNo",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "NVIDIA NIM",
+          "offer_type": "free_tier",
+          "models": [
+            "nvidia/llama-3.1-70b-instruct"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card required; trial rate limits console-only; no published monthly credit cap; prototyping/research only, production requires NVIDIA AI Enterprise; training on free tier per API Trial ToS §3.3",
+          "quote": "NVIDIA NIM\nFree prototype tier\nnvidia/llama-3.1-70b-instruct\nconsole-only — not public",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Z.ai (Zhipu)",
+          "offer_type": "free_tier",
+          "models": [
+            "glm-4.7-flash",
+            "glm-4.5-flash"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card required; rate limits and concurrency console-only; no training on API data per API terms §IV.7",
+          "quote": "Z.ai (Zhipu)\nFree models\nglm-4.7-flash\nconsole-only — not public",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Cerebras",
+          "offer_type": "credits",
+          "models": [
+            "gpt-oss-120b",
+            "qwen-3.8-27b"
+          ],
+          "price": "$5 trial credit",
+          "ends_at": null,
+          "conditions": "30-day trial; requires verified payment method; free-trial context 65K on gpt-oss-120b vs 131K paid",
+          "quote": "Cerebras replaced its ongoing free tier with a $5, 30-day trial.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cohere",
+          "offer_type": "free_tier",
+          "models": [
+            "command-a",
+            "command-r-plus"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Trial keys; 20 RPM, 1,000 calls/month; evaluation only, not production SLA; no training on API data",
+          "quote": "Cohere\nTrial keys\ncommand-a\n20\n1,000/mo",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "SambaNova",
+          "offer_type": "free_tier",
+          "models": [
+            "gpt-oss-120b",
+            "Meta-Llama-3.3-70B-Instruct",
+            "DeepSeek-V3.1",
+            "gemma-4-31B-it"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "20 RPM, 20 RPD, 200K TPD; limits per model tied to account; card requirement unverified",
+          "quote": "SambaNova\nFree tier\ngpt-oss-120b\n20\n20\n—\n200,000\n131,072",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "AI21 Labs",
+          "offer_type": "credits",
+          "models": [
+            "jamba-mini"
+          ],
+          "price": "$10 trial",
+          "ends_at": null,
+          "conditions": "Trial credit; docs say three months, marketing page says seven days; no training on API data",
+          "quote": "AI21 Labs\nTrial credit\njamba-mini\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— ($10 trial)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Voyage AI",
+          "offer_type": "free_tier",
+          "models": [
+            "voyage-4"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "200M one-time free tokens per eligible model; not a monthly refill; no card required",
+          "quote": "Voyage AI\nFree token allowance\nvoyage-4\n[VERIFY]\n[VERIFY]\n[VERIFY]\n200M one-time",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Jina AI",
+          "offer_type": "free_tier",
+          "models": [
+            "jina-embeddings-v5-text-small"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "10M one-time free tokens per new key; 500 RPM, 1M TPM; no card required",
+          "quote": "Jina AI\nFree token allowance\njina-embeddings-v5-text-small\n500\n—\n1,000,000\n10M one-time",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Nebius AI Studio",
+          "offer_type": "credits",
+          "models": [
+            "meta-llama/Llama-3.3-70B-Instruct"
+          ],
+          "price": "$1 trial",
+          "ends_at": null,
+          "conditions": "30-day trial; requires billing account",
+          "quote": "Nebius AI Studio\nTrial credit\nmeta-llama/Llama-3.3-70B-Instruct\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— ($1 trial",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Hyperbolic",
+          "offer_type": "credits",
+          "models": [
+            "meta-llama/Llama-3.3-70B-Instruct"
+          ],
+          "price": "$1 trial",
+          "ends_at": null,
+          "conditions": "Trial credit; 300 RPM; no card required",
+          "quote": "Hyperbolic\nTrial credit\nmeta-llama/Llama-3.3-70B-Instruct\n300\n[VERIFY]\n[VERIFY]\n— ($1 trial",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Kluster.ai",
+          "offer_type": "credits",
+          "models": [
+            "deepseek-ai/DeepSeek-R1"
+          ],
+          "price": "$5 trial",
+          "ends_at": null,
+          "conditions": "Trial credit; no training on API data",
+          "quote": "Kluster.ai\nTrial credit\ndeepseek-ai/DeepSeek-R1\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— ($5 trial",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Pollinations",
+          "offer_type": "free_tier",
+          "models": [
+            "openai (text)"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free anonymous tier; ~2 RPM (1 at a time, 30s apart); no training on API data",
+          "quote": "Pollinations\nFree anonymous tier\nopenai (text)\n~2 (1 at a time, 30s apart)",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Puter",
+          "offer_type": "free_tier",
+          "models": [
+            "any supported model"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "User-pays model: each user pays from their own Puter credits; no card required",
+          "quote": "Puter\nUser-pays free API\nany supported model",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Requesty",
+          "offer_type": "free_tier",
+          "models": [
+            "free models"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "20 RPM, 200 RPD; upstream data policy applies; no card required",
+          "quote": "Requesty\nFree models\nfree models\n20\n200",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Vercel AI Gateway",
+          "offer_type": "credits",
+          "models": [
+            "free-tier eligible models"
+          ],
+          "price": "$5/month credit",
+          "ends_at": null,
+          "conditions": "Monthly credit; no card required",
+          "quote": "Vercel AI Gateway\nMonthly credit\nfree-tier eligible models\n[VERIFY]\n[VERIFY]\n[VERIFY]\n$5/month credit",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Ollama Cloud",
+          "offer_type": "free_tier",
+          "models": [
+            "starter models"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free plan with small monthly allowance and session/weekly limits; no card required",
+          "quote": "Ollama Cloud\nFree plan\nstarter models",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Alibaba Model Studio",
+          "offer_type": "free_tier",
+          "models": [
+            "qwen3.7-max"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "1M free tokens per model valid 90 days; Singapore region only; account information required before activation; 600 RPM, 1M TPM",
+          "quote": "Alibaba Model Studio\nFree quota\nqwen3.7-max\n600\n[VERIFY]\n1,000,000\n— (1M free/90 days)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Baidu Qianfan",
+          "offer_type": "credits",
+          "models": [
+            "ERNIE-5.5-Flash-Preview"
+          ],
+          "price": "CNY 20 voucher",
+          "ends_at": null,
+          "conditions": "Voucher valid one month; tied to mainland-China accounts and verification",
+          "quote": "Baidu Qianfan\nVoucher\nERNIE-5.5-Flash-Preview\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— (CNY 20 voucher)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Tencent Hunyuan",
+          "offer_type": "free_tier",
+          "models": [
+            "hunyuan-a13b"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "1M tokens per year; tied to mainland-China accounts and verification",
+          "quote": "Tencent Hunyuan\nFree token pack\nhunyuan-a13b\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— (1M tokens/1 year)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Volcano Engine",
+          "offer_type": "free_tier",
+          "models": [
+            "doubao-seed-2-1-pro"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "500K tokens per model; tied to mainland-China accounts and verification",
+          "quote": "Volcano Engine\nFree token pack\ndoubao-seed-2-1-pro\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— (500K tokens/model)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "MiniMax",
+          "offer_type": "credits",
+          "models": [
+            "MiniMax-M3.1-Flash"
+          ],
+          "price": "$0.50 trial",
+          "ends_at": null,
+          "conditions": "7-day trial; no card required",
+          "quote": "MiniMax\nTrial credit\nMiniMax-M3.1-Flash\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— ($0.50 trial/7 days",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "SiliconFlow",
+          "offer_type": "free_tier",
+          "models": [
+            "Qwen/Qwen2-7B-Instruct"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free models; 32K context; no card required",
+          "quote": "SiliconFlow\nFree models\nQwen/Qwen2-7B-Instruct",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "ModelScope",
+          "offer_type": "free_tier",
+          "models": [
+            "Qwen/Qwen3-32B"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free inference; explicitly non-commercial, not for high-concurrency or SLA workloads",
+          "quote": "ModelScope\nFree inference\nQwen/Qwen3-32B",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Upstage",
+          "offer_type": "credits",
+          "models": [
+            "solar-pro-4"
+          ],
+          "price": "$10 credit",
+          "ends_at": null,
+          "conditions": "Trial credit; no card required",
+          "quote": "Upstage\nTrial credit\nsolar-pro-4\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— ($10 credit)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Scaleway",
+          "offer_type": "free_tier",
+          "models": [
+            "any serverless model"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "1M free tokens; requires billing account; no training on API data",
+          "quote": "Scaleway\nFree token allowance\nany serverless model\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— (1M free tokens)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "OVHcloud",
+          "offer_type": "credits",
+          "models": [
+            "AI Endpoints"
+          ],
+          "price": "$200 credit/1 month",
+          "ends_at": null,
+          "conditions": "Requires billing account; no training on API data",
+          "quote": "OVHcloud\nCloud credit\nAI Endpoints\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— ($200 credit/1 month)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Oracle OCI",
+          "offer_type": "credits",
+          "models": [
+            "OCI Generative AI"
+          ],
+          "price": "$300 credit/30 days",
+          "ends_at": null,
+          "conditions": "Requires billing account; no training on API data",
+          "quote": "Oracle OCI\nCloud credit\nOCI Generative AI\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— ($300 credit/30 days)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Anyscale",
+          "offer_type": "credits",
+          "models": [
+            "any hosted model"
+          ],
+          "price": "$100 credit",
+          "ends_at": null,
+          "conditions": "Cloud credit; no card required",
+          "quote": "Anyscale\nCloud credit\nany hosted model\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— ($100 credit)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Databricks",
+          "offer_type": "free_tier",
+          "models": [
+            "Free Edition model serving"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free Edition; no card required; no training on API data",
+          "quote": "Databricks\nFree Edition\nFree Edition model serving",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Baseten",
+          "offer_type": "credits",
+          "models": [
+            "any hosted model"
+          ],
+          "price": "$30 credit",
+          "ends_at": null,
+          "conditions": "Trial credit; no card required",
+          "quote": "Baseten\nTrial credit\nany hosted model\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— ($30 credit",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Modal",
+          "offer_type": "credits",
+          "models": [
+            "any hosted model"
+          ],
+          "price": "$30/month credit",
+          "ends_at": null,
+          "conditions": "Monthly credit; no card required; no training on API data",
+          "quote": "Modal\nMonthly credit\nany hosted model\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— ($30/month credit)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Azure AI Foundry",
+          "offer_type": "credits",
+          "models": [
+            "Azure AI Foundry models"
+          ],
+          "price": "$200 credit/30 days",
+          "ends_at": null,
+          "conditions": "Requires billing account; no training on API data",
+          "quote": "Azure AI Foundry\nCloud credit\nAzure AI Foundry models\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— ($200 credit/30 days)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "AWS Bedrock",
+          "offer_type": "credits",
+          "models": [
+            "Bedrock models"
+          ],
+          "price": "up to $200/6 months",
+          "ends_at": null,
+          "conditions": "Requires billing account; no training on API data",
+          "quote": "AWS Bedrock\nCloud credit\nBedrock models\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— (up to $200/6 months)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "IBM watsonx",
+          "offer_type": "free_tier",
+          "models": [
+            "granite-4"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free trial Lite plan; no training on API data",
+          "quote": "IBM watsonx\nFree trial\ngranite-4\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— (Lite plan",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Google Vertex AI",
+          "offer_type": "credits",
+          "models": [
+            "gemini-3.8-flash"
+          ],
+          "price": "$300/90 days",
+          "ends_at": null,
+          "conditions": "Requires billing account; from 2026-11-16 the credit excludes Gemini platform; no training on API data",
+          "quote": "Google Vertex AI\nCloud credit\ngemini-3.8-flash\nconsole-only — not public\nconsole-only — not public\nconsole-only — not public\n— ($300/90 days; excludes Gemini platform from 2026-11-16)",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Moonshot (Kimi)",
+          "offer_type": "credits",
+          "models": [
+            "kimi-k3"
+          ],
+          "price": "CNY 15 voucher/3 months",
+          "ends_at": null,
+          "conditions": "Regional voucher tied to mainland-China accounts; no card required",
+          "quote": "Moonshot (Kimi)\nRegional voucher\nkimi-k3\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— (CNY 15 voucher/3 months)",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "DeepInfra",
+          "offer_type": "credits",
+          "models": [
+            "meta-llama/Llama-3.3-70B-Instruct"
+          ],
+          "price": "$5 trial",
+          "ends_at": null,
+          "conditions": "Trial credit; card requirement unverified",
+          "quote": "DeepInfra\nTrial credit [VERIFY]\nmeta-llama/Llama-3.3-70B-Instruct\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— ($5 trial",
+          "confidence": "low",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Novita AI",
+          "offer_type": "credits",
+          "models": [
+            "meta-llama/llama-3.3-70b-instruct"
+          ],
+          "price": "promo credits",
+          "ends_at": null,
+          "conditions": "Promotional credit; no card required",
+          "quote": "Novita AI\nPromotional credit [VERIFY]\nmeta-llama/llama-3.3-70b-instruct\n[VERIFY]\n[VERIFY]\n[VERIFY]\n— (promo credits",
+          "confidence": "low",
+          "verified": false,
+          "verify_reason": "not_in_text"
+        },
+        {
+          "provider": "Plugsky",
+          "offer_type": "free_tier",
+          "models": [
+            "plugsky-micro"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card required; 30 RPM, 100 RPD, 50,000 TPD, 32,768 context; no training on API data; free plan for evaluation",
+          "quote": "Plugsky\nFree tier\nplugsky-micro\n30\n100\n[VERIFY]\n50,000\n32,768\nNo\nNo",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Plugsky",
+          "offer_type": "subscription",
+          "models": [],
+          "price": "$8, $20, $60 and $120 per month",
+          "ends_at": null,
+          "conditions": "Self-serve flat plans; OpenAI-compatible endpoint; no per-token overage; fair-use and concurrency limits apply",
+          "quote": "Plugsky's self-serve plans are $8, $20, $60 and $120 per month; the free plan is for evaluation.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Perplexity",
+          "offer_type": "other",
+          "models": [],
+          "price": null,
+          "ends_at": "2026-02-12",
+          "conditions": "$5/month Pro API credit discontinued; API now prepaid pay-as-you-go",
+          "quote": "Perplexity's $5/month Pro API credit was discontinued.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "GitHub Models",
+          "offer_type": "other",
+          "models": [],
+          "price": null,
+          "ends_at": "2026-07-30",
+          "conditions": "Fully retired; playground, model catalogue, inference API and BYOK retired",
+          "quote": "GitHub Models was fully retired.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Mistral AI",
+          "offer_type": "other",
+          "models": [
+            "mistral-small-latest"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No free API; billing activation and pay-as-you-go required for API keys; older Studio page conflict unresolved",
+          "quote": "Mistral moved to the no-free table.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://freellmapihub.com/guides/free-llm-api-without-credit-card",
+      "title": "Free LLM APIs with no credit card required",
+      "snippet": "Can I use an LLM API for free without a credit card? Yes. Providers such as Google Gemini, Cohere and Cloudflare Workers AI give a free tier with no card ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "free LLM API no credit card",
+      "state": "verified",
+      "code": null,
+      "sha256": "a3192fc4da33f0d30fbd31d77ee99b0f5cdbd2ff21ec7233e171b22e4cdcd67b",
+      "text_chars": 10057,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Google Gemini API (AI Studio)",
+          "offer_type": "free_tier",
+          "models": [
+            "Gemini 4 Hydrogen",
+            "3.8 Flash",
+            "3.6 Flash",
+            "3.5 Flash-Lite",
+            "3.1 Flash-Lite",
+            "3 Flash Preview",
+            "2.5 Flash-Lite",
+            "embeddings",
+            "Flash TTS",
+            "Gemma 4"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; commercial OK (conditional); OpenAI-compatible",
+          "quote": "Free of charge on the Free Tier: Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite, 3.1 Flash-Lite, 3 Flash Preview, 2.5 Flash-Lite, embeddings, Flash TTS models and Gemma 4",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cloudflare Workers AI",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; OpenAI-compatible; 10,000 Neurons/day",
+          "quote": "10,000 Neurons/day, all account plans",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cohere",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; eval only; OpenAI-compatible; 1,000 API calls/month",
+          "quote": "Trial (evaluation) API keys covering chat, embed and rerank",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OVHcloud AI Endpoints",
+          "offer_type": "free_tier",
+          "models": [
+            "Olala-v1.0 mini-7A1B",
+            "Olala-v1.0 summarise",
+            "Olala-v1.0 translate",
+            "Qwen3Guard",
+            "Stable Diffusion XL",
+            "NVIDIA Riva TTS"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; no phone; OpenAI-compatible; anonymous or API key",
+          "quote": "Ten models are currently listed as Free: three Olala-v1.0 text models (mini-7A1B, summarise, translate), two Qwen3Guard moderation models, Stable Diffusion XL (being retired, end of life 2027-02-10) and four NVIDIA Riva TTS voices",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "AI Horde",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; no phone; commercial OK (conditional); OpenAI-compatible; anonymous key '0000000000'",
+          "quote": "Free crowdsourced text & image generation; anonymous API key '0000000000' (no registration), or register to earn kudos for priority",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OCR.space",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; no phone; commercial OK; 25,000 conversions/month",
+          "quote": "25,000 conversions/month (Engine 1 & 2) plus 1,000 Engine 3 conversions/month; max 1 MB file, PDFs up to 3 pages",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Moondream Cloud",
+          "offer_type": "credits",
+          "models": [
+            "Moondream vision model"
+          ],
+          "price": "$5/month",
+          "ends_at": null,
+          "conditions": "no card; OpenAI-compatible; Free plan",
+          "quote": "$5/month usage credits in every workspace (Free plan) for the Moondream vision model",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Speechify API",
+          "offer_type": "free_tier",
+          "models": [
+            "Simba 3.0",
+            "Simba 3.2",
+            "Simba 3.5"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; commercial OK; 500K characters/month TTS",
+          "quote": "500K characters/month TTS for Simba 3.0 and 3.2, 333K for Simba 3.5 (hard cap; pauses until next month), catalog voices, streaming and SSML",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Rime",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$50/month",
+          "ends_at": null,
+          "conditions": "no card; unused free usage does not roll over",
+          "quote": "$50 of free usage every month across every Rime model; no credit card required; unused free usage does not roll over",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Fish Audio",
+          "offer_type": "free_tier",
+          "models": [
+            "s2.1-pro-free"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; eval only; OpenAI-compatible; 8,000 credits/month",
+          "quote": "App Free plan: 8,000 credits/month (~7 min, up to 500 characters per generation). API: the s2.1-pro-free TTS model is priced at $0 (pay-as-you-go API, no subscription)",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Nutrient (Data Extraction API)",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$5/month",
+          "ends_at": null,
+          "conditions": "no card; commercial OK (conditional); shared across all APIs",
+          "quote": "$5 of usage every month, shared across all APIs; unused monthly usage expires without rollover.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Veryfi",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; Free Forever plan; up to 100 documents/month",
+          "quote": "Free Forever plan: up to 100 documents/month with API access to 100+ document types; the Document to JSON structured extraction is not included on Free",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "MegaNova AI",
+          "offer_type": "free_tier",
+          "models": [
+            "Manta Mini",
+            "Manta Flash",
+            "Mistral Small 3.2",
+            "Qwen3 embeddings",
+            "BGE reranker"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; OpenAI-compatible; Tier 1 free registration; 50 requests/day per model",
+          "quote": "Tier 1 (free registration, no card): a daily free quota of 50 requests per model on selected models (Manta Mini and Flash, Mistral Small 3.2, community roleplay fine-tunes, Qwen3 embeddings and BGE reranker), reset at 00:00 UTC",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Requesty",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; OpenAI-compatible; 200 requests/day, 20/min",
+          "quote": "Free plan: the models Requesty lists as free at $0 per token, 200 requests a day and 20 a minute per organization across all free models, with no credit card",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Kilo Gateway",
+          "offer_type": "free_tier",
+          "models": [
+            "kilo-auto/free"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; OpenAI-compatible; 200 requests/hour per IP",
+          "quote": "Free models (ids ending in :free, plus the kilo-auto/free router) at no cost, subject to rate limits; callable without an account at 200 requests an hour per IP address",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Gonka Broker",
+          "offer_type": "free_tier",
+          "models": [
+            "MiniMax M2",
+            "DeepSeek V4 Flash",
+            "GLM-5.3-Flash",
+            "BGE-M3"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; phone required; OpenAI-compatible; at least 1M tokens/month",
+          "quote": "At least 1M tokens of any model in the catalogue every calendar month, renewed on the 1st (open-weight models such as MiniMax M2, DeepSeek V4 Flash, GLM-5.3-Flash and the BGE-M3 embedding model)",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Synap by Linkrra",
+          "offer_type": "free_tier",
+          "models": [
+            "qwen3-coder-30b"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "no card; OpenAI-compatible; 100,000 tokens and 50 requests/day for first 7 days, then 50,000 tokens and 10 requests/day",
+          "quote": "qwen3-coder-30b only: 100,000 tokens and 50 requests a day for the first 7 days after sign-up, then 50,000 tokens and 10 requests a day, input and output counted, no card",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://freellmapihub.com/collections/no-credit-card",
+      "title": "Free LLM APIs with no credit card required",
+      "snippet": "Free LLM APIs with no credit card required ... LLM APIs you can start calling without entering a payment method — filtered live from a continuously-verified ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "free LLM API no credit card",
+      "state": "verified",
+      "code": null,
+      "sha256": "8928ffc7dd4753ea08f81e9bb0cfd6b2017c8d4d06874559f76faa541ea5f159",
+      "text_chars": 35514,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Google Gemini API (AI Studio)",
+          "offer_type": "free_tier",
+          "models": [
+            "Gemini 4 Hydrogen",
+            "3.8 Flash",
+            "3.6 Flash",
+            "3.5 Flash-Lite",
+            "3.1 Flash-Lite",
+            "3 Flash Preview",
+            "2.5 Flash-Lite",
+            "embeddings",
+            "Flash TTS",
+            "Gemma 4"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card required; free-tier prompts/outputs may be used by Google to improve products outside UK/CH/EEA/EU; only Paid Services may serve API clients to end users in EEA/CH/UK since 2026-03-23; 2.5 Pro and 2.5 Flash deprecated",
+          "quote": "Free of charge on the Free Tier: Gemini 4 Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite, 3.1 Flash-Lite, 3 Flash Preview, 2.5 Flash-Lite, embeddings, Flash TTS models and Gemma 4",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cloudflare Workers AI",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; 10,000 Neurons/day on all account plans; resets daily at 00:00 UTC; some models require paid billing",
+          "quote": "10,000 Neurons/day, all account plans",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Cohere",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; trial/evaluation keys only, not permitted for production or commercial use",
+          "quote": "Trial (evaluation) API keys covering chat, embed and rerank",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OVHcloud AI Endpoints",
+          "offer_type": "free_tier",
+          "models": [
+            "Olala-v1.0 mini-7A1B",
+            "Olala-v1.0 summarise",
+            "Olala-v1.0 translate",
+            "Qwen3Guard",
+            "Stable Diffusion XL",
+            "NVIDIA Riva TTS"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card, no phone; anonymous access or API key tied to Public Cloud project; 2 requests/min per IP and model; commercial permission for free tier not confirmed",
+          "quote": "Ten models are currently listed as Free: three Olala-v1.0 text models (mini-7A1B, summarise, translate), two Qwen3Guard moderation models, Stable Diffusion XL (being retired, end of life 2027-02-10) and four NVIDIA Riva TTS voices",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Fireworks AI",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$1 trial credit",
+          "ends_at": null,
+          "conditions": "No card; prepaid credits; account suspended when credit runs out without payment method; 10 RPM without payment method; personal or internal business use only",
+          "quote": "$1 trial credit",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "AI21 Labs",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$10 trial credit",
+          "ends_at": null,
+          "conditions": "No card for trial; billing required after credit used/expires; validity stated as three months in docs and 7 days on pricing page; evaluation only, no production/commercial use",
+          "quote": "$10 trial credit; AI21 gives its validity as three months in its docs and 7 days on its pricing page",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Deepgram",
+          "offer_type": "credits",
+          "models": [
+            "Nova",
+            "Aura"
+          ],
+          "price": "$200 free credit",
+          "ends_at": null,
+          "conditions": "No card, no expiration; Model Improvement Program opt-out via mip_opt_out=true; native REST/WebSocket, not OpenAI-compatible",
+          "quote": "$200 free credit on signup (no card, no expiration) â Nova speech-to-text and Aura text-to-speech at pay-as-you-go rates",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "AssemblyAI",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$50 free signup credit",
+          "ends_at": null,
+          "conditions": "No card; one-time credit, does not expire; LLM Gateway excluded; free users cannot opt out of model improvement program",
+          "quote": "$50 free signup credit for pre-recorded and real-time speech-to-text and Speech Understanding",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Mixedbread",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$5 one-time credit",
+          "ends_at": null,
+          "conditions": "No card; one-time non-renewing; 3 stores, 100 queries/min; upgrade to Scale plan ($20/month) after credit used",
+          "quote": "Starter plan: $5 one-time credit (no card)",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "AI Horde",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card, no phone; anonymous API key '0000000000' or register for kudos; community-powered, variable availability; commercial use conditional on model licence",
+          "quote": "Free crowdsourced text & image generation; anonymous API key '0000000000' (no registration), or register to earn kudos for priority",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Pollinations.ai",
+          "offer_type": "credits",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; Quest balance earned via Quests; API key required; paid-only models need paid balance; commercial use conditional on model licence",
+          "quote": "Quest balance: create an account, complete eligible Quests and claim what you earn from the dashboard (no credit card)",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Runware",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$2 in free credits",
+          "ends_at": null,
+          "conditions": "No card; requires signup with business email; commercial use allowed subject to model licences",
+          "quote": "$2 in free credits for new users who sign up with a business email",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OCR.space",
+          "offer_type": "free_tier",
+          "models": [
+            "Engine 1",
+            "Engine 2",
+            "Engine 3"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card, no phone; 25,000 conversions/month (Engine 1 & 2) plus 1,000 Engine 3/month; max 1 MB file, PDFs up to 3 pages; free searchable-PDF output watermarked; no uptime guarantee",
+          "quote": "25,000 conversions/month (Engine 1 & 2) plus 1,000 Engine 3 conversions/month; max 1 MB file, PDFs up to 3 pages",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Nanonets",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$50 in free credits",
+          "ends_at": null,
+          "conditions": "No card; one-time signup credit, never expires; paid plans start at $100/month",
+          "quote": "$50 in free credits on signup (one-time) across data-extraction / OCR workflows",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Moondream Cloud",
+          "offer_type": "credits",
+          "models": [
+            "Moondream vision model"
+          ],
+          "price": "$5/month usage credits",
+          "ends_at": null,
+          "conditions": "No card; Free plan; commercial use unclear per terms",
+          "quote": "$5/month usage credits in every workspace (Free plan) for the Moondream vision model",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Speechmatics",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$100 in free credits",
+          "ends_at": null,
+          "conditions": "No card; valid 12 months; one balance across STT, add-ons and TTS; API pauses when credits run out; no data logging for training by default",
+          "quote": "$100 in free credits on signup (no payment card), valid for 12 months, one balance across Speech-to-Text, add-ons and Text-to-Speech",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Speechify API",
+          "offer_type": "free_tier",
+          "models": [
+            "Simba 3.0",
+            "Simba 3.2",
+            "Simba 3.5"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; commercial use allowed; 500K chars/month for Simba 3.0/3.2, 333K for Simba 3.5; hard cap, pauses until next month; voice cloning paid only",
+          "quote": "500K characters/month TTS for Simba 3.0 and 3.2, 333K for Simba 3.5 (hard cap; pauses until next month), catalog voices, streaming and SSML",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Rime",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$50 of free usage every month",
+          "ends_at": null,
+          "conditions": "No card; renews monthly; unused usage does not roll over; commercial use unconfirmed, terms describe Free as evaluation/development",
+          "quote": "$50 of free usage every month across every Rime model; no credit card required; unused free usage does not roll over",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Fish Audio",
+          "offer_type": "free_tier",
+          "models": [
+            "s2.1-pro-free"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; app Free plan 8,000 credits/month (~7 min, up to 500 chars per generation), personal non-commercial only; $0 API model for experimentation/prototyping, no SLA; products over $1M ARR should contact first",
+          "quote": "App Free plan: 8,000 credits/month (~7 min, up to 500 characters per generation). API: the s2.1-pro-free TTS model is priced at $0",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Unstructured",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$150 in free credit",
+          "ends_at": null,
+          "conditions": "No card; one-time on Personal plan; documents bill per page after; commercial terms not stated",
+          "quote": "$150 in free credit, one time, on the Personal plan (no card)",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Nutrient (Data Extraction API)",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "$5 of usage every month",
+          "ends_at": null,
+          "conditions": "No card; shared across all APIs; unused monthly usage expires; requests pause when usage runs out; commercial-use eligibility unconfirmed",
+          "quote": "$5 of usage every month, shared across all APIs; unused monthly usage expires without rollover",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Upstage",
+          "offer_type": "free_tier",
+          "models": [
+            "Solar LLM"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; no published sign-up credit; API can be tried free from API reference and Playground with no login or card; each Studio document agent includes 10 free runs; otherwise pay-as-you-go",
+          "quote": "The FAQ says the API can be tried free from the API reference and Playground with no login or card; each Studio document agent includes 10 free runs",
+          "confidence": "medium",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Veryfi",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; Free Forever plan up to 100 documents/month; 14-day trial first; Document to JSON/Markdown not included on Free",
+          "quote": "Free Forever plan: up to 100 documents/month with API access to 100+ document types",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Voicegain",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$50 in free credits",
+          "ends_at": null,
+          "conditions": "No card; $50 with business email, $5 otherwise; afterwards STT billed at $0.00020/second; commercial terms not stated",
+          "quote": "$50 in free credits on signup (no credit card) â speech-to-text; the console signup page gives $50 with a business email and $5 otherwise",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Retell AI",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$10 in free trial credits",
+          "ends_at": null,
+          "conditions": "No card for trial; once per email address; 20 concurrent calls included; payment method required to buy phone numbers or go beyond trial; voice-agent orchestration, not raw model API",
+          "quote": "$10 in free trial credits (once per email address) plus 20 concurrent calls included",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Datalab (Marker / Surya)",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$10 at signup plus $10 more after adding a card",
+          "ends_at": null,
+          "conditions": "No card for signup half; second half requires card; credit does not expire; commercial permission unconfirmed",
+          "quote": "One-time credit for the hosted document AI API: $10 at signup plus $10 more after adding a card with a work email; $5 plus $5 with a personal email. The credit does not expire",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Regolo.ai",
+          "offer_type": "free_tier",
+          "models": [
+            "Core chat models"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; 30-day free trial, once per subscriber, capped at 1M tokens/day; moves to pay-as-you-go after 30 days; commercial use of free plan not settled",
+          "quote": "30-day free trial with full access to all Core chat models, capped at 1M tokens per day; no credit card required",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Google Gemini Enterprise Agent Platform (express mode)",
+          "offer_type": "free_tier",
+          "models": [
+            "express-mode Gemini models"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; 90-day free tier for new Google Cloud users with @gmail.com account; existing Google Cloud users or enabling billing remove free tier; commercial-use terms not stated",
+          "quote": "90-day free tier for new Google Cloud users: an API key and the express-mode Gemini models within free-tier quotas, no billing information",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Inception (Mercury)",
+          "offer_type": "credits",
+          "models": [
+            "Mercury 3",
+            "Mercury 2.5",
+            "Mercury 2",
+            "Mercury Edit 2"
+          ],
+          "price": "100 million free tokens",
+          "ends_at": null,
+          "conditions": "No card; one-time per new account, shared across all models; no stated expiry; training on submissions by default, can be switched off",
+          "quote": "One-time 100 million free tokens for every new account, shared across all Mercury models; no payment details required",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "MegaNova AI",
+          "offer_type": "free_tier",
+          "models": [
+            "Manta Mini",
+            "Manta Flash",
+            "Mistral Small 3.2",
+            "Qwen3 embeddings",
+            "BGE reranker"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; Tier 1 daily free quota of 50 requests per model on selected models; resets 00:00 UTC; larger quotas need $1 deposit; terms say free modules for evaluation, not production",
+          "quote": "Tier 1 (free registration, no card): a daily free quota of 50 requests per model on selected models",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Requesty",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; free models at $0 per token; 200 requests/day and 20/min per organization; free model list changes; may train routing/evaluation models on free-plan requests",
+          "quote": "Free plan: the models Requesty lists as free at $0 per token, 200 requests a day and 20 a minute per organization across all free models, with no credit card",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Kilo Gateway",
+          "offer_type": "free_tier",
+          "models": [
+            "minimax/minimax-m2.1:free",
+            "z-ai/glm-5:free",
+            "kilo-auto/free"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; free models (ids ending in :free) subject to rate limits; callable without account at 200 requests/hour per IP; Auto Free may route to providers that log prompts",
+          "quote": "Free models (ids ending in :free, plus the kilo-auto/free router) at no cost, subject to rate limits; callable without an account at 200 requests an hour per IP address",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Amazon Bedrock",
+          "offer_type": "credits",
+          "models": [],
+          "price": "$100 in credits at sign-up plus up to $100 more",
+          "ends_at": null,
+          "conditions": "No card for most new customers (may be asked to verify identity); AWS-wide credit shared with all services; Free plan account closes 6 months after opening or when credits run out; Bedrock available on Free plan",
+          "quote": "AWS Free Tier: $100 in credits at sign-up plus up to $100 more for exploring key services (up to $200 over 6 months); Amazon Bedrock is available on the Free plan",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Lightning AI Model APIs",
+          "offer_type": "credits",
+          "models": [],
+          "price": "Up to 40 million free tokens / up to 30 credits",
+          "ends_at": null,
+          "conditions": "No card; free credits usable for compute, inference and storage; Lightning AI may change grants or expiry at any time",
+          "quote": "Up to 40 million free tokens to start on Model APIs; the Free plan lists up to 30 credits ($1 = 1 credit) to start, usable for compute, inference and storage",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Nscale",
+          "offer_type": "credits",
+          "models": [
+            "GLM 5.3",
+            "Qwen3.8"
+          ],
+          "price": "$5 of free credit",
+          "ends_at": null,
+          "conditions": "No card; one-time sign-up credit; no stated expiry; card needed only to buy more credit; serverless platform does not log or train on content",
+          "quote": "$5 of free credit for every new account, usable on Nscale Serverless Inference",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Gonka Broker",
+          "offer_type": "free_tier",
+          "models": [
+            "MiniMax M2",
+            "DeepSeek V4 Flash",
+            "GLM-5.3-Flash",
+            "BGE-M3"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; requires verified mobile phone number, one free tier per number; at least 1M tokens of any model per calendar month, renewed on the 1st; unused tokens expire; commercial use not recorded",
+          "quote": "At least 1M tokens of any model in the catalogue every calendar month, renewed on the 1st",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "Synap by Linkrra",
+          "offer_type": "free_tier",
+          "models": [
+            "qwen3-coder-30b"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No card; 100,000 tokens and 50 requests/day for first 7 days, then 50,000 tokens and 10 requests/day; only qwen3-coder-30b; other models bill from credits; terms neither permit nor prohibit commercial use",
+          "quote": "qwen3-coder-30b only: 100,000 tokens and 50 requests a day for the first 7 days after sign-up, then 50,000 tokens and 10 requests a day, input and output counted, no card",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://bazaarlink.ai/free",
+      "title": "Free LLM API + Free AI API Key | 6 Models - BazaarLink",
+      "snippet": "Use a free AI API with 6 enabled models. Compare shared RPM, daily allowance, context and inputs. OpenAI-compatible; no credit card.",
+      "engine": "google cse",
+      "published": "",
+      "query": "free LLM API no credit card",
+      "state": "verified",
+      "code": null,
+      "sha256": "be9f47cfff99668f10a4635caffb58862f3632ca568a43e7e2130e83c73a8f5e",
+      "text_chars": 7800,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "BazaarLink",
+          "offer_type": "free_tier",
+          "models": [
+            "deepseek/deepseek-flash-free",
+            "qwen/qwen3.7-flash",
+            "nvidia/nemotron-3.5-lightning-free",
+            "stealth/glyph-cluster",
+            "reflection/beam-contributor",
+            "deepseek/deepseek-v4-flash-0731free"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No credit card required. Shared account limits: 10 RPM and 60 weighted units/day without credit; 20 RPM and 120 weighted units/day with credit. Site-wide free cap 20 RPM, 2 concurrent free requests per account. Daily counter resets at 00:00 UTC.",
+          "quote": "No credit: 10 RPM and 60 weighted units/day. With credit: 20 RPM and 120 weighted units/day. Shared across free models.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "BazaarLink",
+          "offer_type": "free_api",
+          "models": [
+            "deepseek/deepseek-flash-free",
+            "qwen/qwen3.7-flash",
+            "nvidia/nemotron-3.5-lightning-free",
+            "stealth/glyph-cluster",
+            "reflection/beam-contributor",
+            "deepseek/deepseek-v4-flash-0731free"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Sign up and get a free API key in under 60 seconds. No credit card, no waitlist. OpenAI-compatible endpoint at https://api.bazaarlink.ai/v1.",
+          "quote": "Sign up and get a free key in under 60 seconds. No credit card, no waitlist.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/topics/free-llm-api",
+      "title": "free-llm-api · GitHub Topics",
+      "snippet": "Get free LLM API keys — Groq, Gemini, Mistral, Cohere, OpenRouter, NVIDIA NIM, Cloudflare, GitHub Models. No credit card. Free OpenAI-compatible API keys for ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "free LLM API no credit card",
+      "state": "fetch_failed",
+      "code": "fetch_http_429"
+    },
+    {
+      "url": "https://llm.kiwi/",
+      "title": "LLM.kiwi: Kiwi LLM — Free OpenAI-Compatible AI/LLM API Endpoint",
+      "snippet": "Free to start. No credit card. Get your key in seconds. Low latency. Edge-deployed for fast ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "free LLM API no credit card",
+      "state": "verified",
+      "code": null,
+      "sha256": "038b55bbcc804fa1a86b329bf92545531a2d16ff3ffb466f369e3845d0bcff6e",
+      "text_chars": 4013,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "LLM.kiwi",
+          "offer_type": "free_api",
+          "models": [
+            "GPT-OSS-120B",
+            "Gemma 4",
+            "Nemotron 3",
+            "M3"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No credit card required; sign in with Google or GitHub to get an API key",
+          "quote": "Free OpenAI-compatible API access at api.llm.kiwi. Get your key, start building — no credit card required.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "LLM.kiwi",
+          "offer_type": "free_tier",
+          "models": [
+            "auto"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free to start; no credit card; API key issued in seconds",
+          "quote": "Free to start\nNo credit card. Get your key in seconds.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "WPinEU",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free WordPress hosting on European infrastructure with cPanel, LiteSpeed, NVMe storage, free SSL, daily backups, no advertisements",
+          "quote": "Free WordPress hosting on European infrastructure: cPanel, LiteSpeed, NVMe storage, free SSL, and daily backups — with no advertisements, ever.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://freeinference.org/",
+      "title": "FreeInference",
+      "snippet": "Create a free account with your email — no credit card needed. 02. Create an API key. Generate a key from your dashboard in one click. 03. Call the API. Use any ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "free LLM API no credit card",
+      "state": "verified",
+      "code": null,
+      "sha256": "0ba7e82c18eea1ba715651f23155a1b0cc9166326f29fed8a8c40da915492256",
+      "text_chars": 2305,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "FreeInference",
+          "offer_type": "free_api",
+          "models": [
+            "glm-5.3"
+          ],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No credit card required. Generous quota for research and prototyping. All prompts and responses are logged for research purposes.",
+          "quote": "An OpenAI-compatible API powered by frontier open models — free for the research community.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/luongnv89/freetokens",
+      "title": "GitHub - luongnv89/freetokens: Free AI Credits — aggregated, hand ...",
+      "snippet": "Free AI credit offers are scattered across X threads, Reddit posts, and vendor blogs, and limited-time promos expire before people hear about them. This project ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "free tokens developer promo",
+      "state": "extracted",
+      "code": null,
+      "sha256": "2d752f774c4ed5e09ddd888936f1fe422b0c08de9f3dd497943f36e0f366c32e",
+      "text_chars": 19939,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://www.tencentcloud.com/techpedia/147393",
+      "title": "How to Get Free AI API Tokens on TokenHub - 1M Free Tokens Guide",
+      "snippet": "Get 1M free tokens on TokenHub — Activate the one-million free token trial on the TokenHub promotion page, then generate an API key in the TokenHub quick-start ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "free tokens developer promo",
+      "state": "verified",
+      "code": null,
+      "sha256": "f415bf5d7a8972c08cfe5a5a4ec7ce9ed1e320477026a91d91886d051b0f08c7",
+      "text_chars": 7766,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "TokenHub (Tencent Cloud)",
+          "offer_type": "free_tier",
+          "models": [
+            "DeepSeek V3",
+            "DeepSeek V4 Flash",
+            "DeepSeek R1",
+            "Qwen3-235B"
+          ],
+          "price": "1,000,000 free tokens",
+          "ends_at": null,
+          "conditions": "New accounts; account-level allowance across all 14+ models; activate on TokenHub promotion page and generate API key in quick-start console; Singapore node; OpenAI-compatible API",
+          "quote": "TokenHub provides a one-million free token allowance for new accounts.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "TokenHub (Tencent Cloud)",
+          "offer_type": "price_cut",
+          "models": [
+            "DeepSeek V4 Flash"
+          ],
+          "price": "$0.14 per one million tokens",
+          "ends_at": null,
+          "conditions": "Paid usage after free allowance is consumed; same API key and base URL",
+          "quote": "the most cost-efficient model on the gateway at $0.14 per one million tokens",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    }
+  ]
+}

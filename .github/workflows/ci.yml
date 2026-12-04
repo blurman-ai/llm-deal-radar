@@ -1,29 +1,61 @@
 name: CI
 
+# Гейт проекта. Правило размещения — .agents/rules/15-gate-placement.md:
+# на pull request идёт всё, кроме набора тестов (их красные — добыча автора,
+# а обязательный контекст держал бы PR на каждом прогоне); после мержа в main —
+# тот же гейт плюс набор с порогом покрытия.
+#
+# Раннер только self-hosted: минуты машин GitHub оплачивает CEO. Метка приходит
+# из vars.CI_RUNNER, запасного значения нет — без метки прогон падает, а не
+# уезжает на чужую машину.
+
 on:
   pull_request:
+    branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
-  static-analysis:
-    name: static-analysis
-    uses: ./.github/workflows/baseline-static-analysis.yml
-    with:
-      runner: '["self-hosted","linux","x64"]'
-      python_version: '3.12'
-      ruff: true
-      format: true
-      import_linter: true
-      mypy: true
-
-  tests:
-    name: tests
-    runs-on: [self-hosted, linux, x64]
+  fast:
+    name: fast
+    # Быстрый гейт — ровно на pull request: его красные и есть добыча автора.
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ fromJSON(vars.CI_RUNNER) }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
         with:
-          python-version: '3.12'
-      - run: uv sync --locked
-      - run: uv run pytest
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Линт
+        run: uv run ruff check
+      - name: Типы
+        run: uv run mypy
+      - name: Границы слоёв
+        run: uv run lint-imports
+
+  full:
+    name: full
+    # Набор тестов — только на ветке интеграции: свой контекст, своя отмена.
+    if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: ci-full-${{ github.ref }}
+      cancel-in-progress: true
+    runs-on: ${{ fromJSON(vars.CI_RUNNER) }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Линт
+        run: uv run ruff check
+      - name: Типы
+        run: uv run mypy
+      - name: Границы слоёв
+        run: uv run lint-imports
+      - name: Набор тестов с порогом покрытия
+        run: uv run pytest --cov=llm_deal_radar --cov-report=term-missing

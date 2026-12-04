@@ -70,6 +70,10 @@ SWE, новые frontier-модели.
 
 ## Открыто
 
-- Поисковый API: SearXNG на VDS, Brave, Tavily или Exa — решает task-0002.
+- ~~Поисковый API: SearXNG на VDS, Brave, Tavily или Exa~~ — решено 04.12.2026:
+  DeepSeek Search API и Fetch API тем же ключом, что и извлечение (task-0002,
+  [docs/architecture.md](../docs/architecture.md)). Самохостный SearXNG не
+  годится: движки без ключей блокируют IP; Brave и Tavily не проверены — нет
+  аккаунтов.
 - Как получать X/Twitter без платного API: пока только через выдачу поисковиков.
 - Какие сайты-агрегаторы промо надёжны настолько, чтобы держать их как ленты.
