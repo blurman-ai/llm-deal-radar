@@ -70,6 +70,12 @@ uv run python -m llm_deal_radar.pipeline             # пустой прогон
 uv run uvicorn llm_deal_radar.main:app --port 8000   # сервис, нужен DEEPSEEK_API_KEY
 ```
 
+## Гейт
+
+Локально — команды выше; в CI — `.github/workflows/ci.yml` на self-hosted
+раннере `hostvds-xr2` (метки `self-hosted, Linux, X64`, переменная репозитория
+`CI_RUNNER`). Хостинг GitHub запрещён: минуты оплачивает CEO.
+
 ## Что стоит знать до того, как трогать код
 
 ### Задачи ведутся в файлах, трекера нет
