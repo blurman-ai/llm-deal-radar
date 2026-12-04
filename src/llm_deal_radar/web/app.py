@@ -6,7 +6,10 @@ from pydantic import BaseModel
 
 from llm_deal_radar import __version__
 from llm_deal_radar.config import Settings
+from llm_deal_radar.domain import TriggerKind
 from llm_deal_radar.logging import configure_logging
+from llm_deal_radar.pipeline.runner import expire_stored_runs, run_once
+from llm_deal_radar.pipeline.scheduler import create_scheduler
 
 
 class HealthResponse(BaseModel):
@@ -19,7 +22,17 @@ class HealthResponse(BaseModel):
 async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = app.state.settings
     configure_logging(settings.log_level)
+
+    def scheduled_run() -> None:
+        run_once(settings, TriggerKind.SCHEDULED)
+
+    def expire_runs() -> None:
+        expire_stored_runs(settings)
+
+    scheduler = create_scheduler(settings, scheduled_run, expire_runs)
+    scheduler.start()
     yield
+    scheduler.shutdown(wait=False)
 
 
 def create_app(settings: Settings) -> FastAPI:
