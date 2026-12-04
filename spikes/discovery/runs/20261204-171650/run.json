@@ -1,0 +1,847 @@
+{
+  "run_id": "20261204-171650",
+  "started": "2026-12-04T17:21:11",
+  "elapsed_sec": 260.8,
+  "model": "deepseek-flash",
+  "search_engine": "searxng",
+  "peak_pricing": false,
+  "cost_usd": 0.019562,
+  "usage": {
+    "input": 128504,
+    "output": 478,
+    "reasoning": 0,
+    "input_cache_hit": 0,
+    "input_cache_miss": 128504
+  },
+  "queries": [
+    {
+      "query": "free unlimited tokens coding agent",
+      "source": "general",
+      "results": 10,
+      "engines": [
+        "bing",
+        "brave",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "LLM API free tier credits",
+      "source": "general",
+      "results": 10,
+      "engines": [
+        "brave",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "coding agent unlimited plan promo",
+      "source": "general",
+      "results": 10,
+      "engines": [
+        "brave"
+      ],
+      "error": null
+    },
+    {
+      "query": "free LLM API no credit card",
+      "source": "general",
+      "results": 10,
+      "engines": [
+        "bing",
+        "brave",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "LLM API price cut discount",
+      "source": "general",
+      "results": 10,
+      "engines": [
+        "brave",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "free tokens developer promo",
+      "source": "general",
+      "results": 10,
+      "engines": [
+        "bing",
+        "brave",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "DeepSeek free",
+      "source": "grid:DeepSeek",
+      "results": 10,
+      "engines": [
+        "bing",
+        "brave",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "DeepSeek coding plan",
+      "source": "grid:DeepSeek",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "GLM unlimited",
+      "source": "grid:GLM",
+      "results": 10,
+      "engines": [
+        "bing"
+      ],
+      "error": null
+    },
+    {
+      "query": "GLM % off",
+      "source": "grid:GLM",
+      "results": 4,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Kimi promo",
+      "source": "grid:Kimi",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Kimi free",
+      "source": "grid:Kimi",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "MiniMax free until",
+      "source": "grid:MiniMax",
+      "results": 5,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Qwen credits",
+      "source": "grid:Qwen",
+      "results": 0,
+      "error": "search_engines_down",
+      "detail": "[['brave', 'Suspended: too many requests'], ['duckduckgo', 'timeout'], ['google cse', 'Suspended: too many requests'], ['qwant', 'Suspended: access denied'], ['yahoo', 'timeout']]"
+    },
+    {
+      "query": "Qwen price cut",
+      "source": "grid:Qwen",
+      "results": 1,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "SWE coding plan",
+      "source": "grid:SWE",
+      "results": 2,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "SWE off-peak",
+      "source": "grid:SWE",
+      "results": 10,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Devin price cut",
+      "source": "grid:Devin",
+      "results": 7,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Devin unlimited",
+      "source": "grid:Devin",
+      "results": 8,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Cursor discount",
+      "source": "grid:Cursor",
+      "results": 10,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Cursor credits",
+      "source": "grid:Cursor",
+      "results": 10,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "OpenCode % off",
+      "source": "grid:OpenCode",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "OpenCode discount",
+      "source": "grid:OpenCode",
+      "results": 10,
+      "engines": [
+        "bing"
+      ],
+      "error": null
+    },
+    {
+      "query": "OpenRouter off-peak",
+      "source": "grid:OpenRouter",
+      "results": 4,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "OpenRouter unlimited tokens",
+      "source": "grid:OpenRouter",
+      "results": 0,
+      "error": "search_engines_down",
+      "detail": "[['brave', 'Suspended: too many requests'], ['duckduckgo', 'timeout'], ['google cse', 'Suspended: too many requests'], ['qwant', 'Suspended: access denied'], ['yahoo', 'timeout']]"
+    },
+    {
+      "query": "NVIDIA NIM unlimited tokens",
+      "source": "grid:NVIDIA NIM",
+      "results": 10,
+      "engines": [
+        "bing"
+      ],
+      "error": null
+    },
+    {
+      "query": "NVIDIA NIM promo",
+      "source": "grid:NVIDIA NIM",
+      "results": 10,
+      "engines": [
+        "bing"
+      ],
+      "error": null
+    },
+    {
+      "query": "Groq free",
+      "source": "grid:Groq",
+      "results": 0,
+      "error": "search_engines_down",
+      "detail": "[['brave', 'Suspended: too many requests'], ['duckduckgo', 'timeout'], ['google cse', 'Suspended: too many requests'], ['qwant', 'Suspended: access denied'], ['yahoo', 'timeout']]"
+    },
+    {
+      "query": "Groq coding plan",
+      "source": "grid:Groq",
+      "results": 0,
+      "error": "search_engines_down",
+      "detail": "[['brave', 'Suspended: too many requests'], ['duckduckgo', 'timeout'], ['google cse', 'Suspended: too many requests'], ['qwant', 'Suspended: access denied'], ['yahoo', 'timeout']]"
+    },
+    {
+      "query": "Google AI Studio unlimited",
+      "source": "grid:Google AI Studio",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Google AI Studio % off",
+      "source": "grid:Google AI Studio",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Mistral promo",
+      "source": "grid:Mistral",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Mistral free",
+      "source": "grid:Mistral",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "SambaNova free until",
+      "source": "grid:SambaNova",
+      "results": 0,
+      "error": "search_engines_down",
+      "detail": "[['brave', 'Suspended: too many requests'], ['duckduckgo', 'timeout'], ['google cse', 'Suspended: too many requests'], ['qwant', 'Suspended: access denied'], ['yahoo', 'timeout']]"
+    },
+    {
+      "query": "Cerebras credits",
+      "source": "grid:Cerebras",
+      "results": 0,
+      "error": "search_engines_down",
+      "detail": "[['brave', 'too many requests'], ['duckduckgo', 'timeout'], ['google cse', 'too many requests'], ['qwant', 'access denied'], ['yahoo', 'timeout']]"
+    },
+    {
+      "query": "Cerebras price cut",
+      "source": "grid:Cerebras",
+      "results": 0,
+      "error": "search_engines_down",
+      "detail": "[['brave', 'Suspended: too many requests'], ['duckduckgo', 'timeout'], ['google cse', 'Suspended: too many requests'], ['qwant', 'Suspended: access denied'], ['yahoo', 'timeout']]"
+    },
+    {
+      "query": "Cloudflare Workers AI coding plan",
+      "source": "grid:Cloudflare Workers AI",
+      "results": 8,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Cloudflare Workers AI off-peak",
+      "source": "grid:Cloudflare Workers AI",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Kilo price cut",
+      "source": "grid:Kilo",
+      "results": 8,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Kilo unlimited",
+      "source": "grid:Kilo",
+      "results": 3,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Cline discount",
+      "source": "grid:Cline",
+      "results": 1,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Cline credits",
+      "source": "grid:Cline",
+      "results": 4,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Codex % off",
+      "source": "grid:Codex",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Codex discount",
+      "source": "grid:Codex",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    }
+  ],
+  "counts": {
+    "queries": 44,
+    "query_errors": 7,
+    "candidates": 225,
+    "fetched": 12,
+    "model_calls": 11,
+    "verified_offers": 5,
+    "unverified_offers": 0
+  },
+  "candidates": [
+    {
+      "url": "http:///go/v1/ARnShwbY6mcwaxLLXAH_z8PZJ1rv26NhZa-RhJYQgmKQDNmh-6WKedSuYQKbw7ea9NgSBh5zb9-vezFDTi9fMsEpN04GiTHPLdecLCks535JYF6C88TB9Cx1ge4BK-e__Yqfj3vI18cPPuzunE3XfL7UwZGkLhQauts6bvNv1eMPMHb_a5SL6VyCotd_PstNRbvFT17wHalWcXk7nmYgl9ne7ww",
+      "title": "DeepSeek Free Tier 2026 — Free Models, Credits & Limits | Price ...",
+      "snippet": "Yes, DeepSeek offers free access. DeepSeek gives every new account a one-time 5-million-token grant on sign-up (no credit card), usable across all models.",
+      "engine": "brave",
+      "published": "",
+      "query": "DeepSeek free",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "http:///go/v1/ARv1qJLNKsbqaxLLIAHNGkLsIF-gvkoKY4DW1ki9j8Rro7oSRC3NFlwDEibO9JyKKTLSmxWBVzxLARJ_z4rvATlZcf9XqyzbW5UrcPzlFJbAeZ7WkCxf74UChYbEBaXQaffqwA4Fu0WhyrJhvD_5MnZeW0afZ6hMxd-X5msy_5k62Ura1RtqEcvHOz2rsnlR7nuNeomYfE20emky8FbYBg",
+      "title": "LLM APIs: every free credit, free tier and startup program we track ...",
+      "snippet": "| Fireworks AI | Muse Glimmer 30B SFT free through November 30 (UI + Serverless Training API) | LLM APIs | free tier | Anyone (no credit card required) | fireworks.ai ↗ | Nov 19, 2026, 5:43 AM ET |",
+      "engine": "brave",
+      "published": "2026-11-19T00:00:00",
+      "query": "LLM API free tier credits",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "http:///go/v1/AbF4YP_bK7h3axLLIAGab1mV_ckjF1gVai1OLXo0gDEBmKlBXQ9fqLXPnVhVhL1-isG8jDwBd81QRel12kNYqa-2UbeTn8ULGRDuGGwTmCLcnLpeokBA4rAJuGQhbgNKW02GMod_8YqrjkC0JC08bSGJFd6FuveLaNLnJA8dDWm8GKCVTn7HAw",
+      "title": "Wideband Coding Plan",
+      "snippet": "Promo code applied: free access with no card. … Flat-rate plan for coding agents · Unlimited DeepSeek V4.1 Flash for Claude Code, OpenCode and Cline.",
+      "engine": "brave",
+      "published": "",
+      "query": "coding agent unlimited plan promo",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "http:///go/v1/AbF4YP_bK7h3axLLIAGab1mV_ckjF1gVai1OLXo0iXjX8YeOvS1sl5CtpliwQXl8WpSpmMMOsBs2FIqXy-msCm1A508KXC9QvA4NB8_VRy1KpmbiAVWljEgQ0dKEx8RL1KRbw2OYB1-K9E_H8bT7Lc_YKTfKOK6BLuhDkLsIpcJ_wyv9708RP-7GCA",
+      "title": "CodingFleet — AI Coding Agent and Tools with 40+ Models",
+      "snippet": "20 free credits every month, no card needed · Try the Unlimited plan free for 7 days",
+      "engine": "brave",
+      "published": "",
+      "query": "coding agent unlimited plan promo",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "http:///go/v1/AZ5xEeDZ0fh5axLLIAEJbrF9U2cy44OvBQU4BAfPgE3nx5S0Ilf6kjXz5mHZbZYk67Rh61tCC2vEwnm7U9CKrN2usDg5Ks1Qu03BpfAF8n98wmbvYfvP6PfG8X1s2dybR4K6oXFWuL9smbQg0BmFjhfL1xc_CaFl1pUz1EGYd1Eyft6r6fSLcqvz9iQQghLTOMo8gVgCKHqew22FGGkcNgs",
+      "title": "GitHub - mnfst/awesome-free-llm-apis: List of Permanent Free LLM ...",
+      "snippet": "Free models with no credit card and no API key required.",
+      "engine": "brave",
+      "published": "2026-11-27T05:59:22",
+      "query": "free LLM API no credit card",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "https://highlightsx.github.io/",
+      "title": "GitHub Highlights | New open source, explained",
+      "snippet": "It costs nothing. Unlimited documents, unlimited businesses, digital signing, the Israel Invoice connection, Open Format export and the AI features are all on the free plan, and r",
+      "engine": "wiby",
+      "published": "",
+      "query": "free unlimited tokens coding agent",
+      "state": "verified",
+      "code": null,
+      "sha256": "9a52ff29df2d1f4355697ca01bd1d90779a8f6ad9902033b29478d45a9f32cde",
+      "text_chars": 10913,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Slate",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": "0",
+          "ends_at": null,
+          "conditions": "Unlimited documents, unlimited businesses, digital signing, the Israel Invoice connection, Open Format export and the AI features are all on the free plan; registration does not ask for a card; no paid tier.",
+          "quote": "It costs nothing. Unlimited documents, unlimited businesses, digital signing, the Israel Invoice connection, Open Format export and the AI features are all on the free plan, and registration does not ask for a card. There is no paid tier to upgrade to.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "http:///go/v1/AeoRGKCEunkKaxLLIAG8xjFrr02C58Kyf7eIxrvrgEkFLJW-44e5HAepoaj9g6QoxT_eMn7wdGWkuum3OqrkQS_6QiiaGKtXA3qQ7m4G4TOFePV5JVK-X1_3pa73dXbW6CeBFsM-cDx4-Xgoa-XmpSOqLwndOm__w1yuyUgOWF3xaOGAfyEAFiyRVvHuJgEIQz2xUophKmN_FS4lnLP31QTsY0dwoAY",
+      "title": "Free AI Coding Agents (2026): Which Are Actually Unlimited?",
+      "snippet": "Whatever you have, raise Ollama's ... 64000 tokens, because its default is 4K on GPUs under 24 GiB, and pick a model with tool support.",
+      "engine": "brave",
+      "published": "2026-11-29T00:00:00",
+      "query": "free unlimited tokens coding agent",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "https://memalign.github.io/",
+      "title": "memalign.github.io",
+      "snippet": "and fast iteration. Credits and tools: I used royalty free music . Credit: Alien Forest (Loop) Music by https://www.free-stock-music.com As usual, I used my PCEImage Editor to cre",
+      "engine": "wiby",
+      "published": "",
+      "query": "LLM API free tier credits",
+      "state": "extracted",
+      "code": null,
+      "sha256": "f4bcfe5e5ebaa0dc882001803818908b1b8257fe689ac160e620827d6c933f10",
+      "text_chars": 34502,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "http:///go/v1/ARv1qJLNKsbqaxLLIAHNGkLsIF-gvkoKY4DW1ki9gHXVO_kHEZozBNMZGg3lA2Q4miox5iNNkxeBBmu94gzJfpEX9q7inST3y30O_00JWdo5FwF8MzkJOSS_n413-VzZ6UwcMjCi7ruX46ou7PSIp8HPhou2Vdjm5KVN3xgKrsXaTzIb6yhlhkQ6Mz0_8wY",
+      "title": "Free LLM API Tiers: Limits by Provider, Verified | BenchLM.ai",
+      "snippet": "Cerebras grants a $5 credit after a card is added. DeepSeek, Anthropic, Together AI, xAI and Hugging Face publish no free tier.",
+      "engine": "brave",
+      "published": "2026-11-25T19:53:03",
+      "query": "LLM API free tier credits",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "http:///go/v1/ARv1qJLNKsbqaxLLIAHNGkLsIF-gvkoKY4DW1ki9gl_g47J2HirAQq7tpbmUn6aWRC0FusPEA4MT8Vi14STQX4mPzKZvy8CRoea9UgvRBm_jA3SDF6_6pz68ViOcnFIq0fflYdUUTYkmpvo93vAYfst62lfIX29KN0gOiS_0tlAb7qSUu7geIw8iw2BCecrJCPW8hYzm7cqc_e4f9yW6qbWGhMuL2qxUpp33vMhADw",
+      "title": "Free LLM API in 2026: 13 Options Ranked and Compared",
+      "snippet": "Permanent free tiers give you indefinite access without a credit card or expiry. You manage rate limits, nothing else.",
+      "engine": "brave",
+      "published": "2026-09-24T21:04:19",
+      "query": "LLM API free tier credits",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "http:///go/v1/AbF4YP_bK7h3axLLIAGab1mV_ckjF1gVai1OLXo0kU6QlbtvhQ6rK9zYDnnNwGMpeoaLO6lIcV_ELea6ywyKF05x4KV5wH-uuYuCXZOfrnhpakx-lRcAxWvPzwoGYTeuK6h2NgBTlMnblDlminkjeI2TJf7bcKnKXIwwwFVcpYJ09-zmqRFA9DxaN3EIP_V5hPoG",
+      "title": "CodingFleet Pricing",
+      "snippet": "The Pro plan costs $7 per month. … New subscribers can try the Unlimited plan free for 7 days.",
+      "engine": "brave",
+      "published": "",
+      "query": "coding agent unlimited plan promo",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "http:///go/v1/AbF4YP_bK7h3axLLIAGab1mV_ckjF1gVai1OLXo0gS7A2StF0Ajqa9NOFklULmBygFPGdgW_oJt4KCFq6_GzfPBzF4RZj5CPy0G7XA0lcEmGtPNCnCiZWCGkfDH_7gOMi_ol5QKf3-GaXwLa_qa_hSIWzgXueo0iTSQhk-UVVLV_xAs067RxuRZHltG8egDQTgL-pY0gq-VhRXWRJkWAU0cZDEVsKw0",
+      "title": "Free AI Coding Agents (2026): Which Are Actually Unlimited?",
+      "snippet": "The closest thing to unlimited is an open-source agent such as OpenCode, Pi, Cline, Kilo Code or Aider on a local model through Ollama or LM Studio, which…",
+      "engine": "brave",
+      "published": "2026-11-29T00:00:00",
+      "query": "coding agent unlimited plan promo",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "http:///go/v1/AbF4YP_bK7h3axLLIAGab1mV_ckjF1gVai1OLXo0g1ywA0spbLUVsJNSxB8kUntVjRRCBOiT6JEJHJJMn3i0RATIDcxdpZU2mD_4QnabNoWAh8MSNFl5rV7Wj1rNu7XWqEGk_nXlg4wMrnfDFB13E8SD7UmARI02VPA4rZCMmfiIVlgT1bLlhSQoj_MuRfapfP0vfKhRSShwi9lczzzkDg",
+      "title": "GitHub - codertesla/ai-coding-deals: Money-saving guide to AI coding ...",
+      "snippet": "Free (2,000 completions/mo) Pro: $10/mo (1,500 credits) Pro+: $39/mo (7,000 credits) Max: $100/mo (20,000 credits) Business: $19/seat (1,900 credits)…",
+      "engine": "brave",
+      "published": "2026-11-04T16:48:28",
+      "query": "coding agent unlimited plan promo",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "https://opencagedata.com/sdks",
+      "title": "OpenCage Geocoding API Software Libraries and SDKs",
+      "snippet": "API requests/day - No credit card required This image shows the node density of OpenStreetMap data in summer 2015. It&#39;s one of many data sources we use. Data © OpenStreetMap contr",
+      "engine": "wiby",
+      "published": "",
+      "query": "free LLM API no credit card",
+      "state": "verified",
+      "code": null,
+      "sha256": "c3be992167f88bff2ede163cffde69d49d2212b3b5fd644f76764b9851ad1a46",
+      "text_chars": 6166,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "OpenCage",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No credit card required",
+          "quote": "Start your free trial\n2,500 geocoding API requests/day\n•\nNo credit card required",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "http://pketh.org/",
+      "title": "pketh.org",
+      "snippet": "student/financial needs discounts). The lifetime plan is priced at ~3× the yearly price because that was the average churn length at the time. But I think that in general, 3-4 yea",
+      "engine": "wiby",
+      "published": "",
+      "query": "LLM API price cut discount",
+      "state": "extracted",
+      "code": null,
+      "sha256": "04f5a7cda7bfd8c2ae461482640fff4e6ebe73e34798b661ced1ab570b9bb9e2",
+      "text_chars": 37960,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "http:///go/v1/AVvJtpmRz8sZaxLLIAHkN-RtTt98hhO5V5VPAvzsidodhKdbFMgYiHs2ZEW0G1tKnLY8L6fipz6RpTCxqnXmzyRPP38xiWdvfM2bVxwrbqk8kKK_vWVZuYr5KyDmx2QiWb1rNbhvuDu3kY58CtFICqUc3ad495FKZQnZIcjJbRh9D59NcvQmzyPu5sFi_ceE0A4Ftl01vUR8iqRq4cf02QGxO7LUz1QB",
+      "title": "How to Cut Your LLM API Bill by 80% — The Five Levers, Ranked",
+      "snippet": "Every major provider sells the same discount: submit requests as an asynchronous batch, accept results within 24 hours (usually much faster), pay half price — on input and output.",
+      "engine": "brave",
+      "published": "2026-09-07T00:00:00",
+      "query": "LLM API price cut discount",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "http:///go/v1/AVvJtpmRz8sZaxLLIAHkN-RtTt98hhO5V5VPAvzshUVVzMgNyTSXezh1FSQhZsGNBHxdRHSMYzdqR6AJrqZR2kwN1hT_W4H02w8gpWxq_ccMvsz5f9anYBEhKG64wW8fk5-P8vNjXA1_AP_Da4Ubqy2fr9iLT2ufM1mdDD4GZG3McfdNBwgETX-S9uh9xGZeJ_NfqFRYKCTt_se77v48HrAIPcn7n_X047-N_rfsbAbslWOnZK6DoRy9mrjuy-RG6ffaVId6AckYq4g791NgpuSntP7RufP45UghtToRDQ",
+      "title": "How to Cut Your LLM API Bill in 2026 (Caching, Cheaper Routes and ...",
+      "snippet": "Cut an LLM API bill by caching repeated input (up to 98% off), sending traffic off-peak or in batches, picking the cheapest host, and capping max_tokens.",
+      "engine": "brave",
+      "published": "2026-11-27T00:00:00",
+      "query": "LLM API price cut discount",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "http:///go/v1/ARVGKGvXe-1QaxLLXAGBNK6HNBhNROmJ_lYHOfB4gS9bNNCoBHVhmooXNOEt6okGBTm9QzC1XGy_S0oztB7qU8E02ZNeTjb81k0FMUs3BoD8z-9aES6gLWunwuOpwvRyv7JRkh3R8uymNxbsSxPWljrUOOh1CC92Erjpxn10TZBZILfBiDC5Llfq2_pzyyTAqYGhSwoL1HKTeq49BpoC",
+      "title": "Free LLM API Credits, GPU Grants & Agentic IDE Perks for AI ...",
+      "snippet": "Claim Free API Tokens & Chat Access on Z.ai with this verified 2026 offer.",
+      "engine": "brave",
+      "published": "",
+      "query": "free tokens developer promo",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "http:///go/v1/ARVGKGvXe-1QaxLLXAGBNK6HNBhNROmJ_lYHOfB4gKmwC_crbvXlHd4rOC4MYUrWUZ7JjZ5CKvW3tdVmfOFFmvli4aAYxNyvQfacH8uNaOBpi-6aWBmAn4fazBCn3mKuQlu4mo_G-CSucaERn8Dqn-Eftr-DtwFAyYecWGavMHUHzLzTdKI1L8vQyA0",
+      "title": "Free AI Credits: Find $49,000,000+ in Verified Developer Grants ...",
+      "snippet": "Find $49M+ in verified free AI credits, 344M free model tokens, and 152 active developer grants across AWS, Google, Groq, OpenRouter, and more.",
+      "engine": "brave",
+      "published": "2026-10-07T00:00:00",
+      "query": "free tokens developer promo",
+      "state": "fetch_failed",
+      "code": "fetch_network"
+    },
+    {
+      "url": "https://www.system-rescue.org/Detailed-packages-list/",
+      "title": "SystemRescue - Package included in SystemRescue",
+      "snippet": "ding-libs 0.7.0-1 discount 3.0.2.0-1 dislocker 0.7.3-7 dmidecode 3.7-1 dmraid 1.0.0.rc16.3-15 dnsmasq 2.93-1 dnssec-anchors 20250524-1 dool 1.3.8-1 dosfstools 4.2-5 double-convers",
+      "engine": "wiby",
+      "published": "",
+      "query": "Cursor discount",
+      "state": "extracted",
+      "code": null,
+      "sha256": "0b92fb42d2c609bf4f369826e565157d1820cf8c7ceea550b2b608086621a131",
+      "text_chars": 18418,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "http://mynor.org/mycpu/index1.htm",
+      "title": "www.mycpu.eu     The MyCPU - Project  by Dennis Kuschel",
+      "snippet": "all MyCPU boards for a discount price of only 79.00 Euro. And they also offer a backplane for your computer replica for only 29.00 Euro. 2023-03-24 Today I present a new computer",
+      "engine": "wiby",
+      "published": "",
+      "query": "Cursor discount",
+      "state": "verified",
+      "code": null,
+      "sha256": "7d7961ea2feadbbc2f3c70305f53c11922a59f5fcfd26c3627b86b6fe9e11f4e",
+      "text_chars": 12887,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "BudgeTronics",
+          "offer_type": "discount",
+          "models": [
+            "MyCPU"
+          ],
+          "price": "79.00 Euro",
+          "ends_at": null,
+          "conditions": "complete set of all MyCPU boards",
+          "quote": "They offer the complete set of all MyCPU boards for a discount price of only 79.00 Euro.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "BudgeTronics",
+          "offer_type": "other",
+          "models": [
+            "MyCPU"
+          ],
+          "price": "29.00 Euro",
+          "ends_at": null,
+          "conditions": "backplane for your computer replica",
+          "quote": "And they also offer a backplane for your computer replica for only 29.00 Euro.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "http://www.dansdata.com/altindex.html",
+      "title": "Dan&#39;s Data - Full Index",
+      "snippet": "your CPU cooler at a discount price! Macpower DigitalDoc5 - Eight fans. Eight temperature probes. Pretty display. Any use? OCZ Performance Series SDRAM and Thermaltake Memory Cool",
+      "engine": "wiby",
+      "published": "",
+      "query": "Cursor discount",
+      "state": "extracted",
+      "code": null,
+      "sha256": "010de935adc0418eee5f70e417d498ac52ffbb0d182cc45ac83a77b39a30b793",
+      "text_chars": 116870,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://thomasokken.com/free42/",
+      "title": "Free42 : An HP-42S Calculator Simulator",
+      "snippet": "that work with unlimited-length strings, on the stack, and a new list data type, which is an ordered collection of objects of any type, including other lists. List Editing Free42",
+      "engine": "wiby",
+      "published": "",
+      "query": "Google AI Studio unlimited",
+      "state": "extracted",
+      "code": null,
+      "sha256": "6cf639f4ff14bc54b19b3c45c1d62ad4fe033d1c92ba27ee2b2cdf985282c9ab",
+      "text_chars": 82940,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://jimbovard.com/",
+      "title": "James Bovard author page",
+      "snippet": "No Vaccination Against Unlimited Political Power Federal Judge Frees Ozturk the Op-Ed Writer Will Trump Follow Nixon&#39;s Road to Ruin? Political Slavery in the Covid Era Fox News :",
+      "engine": "wiby",
+      "published": "",
+      "query": "Kilo unlimited",
+      "state": "extracted",
+      "code": null,
+      "sha256": "b779b0373d616f764a248fe3608ae622b0f58f0bc6063483c5cbff50a799dbea",
+      "text_chars": 74451,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://www.florin.ms/",
+      "title": "index.html",
+      "snippet": "you can ask for a discount with the PROMO25 code.   THE WEBBS WHO DID SO MUCH OF THE RESEARCH OF THE &#39;ENGLISH&#39; CEMETERY BOOK &#39;WHITE SILENCE&#39;, PUBLISHED THE FOLLOWING: Diana W",
+      "engine": "wiby",
+      "published": "",
+      "query": "Codex discount",
+      "state": "verified",
+      "code": null,
+      "sha256": "61e8fa41b85975222dc842d80ec3efc4e71c93961d49f51949ffe7d2d1963576",
+      "text_chars": 54877,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Cambridge Scholars Publishing",
+          "offer_type": "discount",
+          "models": [],
+          "price": "£79.99",
+          "ends_at": null,
+          "conditions": "Register when ordering and ask for a discount with the PROMO25 code.",
+          "quote": "If you register when ordering you can ask for a discount with the PROMO25 code.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://www.deepseek.com/",
+      "title": "DeepSeek | Into the Unknown",
+      "snippet": "DeepSeek is an AI research company focused on building world-leading general artificial intelligence. We develop and open-source …Read more",
+      "engine": "bing",
+      "published": "",
+      "query": "DeepSeek free",
+      "state": "skipped",
+      "code": "no_offer_words",
+      "sha256": "27a8d2cf1cdbdbf860b4fe94cf63095d33916407dfd440dcbac9f8e882ffd306",
+      "text_chars": 942
+    },
+    {
+      "url": "https://www.deepseek.com/en/platform/",
+      "title": "DeepSeek | API Platform",
+      "snippet": "Build new products, experiences, and workflows with the DeepSeek V4 series Start Building View API Docs",
+      "engine": "bing",
+      "published": "",
+      "query": "DeepSeek free",
+      "state": "extracted",
+      "code": null,
+      "sha256": "f69255b1088f8b4cc72f935ef63cc8eb9286acfc99b86ec45acc8fe610b5ec4b",
+      "text_chars": 1185,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://download.deepseek.com/",
+      "title": "DeepSeek App",
+      "snippet": "下载 DeepSeek 应用 - 您的智能助手，随时随地享受 AI 服务。 支持 iOS 和 Android 平台。 | Download DeepSeek App - Your …Read more",
+      "engine": "bing",
+      "published": "",
+      "query": "DeepSeek free",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://www.kimi.com/en",
+      "title": "Kimi AI Official Site | K3.1 Pro Launches with Upgraded Coding ...",
+      "snippet": "Kimi K3.1 Pro is now live. Easily tackle complex coding projects, build 3D models, and conduct in-depth financial research. More …",
+      "engine": "bing",
+      "published": "",
+      "query": "Kimi promo",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://www.kimi.com/",
+      "title": "Kimi AI 官网：K3.1 Pro 上线，编程与智能体任务全面升级",
+      "snippet": "全新 Kimi K3.1 Pro 正式上线：轻松应对复杂编程项目、构建 3D 模型、开展深度金融研究，以更强大的智能体能力，高效完成更多复 …",
+      "engine": "bing",
+      "published": "",
+      "query": "Kimi promo",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    }
+  ]
+}

@@ -1,0 +1,3001 @@
+{
+  "run_id": "20261204-173045",
+  "started": "2026-12-04T17:35:06",
+  "elapsed_sec": 261.1,
+  "model": "deepseek-flash",
+  "search_engine": "searxng",
+  "peak_pricing": false,
+  "cost_usd": 0.001511,
+  "usage": {
+    "input": 144078,
+    "output": 1058,
+    "reasoning": 0,
+    "input_cache_hit": 141056,
+    "input_cache_miss": 3022
+  },
+  "queries": [
+    {
+      "query": "free unlimited tokens coding agent",
+      "source": "general",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "LLM API free tier credits",
+      "source": "general",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "coding agent unlimited plan promo",
+      "source": "general",
+      "results": 10,
+      "engines": [
+        "bing"
+      ],
+      "error": null
+    },
+    {
+      "query": "free LLM API no credit card",
+      "source": "general",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "LLM API price cut discount",
+      "source": "general",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "free tokens developer promo",
+      "source": "general",
+      "results": 8,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "DeepSeek free",
+      "source": "grid:DeepSeek",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "DeepSeek coding plan",
+      "source": "grid:DeepSeek",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "GLM unlimited",
+      "source": "grid:GLM",
+      "results": 10,
+      "engines": [
+        "bing"
+      ],
+      "error": null
+    },
+    {
+      "query": "GLM % off",
+      "source": "grid:GLM",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Kimi promo",
+      "source": "grid:Kimi",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Kimi free",
+      "source": "grid:Kimi",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "MiniMax free until",
+      "source": "grid:MiniMax",
+      "results": 5,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Qwen credits",
+      "source": "grid:Qwen",
+      "results": 10,
+      "engines": [
+        "bing"
+      ],
+      "error": null
+    },
+    {
+      "query": "Qwen price cut",
+      "source": "grid:Qwen",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "SWE coding plan",
+      "source": "grid:SWE",
+      "results": 2,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "SWE off-peak",
+      "source": "grid:SWE",
+      "results": 10,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Devin price cut",
+      "source": "grid:Devin",
+      "results": 7,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Devin unlimited",
+      "source": "grid:Devin",
+      "results": 8,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Cursor discount",
+      "source": "grid:Cursor",
+      "results": 10,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Cursor credits",
+      "source": "grid:Cursor",
+      "results": 10,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "OpenCode % off",
+      "source": "grid:OpenCode",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "OpenCode discount",
+      "source": "grid:OpenCode",
+      "results": 10,
+      "engines": [
+        "bing"
+      ],
+      "error": null
+    },
+    {
+      "query": "OpenRouter off-peak",
+      "source": "grid:OpenRouter",
+      "results": 4,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "OpenRouter unlimited tokens",
+      "source": "grid:OpenRouter",
+      "results": 0,
+      "error": "search_engines_down",
+      "detail": "[['brave', 'Suspended: too many requests'], ['duckduckgo', 'timeout'], ['google cse', 'Suspended: too many requests'], ['qwant', 'Suspended: access denied'], ['yahoo', 'timeout']]"
+    },
+    {
+      "query": "NVIDIA NIM unlimited tokens",
+      "source": "grid:NVIDIA NIM",
+      "results": 10,
+      "engines": [
+        "bing"
+      ],
+      "error": null
+    },
+    {
+      "query": "NVIDIA NIM promo",
+      "source": "grid:NVIDIA NIM",
+      "results": 10,
+      "engines": [
+        "bing"
+      ],
+      "error": null
+    },
+    {
+      "query": "Groq free",
+      "source": "grid:Groq",
+      "results": 0,
+      "error": "search_engines_down",
+      "detail": "[['brave', 'Suspended: too many requests'], ['duckduckgo', 'timeout'], ['google cse', 'Suspended: too many requests'], ['qwant', 'Suspended: access denied'], ['yahoo', 'timeout']]"
+    },
+    {
+      "query": "Groq coding plan",
+      "source": "grid:Groq",
+      "results": 0,
+      "error": "search_engines_down",
+      "detail": "[['brave', 'Suspended: too many requests'], ['duckduckgo', 'timeout'], ['google cse', 'Suspended: too many requests'], ['qwant', 'Suspended: access denied'], ['yahoo', 'timeout']]"
+    },
+    {
+      "query": "Google AI Studio unlimited",
+      "source": "grid:Google AI Studio",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Google AI Studio % off",
+      "source": "grid:Google AI Studio",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Mistral promo",
+      "source": "grid:Mistral",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Mistral free",
+      "source": "grid:Mistral",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "SambaNova free until",
+      "source": "grid:SambaNova",
+      "results": 0,
+      "error": "search_engines_down",
+      "detail": "[['brave', 'Suspended: too many requests'], ['duckduckgo', 'timeout'], ['google cse', 'Suspended: too many requests'], ['qwant', 'Suspended: access denied'], ['yahoo', 'timeout']]"
+    },
+    {
+      "query": "Cerebras credits",
+      "source": "grid:Cerebras",
+      "results": 0,
+      "error": "search_engines_down",
+      "detail": "[['brave', 'Suspended: too many requests'], ['duckduckgo', 'timeout'], ['google cse', 'Suspended: too many requests'], ['qwant', 'Suspended: access denied'], ['yahoo', 'timeout']]"
+    },
+    {
+      "query": "Cerebras price cut",
+      "source": "grid:Cerebras",
+      "results": 0,
+      "error": "search_engines_down",
+      "detail": "[['brave', 'Suspended: too many requests'], ['duckduckgo', 'timeout'], ['google cse', 'Suspended: too many requests'], ['qwant', 'Suspended: access denied'], ['yahoo', 'timeout']]"
+    },
+    {
+      "query": "Cloudflare Workers AI coding plan",
+      "source": "grid:Cloudflare Workers AI",
+      "results": 8,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Cloudflare Workers AI off-peak",
+      "source": "grid:Cloudflare Workers AI",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Kilo price cut",
+      "source": "grid:Kilo",
+      "results": 8,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Kilo unlimited",
+      "source": "grid:Kilo",
+      "results": 3,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Cline discount",
+      "source": "grid:Cline",
+      "results": 1,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Cline credits",
+      "source": "grid:Cline",
+      "results": 4,
+      "engines": [
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Codex % off",
+      "source": "grid:Codex",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    },
+    {
+      "query": "Codex discount",
+      "source": "grid:Codex",
+      "results": 10,
+      "engines": [
+        "bing",
+        "wiby"
+      ],
+      "error": null
+    }
+  ],
+  "counts": {
+    "queries": 44,
+    "query_errors": 6,
+    "candidates": 225,
+    "fetched": 20,
+    "model_calls": 15,
+    "verified_offers": 10,
+    "unverified_offers": 2
+  },
+  "candidates": [
+    {
+      "url": "https://qwen.ai/home",
+      "title": "Qwen",
+      "snippet": "Qwen is an AI assistant for everyone, powered by the Qwen series models. It’s free to use, open to all, and ready to help with …Read more",
+      "engine": "bing",
+      "published": "",
+      "query": "Qwen credits",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://highlightsx.github.io/",
+      "title": "GitHub Highlights | New open source, explained",
+      "snippet": "It costs nothing. Unlimited documents, unlimited businesses, digital signing, the Israel Invoice connection, Open Format export and the AI features are all on the free plan, and r",
+      "engine": "wiby",
+      "published": "",
+      "query": "free unlimited tokens coding agent",
+      "state": "verified",
+      "code": null,
+      "sha256": "9a52ff29df2d1f4355697ca01bd1d90779a8f6ad9902033b29478d45a9f32cde",
+      "text_chars": 10913,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Slate",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Free plan includes unlimited documents, unlimited businesses, digital signing, the Israel Invoice connection, Open Format export and AI features; registration does not ask for a card; no paid tier exists.",
+          "quote": "It costs nothing. Unlimited documents, unlimited businesses, digital signing, the Israel Invoice connection, Open Format export and the AI features are all on the free plan, and registration does not ask for a card. There is no paid tier to upgrade to.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://memalign.github.io/",
+      "title": "memalign.github.io",
+      "snippet": "and fast iteration. Credits and tools: I used royalty free music . Credit: Alien Forest (Loop) Music by https://www.free-stock-music.com As usual, I used my PCEImage Editor to cre",
+      "engine": "wiby",
+      "published": "",
+      "query": "LLM API free tier credits",
+      "state": "extracted",
+      "code": null,
+      "sha256": "f4bcfe5e5ebaa0dc882001803818908b1b8257fe689ac160e620827d6c933f10",
+      "text_chars": 34502,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://opencagedata.com/sdks",
+      "title": "OpenCage Geocoding API Software Libraries and SDKs",
+      "snippet": "API requests/day - No credit card required This image shows the node density of OpenStreetMap data in summer 2015. It&#39;s one of many data sources we use. Data © OpenStreetMap contr",
+      "engine": "wiby",
+      "published": "",
+      "query": "free LLM API no credit card",
+      "state": "verified",
+      "code": null,
+      "sha256": "c3be992167f88bff2ede163cffde69d49d2212b3b5fd644f76764b9851ad1a46",
+      "text_chars": 6166,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "OpenCage",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No credit card required",
+          "quote": "Start your free trial\n2,500 geocoding API requests/day\n•\nNo credit card required",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "http://pketh.org/",
+      "title": "pketh.org",
+      "snippet": "student/financial needs discounts). The lifetime plan is priced at ~3× the yearly price because that was the average churn length at the time. But I think that in general, 3-4 yea",
+      "engine": "wiby",
+      "published": "",
+      "query": "LLM API price cut discount",
+      "state": "extracted",
+      "code": null,
+      "sha256": "04f5a7cda7bfd8c2ae461482640fff4e6ebe73e34798b661ced1ab570b9bb9e2",
+      "text_chars": 37960,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://www.system-rescue.org/Detailed-packages-list/",
+      "title": "SystemRescue - Package included in SystemRescue",
+      "snippet": "ding-libs 0.7.0-1 discount 3.0.2.0-1 dislocker 0.7.3-7 dmidecode 3.7-1 dmraid 1.0.0.rc16.3-15 dnsmasq 2.93-1 dnssec-anchors 20250524-1 dool 1.3.8-1 dosfstools 4.2-5 double-convers",
+      "engine": "wiby",
+      "published": "",
+      "query": "Cursor discount",
+      "state": "extracted",
+      "code": null,
+      "sha256": "0b92fb42d2c609bf4f369826e565157d1820cf8c7ceea550b2b608086621a131",
+      "text_chars": 18418,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "http://mynor.org/mycpu/index1.htm",
+      "title": "www.mycpu.eu     The MyCPU - Project  by Dennis Kuschel",
+      "snippet": "all MyCPU boards for a discount price of only 79.00 Euro. And they also offer a backplane for your computer replica for only 29.00 Euro. 2023-03-24 Today I present a new computer",
+      "engine": "wiby",
+      "published": "",
+      "query": "Cursor discount",
+      "state": "verified",
+      "code": null,
+      "sha256": "7d7961ea2feadbbc2f3c70305f53c11922a59f5fcfd26c3627b86b6fe9e11f4e",
+      "text_chars": 12887,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "BudgeTronics",
+          "offer_type": "discount",
+          "models": [
+            "MyCPU"
+          ],
+          "price": "79.00 Euro",
+          "ends_at": null,
+          "conditions": "complete set of all MyCPU boards",
+          "quote": "They offer the complete set of all MyCPU boards for a discount price of only 79.00 Euro.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "BudgeTronics",
+          "offer_type": "other",
+          "models": [
+            "MyCPU"
+          ],
+          "price": "29.00 Euro",
+          "ends_at": null,
+          "conditions": "backplane for your computer replica",
+          "quote": "And they also offer a backplane for your computer replica for only 29.00 Euro.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "http://www.dansdata.com/altindex.html",
+      "title": "Dan&#39;s Data - Full Index",
+      "snippet": "your CPU cooler at a discount price! Macpower DigitalDoc5 - Eight fans. Eight temperature probes. Pretty display. Any use? OCZ Performance Series SDRAM and Thermaltake Memory Cool",
+      "engine": "wiby",
+      "published": "",
+      "query": "Cursor discount",
+      "state": "extracted",
+      "code": null,
+      "sha256": "010de935adc0418eee5f70e417d498ac52ffbb0d182cc45ac83a77b39a30b793",
+      "text_chars": 116870,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://thomasokken.com/free42/",
+      "title": "Free42 : An HP-42S Calculator Simulator",
+      "snippet": "that work with unlimited-length strings, on the stack, and a new list data type, which is an ordered collection of objects of any type, including other lists. List Editing Free42",
+      "engine": "wiby",
+      "published": "",
+      "query": "Google AI Studio unlimited",
+      "state": "extracted",
+      "code": null,
+      "sha256": "6cf639f4ff14bc54b19b3c45c1d62ad4fe033d1c92ba27ee2b2cdf985282c9ab",
+      "text_chars": 82940,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://jimbovard.com/",
+      "title": "James Bovard author page",
+      "snippet": "No Vaccination Against Unlimited Political Power Federal Judge Frees Ozturk the Op-Ed Writer Will Trump Follow Nixon&#39;s Road to Ruin? Political Slavery in the Covid Era Fox News :",
+      "engine": "wiby",
+      "published": "",
+      "query": "Kilo unlimited",
+      "state": "extracted",
+      "code": null,
+      "sha256": "b779b0373d616f764a248fe3608ae622b0f58f0bc6063483c5cbff50a799dbea",
+      "text_chars": 74451,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://www.florin.ms/",
+      "title": "index.html",
+      "snippet": "you can ask for a discount with the PROMO25 code.   THE WEBBS WHO DID SO MUCH OF THE RESEARCH OF THE &#39;ENGLISH&#39; CEMETERY BOOK &#39;WHITE SILENCE&#39;, PUBLISHED THE FOLLOWING: Diana W",
+      "engine": "wiby",
+      "published": "",
+      "query": "Codex discount",
+      "state": "verified",
+      "code": null,
+      "sha256": "61e8fa41b85975222dc842d80ec3efc4e71c93961d49f51949ffe7d2d1963576",
+      "text_chars": 54877,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "Cambridge Scholars Publishing",
+          "offer_type": "discount",
+          "models": [],
+          "price": "£79.99",
+          "ends_at": null,
+          "conditions": "Register when ordering and ask for a discount with the PROMO25 code.",
+          "quote": "If you register when ordering you can ask for a discount with the PROMO25 code.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://www.deepseek.com/",
+      "title": "DeepSeek | Into the Unknown",
+      "snippet": "DeepSeek is an AI research company focused on building world-leading general artificial intelligence. We develop and open-source …Read more",
+      "engine": "bing",
+      "published": "",
+      "query": "DeepSeek free",
+      "state": "skipped",
+      "code": "no_offer_words",
+      "sha256": "27a8d2cf1cdbdbf860b4fe94cf63095d33916407dfd440dcbac9f8e882ffd306",
+      "text_chars": 942
+    },
+    {
+      "url": "https://www.deepseek.com/en/platform/",
+      "title": "DeepSeek | API Platform",
+      "snippet": "DeepSeek is an AI research company focused on building world-leading general artificial intelligence. We develop and open-source …Read more",
+      "engine": "bing",
+      "published": "",
+      "query": "DeepSeek free",
+      "state": "extracted",
+      "code": null,
+      "sha256": "f69255b1088f8b4cc72f935ef63cc8eb9286acfc99b86ec45acc8fe610b5ec4b",
+      "text_chars": 1185,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://download.deepseek.com/",
+      "title": "DeepSeek App",
+      "snippet": "下载 DeepSeek 应用 - 您的智能助手，随时随地享受 AI 服务。 支持 iOS 和 Android 平台。 | Download DeepSeek App - Your …Read more",
+      "engine": "bing",
+      "published": "",
+      "query": "DeepSeek free",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://z.ai/subscribe",
+      "title": "GLM Coding Plan — AI Coding Powered by GLM-5.4 & GLM-5.3 …",
+      "snippet": "Use GLM models like GLM-5.4, GLM-5.3, GLM-5.3-Flash, GLM-5.3-FlashX, GLM-5.3-FlashX-Legal, GLM-5.2 & GLM-5-Turbo for AI …",
+      "engine": "bing",
+      "published": "",
+      "query": "GLM unlimited",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://z.ai/",
+      "title": "Z.ai - Advanced AI Chatbot & Agent powered by GLM-5.3-Flash",
+      "snippet": "Meet Z.ai, the AI assistant powered by GLM-5.3-Flash. Build websites, write code, handle long-horizon tasks, and get instant …",
+      "engine": "bing",
+      "published": "",
+      "query": "GLM unlimited",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://www.kimi.com/en",
+      "title": "Kimi AI Official Site | K3.1 Pro Launches with Upgraded Coding ...",
+      "snippet": "Kimi K3.1 Pro is now live. Easily tackle complex coding projects, build 3D models, and conduct in-depth financial research. More …",
+      "engine": "bing",
+      "published": "",
+      "query": "Kimi promo",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://www.kimi.com/",
+      "title": "Kimi AI 官网：K3.1 Pro 上线，编程与智能体任务全面升级",
+      "snippet": "全新 Kimi K3.1 Pro 正式上线：轻松应对复杂编程项目、构建 3D 模型、开展深度金融研究，以更强大的智能体能力，高效完成更多复 …",
+      "engine": "bing",
+      "published": "",
+      "query": "Kimi promo",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://chat.qwen.ai/",
+      "title": "Qwen",
+      "snippet": "Qwen is an official platform from Qwen that empowers both everyday users and developers with unified access to Qwen’s series of …Read more",
+      "engine": "bing",
+      "published": "",
+      "query": "Qwen credits",
+      "state": "skipped",
+      "code": "no_offer_words",
+      "sha256": "489d541a07b2be2326d0b0900a5810123a78edb59c655a5a2600200c6439a5f2",
+      "text_chars": 415
+    },
+    {
+      "url": "https://qwen.ai/qwenchat",
+      "title": "Qwen",
+      "snippet": "Qwen combines chain-of-thought reasoning with creative idea generation to craft narratives, develop characters, and explore plots …Read more",
+      "engine": "bing",
+      "published": "",
+      "query": "Qwen credits",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://coder.qwen.ai/",
+      "title": "Qwen Coder",
+      "snippet": "Qwen Coder is a coding agent that runs in a secure cloud sandbox to write features, fix bugs, and generate pull requests, …Read more",
+      "engine": "bing",
+      "published": "",
+      "query": "Qwen credits",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://qwen.ai/blog?id=qwen3.8",
+      "title": "Qwen3.8-Max：编程与办公，全面跃升",
+      "snippet": "QWEN STUDIO DISCORD Today, we are officially releasing Qwen 3.8-Max, the most capable model in the Qwen family to date. …Read more",
+      "engine": "bing",
+      "published": "",
+      "query": "Qwen credits",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://opencode.ai/",
+      "title": "OpenCode | The open source coding agent for any model",
+      "snippet": "OpenCode is the open source coding agent that works where you do. Connect AI models from 200+ providers, including Claude, …",
+      "engine": "bing",
+      "published": "",
+      "query": "OpenCode % off",
+      "state": "verified",
+      "code": null,
+      "sha256": "57b654681315394385a291855b0fc98deccf75598aac1c9cde7ce46ac6630001",
+      "text_chars": 6410,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "OpenCode",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "No account needed",
+          "quote": "OpenCode comes with a set of free models. No account needed.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OpenCode",
+          "offer_type": "subscription",
+          "models": [],
+          "price": "from $10/month",
+          "ends_at": null,
+          "conditions": "OpenCode Go curated models",
+          "quote": "Bring your own subscription, or use OpenCode Go's curated models from $10/month.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OpenCode",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "Start for free",
+          "quote": "Start for free",
+          "confidence": "medium",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        }
+      ]
+    },
+    {
+      "url": "https://opencode.ai/download",
+      "title": "OpenCode | Download",
+      "snippet": "OpenCode is an open source agent that helps you write and run code with any AI model. It's available as a terminal-based interface, …",
+      "engine": "bing",
+      "published": "",
+      "query": "OpenCode % off",
+      "state": "verified",
+      "code": null,
+      "sha256": "d33410dccece9552b1d62cb889c35cc2365bea4ead20e715f0ffdaa1610bb082",
+      "text_chars": 4571,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "OpenCode",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "OpenCode comes with a set of free models that you can use without creating an account.",
+          "quote": "OpenCode comes with a set of free models that you can use without creating an account.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        },
+        {
+          "provider": "OpenCode",
+          "offer_type": "free_tier",
+          "models": [],
+          "price": null,
+          "ends_at": null,
+          "conditions": "OpenCode is 100% free to use. It also comes with a set of free models. There might be additional costs if you connect any other provider.",
+          "quote": "OpenCode is 100% free to use. It also comes with a set of free models.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://console.opencode.ai/",
+      "title": "OpenCode Console | Inference, Go, and team controls",
+      "snippet": "Frequently asked questions Quick answers Can we keep our existing providers, and do we have to use OpenCode's inference? You …",
+      "engine": "bing",
+      "published": "",
+      "query": "OpenCode % off",
+      "state": "verified",
+      "code": null,
+      "sha256": "79d548ef90fd459df2ef0aca69eb72240b5d7b4d074b79f1d2caa4358e974c15",
+      "text_chars": 5693,
+      "truncated": false,
+      "offers": [
+        {
+          "provider": "OpenCode",
+          "offer_type": "discount",
+          "models": [
+            "GLM 5.3",
+            "DeepSeek V4.1 Flash"
+          ],
+          "price": "60% off",
+          "ends_at": null,
+          "conditions": "Discount shown in the model catalog pricing table",
+          "quote": "GLM 5.3\n60% off",
+          "confidence": "high",
+          "verified": false,
+          "verify_reason": "quote_too_short"
+        },
+        {
+          "provider": "OpenCode",
+          "offer_type": "subscription",
+          "models": [
+            "Muse Spark 1.3 Contributor",
+            "DeepSeek V4.1 Flash",
+            "MiMo-V2.6-Flash",
+            "GLM-5.3-Flash",
+            "Qwen3.7 Plus",
+            "GPT 6 Luna",
+            "MiniMax M3.1 Flash",
+            "Claude Haiku 5.5",
+            "Hy4",
+            "DeepSeek V4 Pro",
+            "Kimi K3.1 Pro",
+            "Kimi K3"
+          ],
+          "price": "$15-$240 monthly",
+          "ends_at": null,
+          "conditions": "OpenCode Go and Go Plus monthly subscription plans with estimated request limits per 5 hours and monthly usage caps",
+          "quote": "OpenCode Go is a subscription that gives you and your team access to the best open-weight models at a fixed monthly cost.",
+          "confidence": "high",
+          "verified": true,
+          "verify_reason": "found"
+        }
+      ]
+    },
+    {
+      "url": "https://app.opencode.ai/",
+      "title": "OpenCode",
+      "snippet": "Nothing here yet Create a session to get started",
+      "engine": "bing",
+      "published": "",
+      "query": "OpenCode discount",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://opencode.ai/fr",
+      "title": "OpenCode | L’agent de code open source compatible avec tous les …",
+      "snippet": "OpenCode, l’agent de code open source qui s’adapte à votre façon de travailler. Connectez des modèles AI de plus de 200 …Read more",
+      "engine": "bing",
+      "published": "",
+      "query": "OpenCode discount",
+      "state": "skipped",
+      "code": "no_offer_words",
+      "sha256": "e5f4a93821846984b8d972717ef87893a115fd6782ddaf04d5f8fc18950da258",
+      "text_chars": 7505
+    },
+    {
+      "url": "https://www.nvidia.com/",
+      "title": "World Leader in Artificial Intelligence Computing | NVIDIA",
+      "snippet": "NVIDIA RTX™ powers the world’s fastest PCs and the ultimate platform for gamers and creators. Enjoy beautiful ray tracing, AI …",
+      "engine": "bing",
+      "published": "",
+      "query": "NVIDIA NIM unlimited tokens",
+      "state": "extracted",
+      "code": null,
+      "sha256": "94e848be1441e13a38d1599d3e129aa8de095785da1e5a0b6ef34976f05199d9",
+      "text_chars": 40306,
+      "truncated": false,
+      "offers": []
+    },
+    {
+      "url": "https://www.nvidia.com/fr-fr/drivers/",
+      "title": "Téléchargez les pilotes NVIDIA officiels | NVIDIA",
+      "snippet": "Téléchargez les pilotes NVIDIA officiels les plus récents pour optimiser votre expérience de jeu sur PC et faire tourner vos …",
+      "engine": "bing",
+      "published": "",
+      "query": "NVIDIA NIM unlimited tokens",
+      "state": "skipped",
+      "code": "no_offer_words",
+      "sha256": "6da82deb21b58d26a3c3cc04af4ec3978846f795e9505584c7a88ffe197773a1",
+      "text_chars": 32370
+    },
+    {
+      "url": "https://nvidianews.nvidia.com/",
+      "title": "Home | NVIDIA Newsroom",
+      "snippet": "Latest NVIDIA news, search archive, download multimedia, download executive bios, get media contact information, subscribe to …",
+      "engine": "bing",
+      "published": "",
+      "query": "NVIDIA NIM unlimited tokens",
+      "state": "skipped",
+      "code": "no_offer_words",
+      "sha256": "c893353ea8fef8095c6a3b690980b6119e7df735f9bb0f3871452a9aef18855e",
+      "text_chars": 5128
+    }
+  ],
+  "pool": [
+    {
+      "url": "https://qwen.ai/home",
+      "title": "Qwen",
+      "query": "Qwen credits",
+      "engine": "bing",
+      "published": "",
+      "score": 8,
+      "selected": true
+    },
+    {
+      "url": "https://highlightsx.github.io/",
+      "title": "GitHub Highlights | New open source, explained",
+      "query": "free unlimited tokens coding agent",
+      "engine": "wiby",
+      "published": "",
+      "score": 6,
+      "selected": true
+    },
+    {
+      "url": "https://memalign.github.io/",
+      "title": "memalign.github.io",
+      "query": "LLM API free tier credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 6,
+      "selected": true
+    },
+    {
+      "url": "https://opencagedata.com/sdks",
+      "title": "OpenCage Geocoding API Software Libraries and SDKs",
+      "query": "free LLM API no credit card",
+      "engine": "wiby",
+      "published": "",
+      "score": 6,
+      "selected": true
+    },
+    {
+      "url": "http://pketh.org/",
+      "title": "pketh.org",
+      "query": "LLM API price cut discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 6,
+      "selected": true
+    },
+    {
+      "url": "https://www.system-rescue.org/Detailed-packages-list/",
+      "title": "SystemRescue - Package included in SystemRescue",
+      "query": "Cursor discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 6,
+      "selected": true
+    },
+    {
+      "url": "http://mynor.org/mycpu/index1.htm",
+      "title": "www.mycpu.eu     The MyCPU - Project  by Dennis Kuschel",
+      "query": "Cursor discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 6,
+      "selected": true
+    },
+    {
+      "url": "http://www.dansdata.com/altindex.html",
+      "title": "Dan&#39;s Data - Full Index",
+      "query": "Cursor discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 6,
+      "selected": true
+    },
+    {
+      "url": "https://thomasokken.com/free42/",
+      "title": "Free42 : An HP-42S Calculator Simulator",
+      "query": "Google AI Studio unlimited",
+      "engine": "wiby",
+      "published": "",
+      "score": 6,
+      "selected": true
+    },
+    {
+      "url": "https://jimbovard.com/",
+      "title": "James Bovard author page",
+      "query": "Kilo unlimited",
+      "engine": "wiby",
+      "published": "",
+      "score": 6,
+      "selected": true
+    },
+    {
+      "url": "https://www.florin.ms/",
+      "title": "index.html",
+      "query": "Codex discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 6,
+      "selected": true
+    },
+    {
+      "url": "https://www.deepseek.com/",
+      "title": "DeepSeek | Into the Unknown",
+      "query": "DeepSeek free",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://www.deepseek.com/en/platform/",
+      "title": "DeepSeek | API Platform",
+      "query": "DeepSeek free",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://download.deepseek.com/",
+      "title": "DeepSeek App",
+      "query": "DeepSeek free",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://z.ai/subscribe",
+      "title": "GLM Coding Plan — AI Coding Powered by GLM-5.4 & GLM-5.3 …",
+      "query": "GLM unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://z.ai/",
+      "title": "Z.ai - Advanced AI Chatbot & Agent powered by GLM-5.3-Flash",
+      "query": "GLM unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://www.kimi.com/en",
+      "title": "Kimi AI Official Site | K3.1 Pro Launches with Upgraded Coding ...",
+      "query": "Kimi promo",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://www.kimi.com/",
+      "title": "Kimi AI 官网：K3.1 Pro 上线，编程与智能体任务全面升级",
+      "query": "Kimi promo",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://chat.qwen.ai/",
+      "title": "Qwen",
+      "query": "Qwen credits",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://qwen.ai/qwenchat",
+      "title": "Qwen",
+      "query": "Qwen credits",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://coder.qwen.ai/",
+      "title": "Qwen Coder",
+      "query": "Qwen credits",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://qwen.ai/blog?id=qwen3.8",
+      "title": "Qwen3.8-Max：编程与办公，全面跃升",
+      "query": "Qwen credits",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://opencode.ai/",
+      "title": "OpenCode | The open source coding agent for any model",
+      "query": "OpenCode % off",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://opencode.ai/download",
+      "title": "OpenCode | Download",
+      "query": "OpenCode % off",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://console.opencode.ai/",
+      "title": "OpenCode Console | Inference, Go, and team controls",
+      "query": "OpenCode % off",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://app.opencode.ai/",
+      "title": "OpenCode",
+      "query": "OpenCode discount",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://opencode.ai/fr",
+      "title": "OpenCode | L’agent de code open source compatible avec tous les …",
+      "query": "OpenCode discount",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://www.nvidia.com/",
+      "title": "World Leader in Artificial Intelligence Computing | NVIDIA",
+      "query": "NVIDIA NIM unlimited tokens",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://www.nvidia.com/fr-fr/drivers/",
+      "title": "Téléchargez les pilotes NVIDIA officiels | NVIDIA",
+      "query": "NVIDIA NIM unlimited tokens",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://nvidianews.nvidia.com/",
+      "title": "Home | NVIDIA Newsroom",
+      "query": "NVIDIA NIM unlimited tokens",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": true
+    },
+    {
+      "url": "https://mistral.ai/fr/",
+      "title": "Mistral | N°1 de l'IA souveraine, modèles open weight",
+      "query": "Mistral promo",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://mistral.ai/fr/products/vibe/",
+      "title": "Mistral Vibe (anciennement Le Chat) | Assistant conversationnel et ...",
+      "query": "Mistral promo",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://chat.mistral.ai/login",
+      "title": "Login - Mistral AI",
+      "query": "Mistral promo",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://v2.auth.mistral.ai/login",
+      "title": "Login - Mistral AI",
+      "query": "Mistral promo",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://chat.mistral.ai/",
+      "title": "Mistral - Vibe Work",
+      "query": "Mistral promo",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://console.mistral.ai/home",
+      "title": "Login - Mistral AI",
+      "query": "Mistral promo",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://console.mistral.ai/",
+      "title": "Login - Mistral AI",
+      "query": "Mistral promo",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://www.cloudflare.com/",
+      "title": "Cloudflare: Build for the agent era",
+      "query": "Cloudflare Workers AI coding plan",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://www.cloudflare.com/fr-fr/",
+      "title": "Connectez, protégez et développez sur tous les fronts",
+      "query": "Cloudflare Workers AI coding plan",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://dash.cloudflare.com/login",
+      "title": "Cloudflare Dashboard | Manage Your Account",
+      "query": "Cloudflare Workers AI coding plan",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/",
+      "title": "Download Cloudflare One Client stable releases",
+      "query": "Cloudflare Workers AI coding plan",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://dash.cloudflare.com/*/",
+      "title": "Cloudflare Dashboard | Manage Your Account",
+      "query": "Cloudflare Workers AI coding plan",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://openai.com/codex/",
+      "title": "Codex | AI Coding Partner from OpenAI",
+      "query": "Codex % off",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://openai.com/index/openai-codex/",
+      "title": "OpenAI Codex",
+      "query": "Codex % off",
+      "engine": "bing",
+      "published": "",
+      "score": 5,
+      "selected": false
+    },
+    {
+      "url": "https://imlauer.github.io/",
+      "title": "esotericwarfare",
+      "query": "free unlimited tokens coding agent",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.free.fr/",
+      "title": "Freebox, offres internet Très Haut Débit fibre, ADSL - Free",
+      "query": "free unlimited tokens coding agent",
+      "engine": "bing",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://alterslash.org/",
+      "title": "Alterslash, the unofficial Slashdot digest",
+      "query": "free unlimited tokens coding agent",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.free.fr/freebox",
+      "title": "Free",
+      "query": "free unlimited tokens coding agent",
+      "engine": "bing",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://blarg.ca/rss/",
+      "title": "Gered&#39;s Ramblings",
+      "query": "free unlimited tokens coding agent",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://mobile.free.fr/account/v2/login",
+      "title": "Espace Abonné Free Mobile - Bienvenue",
+      "query": "free unlimited tokens coding agent",
+      "engine": "bing",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://subscribe.free.fr/login/",
+      "title": "Espace abonné Freebox",
+      "query": "free unlimited tokens coding agent",
+      "engine": "bing",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://mobile.free.fr/",
+      "title": "Free Mobile : offres mobiles 4G/5G, téléphones, sans engagement",
+      "query": "free unlimited tokens coding agent",
+      "engine": "bing",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://portail.free.fr/",
+      "title": "Infos Free et toute l'actualité sur notre site - Portail Free",
+      "query": "free unlimited tokens coding agent",
+      "engine": "bing",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://opencagedata.com/pricing",
+      "title": "OpenCage Pricing - Geocoding API and Geosearch",
+      "query": "LLM API free tier credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://opencagedata.com/",
+      "title": "OpenCage - Easy, Open, Worldwide, Affordable Geocoding and Geosearch",
+      "query": "LLM API free tier credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://brutalist.report/",
+      "title": "The Brutalist Report",
+      "query": "LLM API free tier credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://opencagedata.com/api",
+      "title": "OpenCage Geocoding API Documentation",
+      "query": "LLM API free tier credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://opencagedata.com/credits",
+      "title": "Credits and Sources",
+      "query": "free LLM API no credit card",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://danluu.com/seo-spam/",
+      "title": "How bad are search results? Let&#39;s compare Google, Bing, Marginalia, Kagi, Mwmbl, and ChatGPT",
+      "query": "free LLM API no credit card",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://zimbra.free.fr/",
+      "title": "Webmail - Accédez à vos emails Free",
+      "query": "free tokens developer promo",
+      "engine": "bing",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://www.muquit.com/muquit/software/software.html",
+      "title": "Muhammad Muquit&#39;s free software",
+      "query": "DeepSeek free",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://gabucino.hu/",
+      "title": "remember lads, subscribe to pewdiepie",
+      "query": "DeepSeek free",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://glm-ai.chat/",
+      "title": "GLM Ai Chat",
+      "query": "GLM unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.chipple.net/p5/konishi/whatsnew.php",
+      "title": "Konishi Discography - What&#39;s New?",
+      "query": "Kimi promo",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.mediumwave.de/",
+      "title": "Medium Wave Frequencies in Central Europe",
+      "query": "SWE off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://www.bucwheat.com/shows.htm",
+      "title": "Model Shows",
+      "query": "Devin unlimited",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.amiga-stuff.com/pd/fish.html",
+      "title": "Fish disks 1 - 1120",
+      "query": "Devin unlimited",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.billdietrich.me/PlacesEurope.html",
+      "title": "Places to Visit in Europe",
+      "query": "Devin unlimited",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://www.amnation.com/vfr/archives/016095.html",
+      "title": "Moldbug instructs me",
+      "query": "Devin unlimited",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://archive.lewrockwell.com/rothbard/rothbard62.html",
+      "title": "The Anatomy of the State by Murray N. Rothbard",
+      "query": "Devin unlimited",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://www.ozarkia.net/bill/anarchism/library/AnatomyState.html",
+      "title": "The Anatomy of the State",
+      "query": "Devin unlimited",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://davidwonn.kontek.net/n64.html",
+      "title": "Nintendo 64 Glitches (A - K)",
+      "query": "Devin unlimited",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.forth.org/svfig/osf.html",
+      "title": "OS/Forth",
+      "query": "Cursor discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://www.visualvision.com/create_catalogs_cdroms_web_sites/cd_dvd_builder_software-00002f.htm",
+      "title": "Web CD DVD - Frequently asked questions / FAQ - HyperPublish create CD catalogue Web",
+      "query": "Cursor discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://mjtsai.com/blog/",
+      "title": "Michael Tsai - Blog",
+      "query": "Cursor discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://kbdedit.com/",
+      "title": "KbdEdit - The Best Keyboard Layout Editor For Windows 10, 8, 7, Vista, XP and 2003 (32- and 64-bit)",
+      "query": "Cursor discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://www.crystalskullexplorers.com/",
+      "title": "The Crystal Skull Explorers: Joshua Shapiro &amp; Katrina Head - index",
+      "query": "Cursor discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.iridientdigital.com/",
+      "title": "Iridient Digital",
+      "query": "Cursor discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://www.aros.org/",
+      "title": "AROS Research Operating System",
+      "query": "Cursor credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://home.snafu.de/tilman/xenulink.html",
+      "title": "Find broken links on your site with Xenu&#39;s Link Sleuth (TM)",
+      "query": "Cursor credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://www.etherforth.org/ef.html",
+      "title": "etherforth",
+      "query": "Cursor credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.cjmweb.net/vbindiff/VBinDiff-Win32",
+      "title": "VBinDiff - Windows Documentation",
+      "query": "Cursor credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.aes.id.au/modformat.html",
+      "title": "Protracker Module Format",
+      "query": "Cursor credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://noospot.dynv6.net/samegame/00cover.en.htm",
+      "title": "noospot: samegame",
+      "query": "Cursor credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://tuffgong.neocities.org/",
+      "title": "Manifesto Doggo",
+      "query": "Cursor credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.cjmweb.net/vbindiff/VBinDiff-curses",
+      "title": "VBinDiff - Unix Documentation",
+      "query": "Cursor credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://f-droid.org/en/packages/",
+      "title": "F-Droid - Free and Open Source Android App Repository",
+      "query": "OpenCode % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://open-code.dev/",
+      "title": "OpenCode - Open-Source AI Coding Agent",
+      "query": "OpenCode % off",
+      "engine": "bing",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://open-code.ai/en",
+      "title": "OpenCode: Free AI Coding Agent | 75+ Models",
+      "query": "OpenCode discount",
+      "engine": "bing",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://ca.finance.yahoo.com/quote/NVDA/",
+      "title": "NVIDIA Corporation (NVDA) Stock Price, News, Quote & History",
+      "query": "NVIDIA NIM unlimited tokens",
+      "engine": "bing",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://alpha-tango-kilo.xyz/",
+      "title": "Atk&#39;s Homepage 🏠",
+      "query": "Google AI Studio unlimited",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://100r.co/site/off_the_grid.html",
+      "title": "100R — off the grid",
+      "query": "Google AI Studio unlimited",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://kylesherman.net/resume/",
+      "title": "Resume",
+      "query": "Google AI Studio unlimited",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.mephedrone.org/uk-2010.html",
+      "title": "Mephedrone in the UK ( 2010 )",
+      "query": "Kilo price cut",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://botanical.com/botanical/mgmh/m/mints-39.html",
+      "title": "A Modern Herbal | Mints",
+      "query": "Kilo price cut",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.hisutton.com/",
+      "title": "Covert Shores | Independent Defence Analysis ◆ Unconventional Naval Warfare ◆ Open-source Intelligence (OSINT) ◆ Submarines ◆ Naval Sp",
+      "query": "Kilo price cut",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.billdietrich.me/ReasonDrugs.html",
+      "title": "Reasoning about Drugs",
+      "query": "Kilo price cut",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://solar.lowtechmagazine.com/2023/02/can-we-make-bicycles-sustainable-again",
+      "title": "Can We Make Bicycles Sustainable Again? | LOW←TECH MAGAZINE",
+      "query": "Kilo price cut",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://phildawes.net/blog/",
+      "title": "Phil Dawes Stuff",
+      "query": "Kilo price cut",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://friesian.com/trek.htm",
+      "title": "The Fascist Ideology of Star Trek -- and Firefly, the Anti-Trek",
+      "query": "Kilo unlimited",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.bibliotecapleyades.net/esp_sociopol_opalfile.htm",
+      "title": "The Opal File - The Round Table - Financial Takeover of Australia and New Zealand",
+      "query": "Cline discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://hillmanweb.com/elvis/hayride/elvis1all.html",
+      "title": "Elvis and Louisiana Hayride",
+      "query": "Cline credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://www.erbzine.com/mag5/0593.html",
+      "title": "ERBzine 0593: Tarzan the Tiger",
+      "query": "Cline credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://scriptserv.com/",
+      "title": "Home :: ScriptServ",
+      "query": "Cline credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://www.ldsfilm.com/",
+      "title": "LDS Film|Movies by Latter-day Saints|LDS Videos|Utah filmmakers",
+      "query": "Cline credits",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "http://user.xmission.com/~research/central/reply.htm",
+      "title": "MORMON CENTRAL - JOSEPH SMITH - LDS TEMPLES - BOOK OF MORMON - MORMONISM",
+      "query": "Codex discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://milesfortis.us/mcump/mc18.htm",
+      "title": "The Colt Model 1851 Navy Percussion Revolver",
+      "query": "Codex discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://milesfortis.us/church/akc18.htm",
+      "title": "The Old Farm Gun",
+      "query": "Codex discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://the-wanderling.com/flying2.html",
+      "title": "The Wanderling&#39;s Journey",
+      "query": "Codex discount",
+      "engine": "wiby",
+      "published": "",
+      "score": 3,
+      "selected": false
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Large_language_model",
+      "title": "Large language model - Wikipedia",
+      "query": "LLM API free tier credits",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://fr.wikipedia.org/wiki/Grand_mod%C3%A8le_de_langage",
+      "title": "Grand modèle de langage — Wikipédia",
+      "query": "LLM API free tier credits",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://bienvenum.org/quest-ce-quun-llm-guide-professionnels/",
+      "title": "Qu'est-ce qu'un LLM ? Guide complet 2026 | BienveNum",
+      "query": "LLM API free tier credits",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.zdnet.fr/pratique/quest-ce-quun-llm-tout-ce-que-vous-devez-savoir-sur-ce-qui-se-cache-derriere-lia-generative-476377.htm",
+      "title": "Qu'est ce qu'un LLM ? Tout ce que vous devez savoir sur ce qui",
+      "query": "LLM API free tier credits",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.sciencespo.fr/ecole-droit/fr/formations/general-llm/",
+      "title": "General LLM | Sciences Po École de droit",
+      "query": "LLM API free tier credits",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://meteofrance.com/previsions-meteo-france/serris/77700",
+      "title": "METEO SERRIS par Météo-France - Prévisions Météo gratuites pour …",
+      "query": "coding agent unlimited plan promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.lachainemeteo.com/meteo-france/ville-32795/previsions-meteo-serris-aujourdhui",
+      "title": "Meteo Serris (77700) - Seine-et-Marne - La Chaîne Météo",
+      "query": "coding agent unlimited plan promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.tameteo.com/meteo_Serris-Europe-France-Seine+et+Marne--1-65718.html",
+      "title": "Météo Serris 14 jours - Meteored France - Tameteo.com",
+      "query": "coding agent unlimited plan promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.meteoblue.com/fr/meteo/semaine/serris_france_2974799",
+      "title": "Météo Serris - meteoblue",
+      "query": "coding agent unlimited plan promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://meteo.franceinfo.fr/previsions-meteo-france/serris/77700",
+      "title": "Météo Serris : Prévisions températures, pluie - Serris, France ...",
+      "query": "coding agent unlimited plan promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.directmeteo.com/serris",
+      "title": "Météo Serris Aujourd'hui - Prévisions à 15 jours",
+      "query": "coding agent unlimited plan promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.lachainemeteo.com/meteo-france/ville-32795/previsions-meteo-serris-heure-par-heure",
+      "title": "METEO HEURE PAR HEURE SERRIS - La Chaîne Météo",
+      "query": "coding agent unlimited plan promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.lachainemeteo.ch/meteo-france/ville-32795/previsions-meteo-serris-aujourdhui",
+      "title": "Meteo Serris (77700) - Seine-et-Marne - La Chaîne Météo",
+      "query": "coding agent unlimited plan promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.meteoblue.com/en/weather/week/serris_france_2974799",
+      "title": "Weather Serris - meteoblue",
+      "query": "coding agent unlimited plan promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://meteofrance.com/previsions-meteo-france/seine-et-marne/77",
+      "title": "METEO Seine-et-Marne - Météo-France",
+      "query": "coding agent unlimited plan promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/",
+      "title": "Introduction to Large Language Model (LLM) - GeeksforGeeks",
+      "query": "LLM API price cut discount",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://digitiz.fr/classement-llm/",
+      "title": "Classement des meilleurs LLM en décembre 2026 : le top 15",
+      "query": "LLM API price cut discount",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.lebigdata.fr/llm-cest-quoi-tout-sur-les-ia-de-langage-comme-gpt-claude-gemini",
+      "title": "LLM : c'est quoi ? Tout sur les IA de langage comme GPT, Claude, …",
+      "query": "LLM API price cut discount",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://fallenlineage.org/",
+      "title": "Fallen Lineage Wiki – Classes, Codes, Tier List &amp; Guides",
+      "query": "free tokens developer promo",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://gnu.support/",
+      "title": "GNU.Support website about GNU Operating Systems",
+      "query": "DeepSeek free",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://github.com/deepseek-ai",
+      "title": "DeepSeek · GitHub",
+      "query": "DeepSeek free",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://nlp.com.ai/models/",
+      "title": "Open Weight Models | NLP.COM.AI",
+      "query": "DeepSeek free",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://fr.wikipedia.org/wiki/DeepSeek",
+      "title": "DeepSeek — Wikipédia",
+      "query": "DeepSeek free",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://people.idsia.ch/~juergen/blog.html",
+      "title": "Juergen Schmidhuber&#39;s AI Blog",
+      "query": "DeepSeek coding plan",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.blackpiratex.com/thoughts/",
+      "title": "Thoughts - BlackPirateX",
+      "query": "DeepSeek coding plan",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://groundy.com/",
+      "title": "Groundy · AI, developer tools &amp; software culture",
+      "query": "DeepSeek coding plan",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://sachachua.com/blog/feed/",
+      "title": "Sacha Chua",
+      "query": "DeepSeek coding plan",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/GLM_(AI)",
+      "title": "GLM (AI) - Wikipedia",
+      "query": "GLM unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://fr.wikipedia.org/wiki/Mod%C3%A8le_lin%C3%A9aire_g%C3%A9n%C3%A9ralis%C3%A9",
+      "title": "Modèle linéaire généralisé — Wikipédia",
+      "query": "GLM unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Generalized_linear_model",
+      "title": "Generalized linear model - Wikipedia",
+      "query": "GLM unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://delladata.fr/introduction-aux-glm/",
+      "title": "Introduction aux GLM - DellaData",
+      "query": "GLM unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://glmmenuiserie.fr/",
+      "title": "Accueil - GLM groupe",
+      "query": "GLM unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://bookdown.org/boucherjphilippe/MAT998H/mod%C3%A8les-lin%C3%A9aires-g%C3%A9n%C3%A9ralis%C3%A9s-glm.html",
+      "title": "2.2 Modèles linéaires généralisés (GLM) - Bookdown",
+      "query": "GLM unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://serieboldr.com/MethodesQuantitatives/08-GLM.html",
+      "title": "8 Régressions linéaires généralisées (GLM) - GitHub Pages",
+      "query": "GLM unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://tools.nyrds.net/board/",
+      "title": "flatboard",
+      "query": "GLM % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://userweb.eng.gla.ac.uk/umer.ijaz/bioinformatics/ecological.html",
+      "title": "R code for ecological data analysis",
+      "query": "GLM % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://subdude-site.com/",
+      "title": "Home page of Blaze the Maintainer (Son of a Series of Dudes, thus a SubDude)",
+      "query": "GLM % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://skep.com/britton/faq.htm",
+      "title": "Timothy Britton - Links page",
+      "query": "GLM % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.kimi.ai/fr",
+      "title": "Kimi AI avec K3.1 Pro | Conçu pour la programmation et le travail avec ...",
+      "query": "Kimi promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.kimi.ai/products/download",
+      "title": "Download Kimi AI | Desktop, Mobile & Kimi Code",
+      "query": "Kimi promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://kimik2ai.com/",
+      "title": "Kimi AI - Kimi K3.1 Pro Guide",
+      "query": "Kimi promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://kimi-k2.org/fr",
+      "title": "Kimi K2 - Modèle IA open source | 1T paramètres | K2.7 Code",
+      "query": "Kimi promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://platform.kimi.ai/",
+      "title": "Kimi API Platform",
+      "query": "Kimi promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Kimi_(AI)",
+      "title": "Kimi (AI) - Wikipedia",
+      "query": "Kimi promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart",
+      "title": "Kimi K3.1 Pro - Kimi API Platform",
+      "query": "Kimi promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://www.amazings.com/ingles.html",
+      "title": "Amazing Sounds magazine",
+      "query": "Kimi free",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://shii.bibanon.org/shii.org/knows/Futaba_Channel.html",
+      "title": "Futaba Channel - Everything Shii Knows",
+      "query": "Kimi free",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.greektravel.com/greekislands/skyros/",
+      "title": "Skyros: The Wildest Carnival in Greece",
+      "query": "Kimi free",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.greecetravel.com/holidays/apokreas/carnival-journal.htm",
+      "title": "Apokreas: Carnival in Greece",
+      "query": "Kimi free",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://lynx.luxferre.top/",
+      "title": "Lynx thoughts",
+      "query": "MiniMax free until",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://philip.greenspun.com/careers/women-in-science",
+      "title": "Women in Science",
+      "query": "MiniMax free until",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://jeffbradberry.com/",
+      "title": "Jeff Bradberry",
+      "query": "MiniMax free until",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://wilsonminesco.com/links.html",
+      "title": "Wilson Mines Co. links",
+      "query": "MiniMax free until",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://fr.wikipedia.org/wiki/Qwen",
+      "title": "Qwen — Wikipédia",
+      "query": "Qwen credits",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Qwen",
+      "title": "Qwen - Wikipedia",
+      "query": "Qwen credits",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://huggingface.co/Qwen",
+      "title": "Qwen (Qwen) - Hugging Face",
+      "query": "Qwen credits",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://qwen-ai.com/",
+      "title": "Qwen AI — Open-Source LLMs, Vision, Audio & Coding Models (2026)",
+      "query": "Qwen credits",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.qwencloud.com/",
+      "title": "QwenCloud - AI-Native Models, Tools & Apps Platform - Ready Out of …",
+      "query": "Qwen credits",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://svedic.org/",
+      "title": "Svedic.org",
+      "query": "SWE coding plan",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.paleface.net/link.html",
+      "title": "Paleface.net: link",
+      "query": "SWE off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://www.sidneyrigdon.com/dbroadhu/NY/miscNYS5.htm",
+      "title": "Uncle Dale&#39;s Old Mormon Articles: NY, 1870-1899",
+      "query": "SWE off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://users.csc.calpoly.edu/~jdalbey/SWE/Papers/att_collapse.html",
+      "title": "All Circuits are Busy Now: The 1990 AT&amp;T Long Distance Network Collapse",
+      "query": "SWE off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://retromirror.org/pages/osr2faq/",
+      "title": "Windows95 OSR2 FAQ",
+      "query": "SWE off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://danluu.com/",
+      "title": "http://danluu.com/",
+      "query": "SWE off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://webgems.tetsu.eu/",
+      "title": "Web Gems",
+      "query": "SWE off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://friesian.com/russia.htm",
+      "title": "RUSSIA, Slavic Languages, Orthodox Calendar, Russian Battleships",
+      "query": "SWE off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://www.kvinnofronten.nu/eng/speaking-of-prostitution.htm",
+      "title": "Speaking of prostitution",
+      "query": "SWE off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://zgp.org/~dmarti/",
+      "title": "Don Marti",
+      "query": "Devin price cut",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://martindemaine.org/papers/",
+      "title": "Martin Demaine&#39;s Papers",
+      "query": "Devin price cut",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://www.cs.cmu.edu/~bam/numbers/",
+      "title": "Computer Almanac - Numbers About Computers",
+      "query": "Devin price cut",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.californiaprehistory.com/contcounty.html",
+      "title": "CaliforniaPrehistory.com -- Articles on Prehistory, By County",
+      "query": "Devin price cut",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.billdietrich.me/HealthInSpain.html",
+      "title": "Health Insurance and Healthcare in Spain",
+      "query": "Devin price cut",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.scaruffi.com/music/groups.html",
+      "title": "General index of musicians on scaruffi.com",
+      "query": "Devin price cut",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://github.com/anomalyco/opencode/",
+      "title": "GitHub - anomalyco/opencode: The open source coding agent.",
+      "query": "OpenCode % off",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://planet.kernel.org/",
+      "title": "Kernel Planet",
+      "query": "OpenCode % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://opencode.uk.com/",
+      "title": "OpenCode | Download",
+      "query": "OpenCode discount",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://opencode.com/",
+      "title": "Homepage | Opencode Systems",
+      "query": "OpenCode discount",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://amilia.zip/",
+      "title": "amilia★",
+      "query": "OpenRouter off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://ace.mu.nu/",
+      "title": "Ace of Spades HQ",
+      "query": "OpenRouter off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Nvidia",
+      "title": "Nvidia - Wikipedia",
+      "query": "NVIDIA NIM unlimited tokens",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://fr.wikipedia.org/wiki/Nvidia",
+      "title": "Nvidia — Wikipédia",
+      "query": "NVIDIA NIM unlimited tokens",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.nvidia.fr/default.htm",
+      "title": "NVIDIA",
+      "query": "NVIDIA NIM unlimited tokens",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.boursorama.com/cours/NVDA/",
+      "title": "NVIDIA Cours Action NVDA, Cotation Bourse NASDAQ - Boursorama",
+      "query": "NVIDIA NIM unlimited tokens",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://play.geforcenow.com/",
+      "title": "GeForce NOW",
+      "query": "NVIDIA NIM unlimited tokens",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.nvidia.fr/Download/indexsg.aspx?lang=en",
+      "title": "Drivers - Download NVIDIA Drivers",
+      "query": "NVIDIA NIM unlimited tokens",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.google.fr/",
+      "title": "Google",
+      "query": "Google AI Studio unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.google.com/",
+      "title": "Google",
+      "query": "Google AI Studio unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://fr.wikipedia.org/wiki/Google",
+      "title": "Google — Wikipédia",
+      "query": "Google AI Studio unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://search.google/intl/fr-FR/",
+      "title": "Présentation",
+      "query": "Google AI Studio unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://fr.wikipedia.org/wiki/Google_(moteur_de_recherche)",
+      "title": "Google (moteur de recherche) — Wikipédia",
+      "query": "Google AI Studio unlimited",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://gigazine.net/gsc_news/en/",
+      "title": "GIGAZINE - GIGAZINE",
+      "query": "Google AI Studio % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://apple-tree.life/~michael/blog/2020/",
+      "title": "Stuff Michael Meeks is doing",
+      "query": "Google AI Studio % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://mwotrc.com/thejoyboys/tales.htm",
+      "title": "The Joy Boys - Stories and Feedback",
+      "query": "Google AI Studio % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.billdietrich.me/Linux.html",
+      "title": "Linux",
+      "query": "Google AI Studio % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.ufies.org/",
+      "title": "UFies.org - Geek News, Links, &amp; Technology On A Daily Basis",
+      "query": "Google AI Studio % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://matthieu.benoit.free.fr/",
+      "title": "Welcome to Matthieu Benoit electrical engineering home page",
+      "query": "Mistral promo",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://fr.wikipedia.org/wiki/Mistral_AI",
+      "title": "Mistral AI — Wikipédia",
+      "query": "Mistral promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mistral_AI",
+      "title": "Mistral AI - Wikipedia",
+      "query": "Mistral promo",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://www.combatreform.org/killerbees3.htm",
+      "title": "Off-the-Shelf Killer Bees: making do with what you got?",
+      "query": "Mistral free",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://anthonymludovici.com/fa_05.htm",
+      "title": "The False Assumptions of &#34;Democracy&#34;  Chapter 5",
+      "query": "Mistral free",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.chilli.sh/",
+      "title": "chilli&#39;s blog",
+      "query": "Mistral free",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.fredcamper.com/Film/BrakhageL.html",
+      "title": "Stan Brakhage on the Web: sites with writings about, writings by, and interviews with Stan Brakhage on the Internet",
+      "query": "Mistral free",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Cloudflare",
+      "title": "Cloudflare - Wikipedia",
+      "query": "Cloudflare Workers AI coding plan",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://fr.wikipedia.org/wiki/Cloudflare",
+      "title": "Cloudflare — Wikipédia",
+      "query": "Cloudflare Workers AI coding plan",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://マリウス.com/thoughts-on-cloudflare/",
+      "title": "マリウス . Thoughts on Cloudflare",
+      "query": "Cloudflare Workers AI off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://stallman.org/apple.html",
+      "title": "Reasons not to use Apple",
+      "query": "Cloudflare Workers AI off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://clouatre.ca/",
+      "title": "Hugues Clouâtre - AI &amp; Platform Engineering",
+      "query": "Cloudflare Workers AI off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://stallman.org/",
+      "title": "Richard Stallman&#39;s Personal Page",
+      "query": "Cloudflare Workers AI off-peak",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://www.gnosis.org/library/bookss.htm",
+      "title": "Gnostic Society Library: Gnostic Scriptures and Fragments - Bruce Codex",
+      "query": "Codex % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://www.gnosis.org/library/frgsp.htm",
+      "title": "Fragment of a Gnostic Hymn, Bruce Codex",
+      "query": "Codex % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://chatgpt.com/codex/",
+      "title": "Codex in ChatGPT | AI Coding Agents for Software Engineering",
+      "query": "Codex % off",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://www.trimondi.de/SDLE/Part-2-04.htm",
+      "title": "The Shadow of the Dalai Lama – Part II – 4",
+      "query": "Codex % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://www.codex.com/codex/",
+      "title": "CODEX – Codex",
+      "query": "Codex % off",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://howardwiseman.me/DECB/DECBps.html",
+      "title": "The Ruin and Conquest of Britain as told by the Early Sources",
+      "query": "Codex % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "https://codex.forge.apps.education.fr/",
+      "title": "CodEx : le code par les exercices",
+      "query": "Codex % off",
+      "engine": "bing",
+      "published": "",
+      "score": 0,
+      "selected": false
+    },
+    {
+      "url": "http://lurkbeforepost.win/opinion-pieces/insights/preserve/",
+      "title": "Mirrors! || LurkBeforePost",
+      "query": "Codex % off",
+      "engine": "wiby",
+      "published": "",
+      "score": 0,
+      "selected": false
+    }
+  ]
+}
