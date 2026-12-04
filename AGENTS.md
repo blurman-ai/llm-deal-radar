@@ -66,6 +66,7 @@ uv run ruff check                                    # линт
 uv run mypy                                          # типы, strict
 uv run lint-imports                                  # границы слоёв
 uv run pytest --cov=llm_deal_radar                   # тесты и покрытие
+uv run python -m llm_deal_radar.pipeline             # пустой прогон, --trigger schedule для таймера
 uv run uvicorn llm_deal_radar.main:app --port 8000   # сервис, нужен DEEPSEEK_API_KEY
 ```
 
