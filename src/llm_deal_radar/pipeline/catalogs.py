@@ -13,6 +13,13 @@ from llm_deal_radar.domain import (
     SourceKind,
     SourceState,
 )
+from llm_deal_radar.pipeline.offer_diff import (
+    mark_missing_offers_unavailable,
+    mark_source_offers_unchecked,
+    observation_status,
+    record_observation_change,
+    source_has_successful_check_before,
+)
 from llm_deal_radar.pipeline.source_check import (
     SourceCheckTransitionData,
     create_source_check,
@@ -68,16 +75,45 @@ def persist_offers(
     run_id: int,
     evidence_id: int,
     at: datetime,
-) -> int:
+    source_id: int,
+) -> tuple[int, set[str]]:
     written = 0
-    offers = parse_result.offers
-    for offer in offers:
+    present_offer_keys: set[str] = set()
+    for offer in parse_result.offers:
         if offer.offer_type is None:
             continue
-        offer_id = upsert_offer(connection, offer, run_id, at)
-        insert_offer_snapshot(connection, offer_id, run_id, evidence_id, offer, at)
+        present_offer_keys.add(offer.offer_key)
+        upsert = upsert_offer(connection, offer, run_id, at)
+        payload_json = offer.payload()
+        status, previous = observation_status(
+            connection,
+            upsert.offer_id,
+            created=upsert.created,
+            run_id=run_id,
+            payload_json=payload_json,
+            source_has_history=source_has_successful_check_before(connection, source_id, run_id),
+        )
+        insert_offer_snapshot(
+            connection,
+            upsert.offer_id,
+            run_id,
+            evidence_id,
+            offer,
+            at,
+            status,
+        )
+        record_observation_change(
+            connection,
+            upsert.offer_id,
+            run_id,
+            status,
+            previous,
+            float(offer.input_price) if offer.input_price is not None else None,
+            float(offer.output_price) if offer.output_price is not None else None,
+            at,
+        )
         written += 1
-    return written
+    return written, present_offer_keys
 
 
 def transition_failed_check(
@@ -117,6 +153,7 @@ def process_collector(
     try:
         fetched = fetcher.fetch(collector.url)
     except FetchFailure as failure:
+        mark_source_offers_unchecked(connection, source_id, run_id, at)
         transition_failed_check(connection, check_id, failure, at)
         logger.info(
             "source_check_failed",
@@ -149,7 +186,23 @@ def process_collector(
         content_hash,
         fetched.text,
     )
-    written = persist_offers(connection, parse_result, run_id, evidence_id, at)
+    written, present_offer_keys = persist_offers(
+        connection,
+        parse_result,
+        run_id,
+        evidence_id,
+        at,
+        source_id,
+    )
+    if collector.official:
+        mark_missing_offers_unavailable(
+            connection,
+            source_id,
+            run_id,
+            evidence_id,
+            present_offer_keys,
+            at,
+        )
     final_state = (
         SourceCheckState.UNCHANGED
         if previous is not None and previous[1] == content_hash
