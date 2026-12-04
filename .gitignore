@@ -21,3 +21,16 @@ CLAUDE.local.md
 # То же у модулей: их приборы на Python, и первый прогон `check.py` кладёт кэш
 # в `.agents/modules`. Замер 13.09.2026 — там же, неотслеживаемым.
 .agents/modules/**/__pycache__/
+
+# Python и локальный контур сервиса
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+data/
+.env
+uv.lock.tmp
+.serena/

@@ -60,7 +60,11 @@ Cursor читают его нативно, Claude Code подхватывает 
 ## Команды
 
 ```bash
-# появятся в task-0003; сюда — ровно те строки, что гоняет CI
+uv run ruff check
+uv run ruff format --check
+uv run mypy
+uv run pytest
+uv run lint-imports
 ```
 
 ## Что стоит знать до того, как трогать код

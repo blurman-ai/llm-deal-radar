@@ -6,13 +6,12 @@
 # начинается так. `#` — комментарий. Оболочки нет: `bash -c` и подстановки не
 # работают. Нет команд — у агента остаются чтение, поиск и правка.
 #
-# Подставьте команды проверки этого проекта. Примеры:
-#
-# uv run pytest
-# .venv/bin/python -m pytest
-# npm run test
-# npm run lint
-# npx vitest run
-# git status
-# git diff
-# git log
+# Команды проверки этого проекта — те же, что гоняет CI.
+uv run ruff check
+uv run ruff format --check
+uv run mypy
+uv run pytest
+uv run lint-imports
+git status
+git diff
+git log

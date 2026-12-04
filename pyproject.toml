@@ -1,0 +1,123 @@
+[build-system]
+requires = ["hatchling>=1.25,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-deal-radar"
+version = "0.1.0"
+description = "Daily radar for free and generous LLM and coding-agent offers"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115.12,<0.116",
+    "uvicorn[standard]>=0.30.6,<0.31",
+    "pydantic>=2.10.6,<3",
+    "pydantic-settings>=2.7.1,<3",
+    "httpx>=0.28.1,<0.29",
+    "structlog>=24.4,<25",
+    "apscheduler>=3.10.4,<4",
+    "jinja2>=3.1.5,<4",
+    "trafilatura>=1.12.2,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4,<9",
+    "pytest-asyncio>=0.24,<0.25",
+    "ruff>=0.8.6,<0.9",
+    "mypy>=1.14.1,<2",
+    "import-linter>=2.1,<3",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_deal_radar"]
+
+[tool.uv]
+package = true
+
+[tool.ruff]
+extend = ".agents/lint/ruff.toml"
+include = ["src/**/*.py", "tests/**/*.py"]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+extend-select = [
+    "ASYNC",
+    "C90",
+]
+mccabe.max-complexity = 10
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+packages = ["llm_deal_radar"]
+strict = true
+explicit_package_bases = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = ["apscheduler.*", "trafilatura.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.importlinter]
+root_package = "llm_deal_radar"
+
+[[tool.importlinter.contracts]]
+name = "domain has no infrastructure or application dependencies"
+type = "forbidden"
+source_modules = ["llm_deal_radar.domain"]
+forbidden_modules = [
+    "llm_deal_radar.storage",
+    "llm_deal_radar.pipeline",
+    "llm_deal_radar.sources",
+    "llm_deal_radar.extraction",
+    "llm_deal_radar.web",
+]
+
+[[tool.importlinter.contracts]]
+name = "sources stay below pipeline and do not know storage"
+type = "forbidden"
+source_modules = ["llm_deal_radar.sources"]
+forbidden_modules = [
+    "llm_deal_radar.storage",
+    "llm_deal_radar.pipeline",
+    "llm_deal_radar.extraction",
+    "llm_deal_radar.web",
+]
+
+[[tool.importlinter.contracts]]
+name = "extraction stays below pipeline and does not know storage"
+type = "forbidden"
+source_modules = ["llm_deal_radar.extraction"]
+forbidden_modules = [
+    "llm_deal_radar.storage",
+    "llm_deal_radar.pipeline",
+    "llm_deal_radar.sources",
+    "llm_deal_radar.web",
+]
+
+[[tool.importlinter.contracts]]
+name = "storage is called only by pipeline and web"
+type = "forbidden"
+source_modules = ["llm_deal_radar.storage"]
+forbidden_modules = [
+    "llm_deal_radar.pipeline",
+    "llm_deal_radar.sources",
+    "llm_deal_radar.extraction",
+    "llm_deal_radar.web",
+]
+
+[[tool.importlinter.contracts]]
+name = "pipeline does not depend on web"
+type = "forbidden"
+source_modules = ["llm_deal_radar.pipeline"]
+forbidden_modules = ["llm_deal_radar.web"]
