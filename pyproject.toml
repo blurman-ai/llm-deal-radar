@@ -1,0 +1,121 @@
+[project]
+name = "llm-deal-radar"
+version = "0.1.0"
+description = "Каталог бесплатных и щедрых предложений LLM и coding agents"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic-settings>=2.6",
+    "structlog>=24.4",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.7",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "import-linter>=2.1",
+    "httpx2>=2.18.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_deal_radar"]
+
+# --- линт ---------------------------------------------------------------
+# База правил общая, проект добавляет своё: длина строки, версия языка,
+# каталоги. Правки базы затираются накатом, поэтому здесь только надстройка.
+[tool.ruff]
+extend = ".agents/lint/ruff.toml"
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+# Обвязка baseline живёт своей дисциплиной — её линтует тот репозиторий.
+# Спайк task-0002 — одноразовый скрипт вне сервиса: печатает отчёт в stdout,
+# ходит в сеть и в subprocess. Правила рабочего кода к ним не применяются.
+extend-exclude = ["spikes", ".agents", ".venv"]
+
+[tool.ruff.lint]
+extend-select = ["RUF100"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+# --- типы ---------------------------------------------------------------
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests"]
+warn_unreachable = true
+show_error_codes = true
+
+# --- тесты --------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.coverage.report]
+fail_under = 80
+skip_covered = true
+
+# --- границы слоёв ------------------------------------------------------
+# Направление: web → pipeline → (sources, extraction) → domain. storage зовут
+# только pipeline и web. Домены без ввода-вывода: внешняя библиотека в domain —
+# это признак, что туда просочилось чтение сети или файла.
+[tool.importlinter]
+root_package = "llm_deal_radar"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Слои: web → pipeline → (sources, extraction) → domain"
+type = "layers"
+layers = [
+    "llm_deal_radar.web",
+    "llm_deal_radar.pipeline",
+    "llm_deal_radar.sources | llm_deal_radar.extraction",
+    "llm_deal_radar.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "storage ниже pipeline и web"
+type = "layers"
+layers = [
+    "llm_deal_radar.web",
+    "llm_deal_radar.pipeline",
+    "llm_deal_radar.storage",
+]
+
+[[tool.importlinter.contracts]]
+name = "domain без ввода-вывода"
+type = "forbidden"
+source_modules = ["llm_deal_radar.domain"]
+forbidden_modules = [
+    "requests",
+    "httpx",
+    "fastapi",
+    "structlog",
+    "sqlite3",
+    "urllib",
+    "llm_deal_radar.storage",
+    "llm_deal_radar.sources",
+    "llm_deal_radar.extraction",
+    "llm_deal_radar.pipeline",
+    "llm_deal_radar.web",
+]
+
+[[tool.importlinter.contracts]]
+name = "sources и extraction не знают о прогоне и экране"
+type = "forbidden"
+source_modules = ["llm_deal_radar.sources", "llm_deal_radar.extraction"]
+forbidden_modules = ["llm_deal_radar.pipeline", "llm_deal_radar.web", "llm_deal_radar.storage"]
+
+[[tool.importlinter.contracts]]
+name = "domain без циклов"
+type = "independence"
+modules = ["llm_deal_radar.domain"]

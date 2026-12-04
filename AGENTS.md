@@ -16,7 +16,8 @@ Cursor читают его нативно, Claude Code подхватывает 
 Замысел — [specs/](specs/README.md), исходное ТЗ как получено —
 [docs/incoming/](docs/incoming/), устройство — [docs/architecture.md](docs/architecture.md).
 
-**Состояние на 04.12.2026:** кода нет, есть спеки, архитектура и задачи.
+**Состояние на 04.12.2026:** есть каркас сервиса (task-0003) и спайк
+обнаружения (task-0002); бизнес-логики нет, дальше — task-0004.
 
 ## Первое действие в незнакомом клоне
 
@@ -52,7 +53,7 @@ Cursor читают его нативно, Claude Code подхватывает 
 |---|---|
 | понять систему целиком | [specs/README.md](specs/README.md), затем [docs/architecture.md](docs/architecture.md) |
 | какая задача следующая | [docs/tasks/INDEX.md](docs/tasks/INDEX.md) |
-| запустить локально | появится в task-0003 |
+| запустить локально | «Команды» ниже, `.env` по образцу `.env.example` |
 | что уже пробовали и на чём споткнулись | [docs/journal/JOURNAL.md](docs/journal/JOURNAL.md), [docs/journal/INSIGHTS.md](docs/journal/INSIGHTS.md) |
 | что за задача, что мы про неё поняли, заводили ли уже похожую | [docs/tasks/](docs/tasks/) — обычным `grep` |
 | что здесь настроено | `.agents/bin/doctor.sh` |
@@ -60,7 +61,12 @@ Cursor читают его нативно, Claude Code подхватывает 
 ## Команды
 
 ```bash
-# появятся в task-0003; сюда — ровно те строки, что гоняет CI
+uv sync                                              # окружение и зависимости
+uv run ruff check                                    # линт
+uv run mypy                                          # типы, strict
+uv run lint-imports                                  # границы слоёв
+uv run pytest --cov=llm_deal_radar                   # тесты и покрытие
+uv run uvicorn llm_deal_radar.main:app --port 8000   # сервис, нужен DEEPSEEK_API_KEY
 ```
 
 ## Что стоит знать до того, как трогать код
