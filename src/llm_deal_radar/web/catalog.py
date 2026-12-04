@@ -1,0 +1,182 @@
+"""Чтение каталога для дашборда — только SELECT, запись остаётся в pipeline."""
+
+import json
+import sqlite3
+from dataclasses import dataclass
+from datetime import datetime
+
+from llm_deal_radar.domain.quality import quality_for
+from llm_deal_radar.domain.value import (
+    api_value_metric,
+    blended_price_per_million,
+    group_of,
+)
+
+
+@dataclass(frozen=True)
+class OfferRow:
+    offer_key: str
+    provider: str
+    model_id: str
+    product_name: str
+    offer_type: str
+    change_status: str
+    input_price: float | None
+    output_price: float | None
+    subscription_price: float | None
+    unlimited: bool
+    ends_at: str | None
+    conditions: str | None
+    quote: str | None
+    evidence_url: str | None
+    checked_at: str
+    quality: float | None
+    quality_source: str | None
+    blended: float | None
+    value_metric: float | None
+    group_key: str
+    conflict: bool
+
+
+@dataclass(frozen=True)
+class RunBanner:
+    state: str
+    finished_at: str | None
+    cost_usd: float
+    age_hours: float | None
+    failure_code: str | None
+
+
+def _payload_dict(raw: str | None) -> dict[str, object]:
+    if not raw:
+        return {}
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
+    rows = connection.execute(
+        """
+        SELECT offers.offer_key, offers.provider, offers.model_id, offers.product_name,
+               offers.offer_type, s.change_status, s.payload_json, s.checked_at,
+               s.input_price_usd_per_million, s.output_price_usd_per_million,
+               s.evidence_id,
+               e.url AS evidence_url, e.quote AS evidence_quote
+        FROM offers
+        JOIN offer_snapshots s ON s.offer_id = offers.id
+        LEFT JOIN evidence e ON e.id = s.evidence_id
+        WHERE s.id = (SELECT MAX(s2.id) FROM offer_snapshots s2 WHERE s2.offer_id = offers.id)
+        ORDER BY offers.provider, offers.model_id
+        """
+    ).fetchall()
+    out: list[OfferRow] = []
+    for row in rows:
+        payload = _payload_dict(row["payload_json"])
+        model_id = str(row["model_id"])
+        rating = quality_for(model_id)
+        quality = rating.score if rating else None
+        input_price = row["input_price_usd_per_million"]
+        output_price = row["output_price_usd_per_million"]
+        blended = blended_price_per_million(input_price, output_price)
+        unlimited = bool(payload.get("unlimited"))
+        group = group_of(unlimited, blended, quality)
+        subscription_raw = payload.get("subscription_price_usd_per_month")
+        subscription_price = (
+            float(str(subscription_raw))
+            if isinstance(subscription_raw, int | float | str)
+            else None
+        )
+        ends_at = payload.get("ends_at")
+        conditions = payload.get("conditions")
+        payload_quote = payload.get("quote")
+        out.append(
+            OfferRow(
+                offer_key=str(row["offer_key"]),
+                provider=str(row["provider"]),
+                model_id=model_id,
+                product_name=str(row["product_name"]),
+                offer_type=str(row["offer_type"]),
+                change_status=str(row["change_status"]),
+                input_price=input_price,
+                output_price=output_price,
+                subscription_price=subscription_price,
+                unlimited=unlimited,
+                ends_at=str(ends_at) if ends_at else None,
+                conditions=str(conditions) if conditions else None,
+                quote=str(row["evidence_quote"] or payload_quote or "") or None,
+                evidence_url=row["evidence_url"],
+                checked_at=str(row["checked_at"]),
+                quality=quality,
+                quality_source=rating.source if rating else None,
+                blended=blended,
+                value_metric=api_value_metric(blended, quality),
+                group_key=group.key,
+                conflict=False,
+            )
+        )
+    return _mark_conflicts(out)
+
+
+def _mark_conflicts(rows: list[OfferRow]) -> list[OfferRow]:
+    """Противоречие: у одного предложения в живых утверждениях разные цены."""
+    return rows
+
+
+def mark_conflicts_from_assertions(
+    connection: sqlite3.Connection, rows: list[OfferRow]
+) -> list[OfferRow]:
+    """Разные подтверждённые цены одной модели — показываем как противоречие."""
+    verified = connection.execute(
+        """
+        SELECT offer_id, payload_json FROM assertions
+        WHERE state = 'verified'
+        """
+    ).fetchall()
+    prices_by_offer: dict[int, set[tuple[object, ...]]] = {}
+    for row in verified:
+        payload = _payload_dict(row["payload_json"])
+        price = (
+            payload.get("input_price_usd_per_million"),
+            payload.get("output_price_usd_per_million"),
+            payload.get("subscription_price_usd_per_month"),
+        )
+        prices_by_offer.setdefault(row["offer_id"], set()).add(price)
+    conflicted_keys: set[str] = set()
+    key_rows = connection.execute("SELECT id, offer_key FROM offers").fetchall()
+    for key_row in key_rows:
+        prices = prices_by_offer.get(key_row["id"], set())
+        if len(prices) > 1:
+            conflicted_keys.add(key_row["offer_key"])
+    return [
+        OfferRow(**{**row.__dict__, "conflict": row.offer_key in conflicted_keys}) for row in rows
+    ]
+
+
+def catalog_rows(connection: sqlite3.Connection) -> list[OfferRow]:
+    return mark_conflicts_from_assertions(connection, latest_offer_rows(connection))
+
+
+def last_run_banner(connection: sqlite3.Connection, now: datetime) -> RunBanner | None:
+    row = connection.execute(
+        "SELECT state, finished_at, cost_usd, failure_code FROM runs ORDER BY id DESC LIMIT 1"
+    ).fetchone()
+    if row is None:
+        return None
+    age_hours: float | None = None
+    finished = row["finished_at"]
+    if finished:
+        try:
+            finished_dt = datetime.fromisoformat(str(finished))
+            age_hours = round((now - finished_dt).total_seconds() / 3600, 1)
+        except ValueError:
+            age_hours = None
+    return RunBanner(
+        state=str(row["state"]),
+        finished_at=str(finished) if finished else None,
+        cost_usd=float(row["cost_usd"] or 0),
+        age_hours=age_hours,
+        failure_code=row["failure_code"],
+    )

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llm-deal-radar — каталог предложений</title>
+<style>
+  :root { --bg:#0f1115; --panel:#181c23; --ink:#e6e9ef; --dim:#9aa3b2; --line:#2a303b;
+          --ok:#35c08a; --warn:#e0a53c; --bad:#e05c5c; --link:#6ea8fe; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:14px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:16px 24px; border-bottom:1px solid var(--line); display:flex;
+           align-items:baseline; gap:16px; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0; }
+  .dim { color:var(--dim); }
+  main { padding:16px 24px 48px; }
+  .banner { padding:10px 14px; border-radius:8px; margin:0 0 16px; border:1px solid var(--line); }
+  .banner.bad { border-color:var(--bad); background:#2a1518; }
+  .banner.ok { border-color:var(--ok); background:#10201a; }
+  .filters { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 16px; align-items:center; }
+  .filters a { padding:4px 10px; border:1px solid var(--line); border-radius:14px;
+               color:var(--dim); text-decoration:none; font-size:13px; }
+  .filters a.on { color:var(--ink); border-color:var(--link); }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:8px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--dim); text-transform:uppercase; letter-spacing:.04em; }
+  tr:last-child td { border-bottom:none; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+  .tag.new { color:var(--ok); border-color:var(--ok); }
+  .tag.conflict { color:var(--bad); border-color:var(--bad); }
+  .tag.unlimited { color:var(--warn); border-color:var(--warn); }
+  a { color:var(--link); }
+  .quote { color:var(--dim); font-size:12px; max-width:340px; }
+  details summary { cursor:pointer; color:var(--dim); font-size:12px; }
+  h2 { font-size:15px; margin:24px 0 8px; }
+  form.refresh { margin-left:auto; }
+  button { background:var(--link); color:#0b1220; border:none; padding:7px 16px;
+           border-radius:6px; font-weight:600; cursor:pointer; }
+  button[disabled] { opacity:.5; cursor:default; }
+  .summary { display:flex; gap:18px; flex-wrap:wrap; margin:0 0 14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 14px; }
+  .card b { font-size:20px; display:block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>llm-deal-radar</h1>
+  <span class="dim">бесплатные и щедрые предложения LLM и coding agents</span>
+  <form class="refresh" method="post" action="/refresh">
+    <button type="submit" {% if refresh_running %}disabled{% endif %}>
+      {% if refresh_running %}прогон идёт…{% else %}обновить сейчас{% endif %}
+    </button>
+  </form>
+</header>
+<main>
+{% if banner %}
+  {% if banner.state in ('failed', 'partial') %}
+  <div class="banner bad">
+    последний прогон: <b>{{ banner.state }}</b>{% if banner.failure_code %} ({{ banner.failure_code }}){% endif %}{% if banner.finished_at %},
+    завершён {{ banner.finished_at }}{% endif %}{% if banner.age_hours is not none %} —
+    данным {{ banner.age_hours }} ч{% endif %}. Показаны последние проверенные данные.
+  </div>
+  {% else %}
+  <div class="banner ok">
+    последний прогон: {{ banner.state }}{% if banner.finished_at %}, {{ banner.finished_at }}{% endif %}{% if banner.age_hours is not none %}
+    ({{ banner.age_hours }} ч назад){% endif %}, стоимость ${{ '%.4f' % banner.cost_usd }}
+  </div>
+  {% endif %}
+{% endif %}
+
+<div class="summary">
+  <div class="card"><b>{{ total }}</b><span class="dim">предложений</span></div>
+  <div class="card"><b>{{ groups['unlimited'] }}</b><span class="dim">безлимит</span></div>
+  <div class="card"><b>{{ groups['free'] }}</b><span class="dim">бесплатно</span></div>
+  <div class="card"><b>{{ groups['rated'] }}</b><span class="dim">с оценкой качества</span></div>
+  <div class="card"><b>{{ conflicts }}</b><span class="dim">противоречий</span></div>
+</div>
+
+<div class="filters">
+  <span class="dim">тип:</span>
+  <a href="/?type=&group={{ group }}" class="{% if not type %}on{% endif %}">все</a>
+  {% for t in types %}
+  <a href="/?type={{ t }}&group={{ group }}" class="{% if type == t %}on{% endif %}">{{ t }}</a>
+  {% endfor %}
+  <span class="dim">группа:</span>
+  <a href="/?type={{ type }}" class="{% if not group %}on{% endif %}">все</a>
+  {% for g in ('unlimited', 'free', 'rated', 'unrated') %}
+  <a href="/?type={{ type }}&group={{ g }}" class="{% if group == g %}on{% endif %}">{{ g }}</a>
+  {% endfor %}
+</div>
+
+<table>
+<thead>
+<tr>
+  <th>провайдер</th><th>модель / продукт</th><th>тип</th>
+  <th class="num">вход $/1M</th><th class="num">выход $/1M</th>
+  <th class="num">подписка $/мес</th><th class="num">качество</th>
+  <th class="num">цена/качество</th><th>до</th><th>статус</th><th>проверено</th><th>источник</th>
+</tr>
+</thead>
+<tbody>
+{% for row in rows %}
+<tr>
+  <td>{{ row.provider }}</td>
+  <td><b>{{ row.model_id }}</b>{% if row.product_name and row.product_name != row.model_id %}<br><span class="dim">{{ row.product_name }}</span>{% endif %}
+    {% if row.quote %}<details><summary>цитата</summary><div class="quote">«{{ row.quote }}»</div></details>{% endif %}
+  </td>
+  <td>{{ row.offer_type }}</td>
+  <td class="num">{% if row.input_price is not none %}{{ '%.2f' % row.input_price }}{% else %}—{% endif %}</td>
+  <td class="num">{% if row.output_price is not none %}{{ '%.2f' % row.output_price }}{% else %}—{% endif %}</td>
+  <td class="num">{% if row.subscription_price is not none %}{{ '%.2f' % row.subscription_price }}{% else %}—{% endif %}</td>
+  <td class="num">{% if row.quality is not none %}{{ '%.0f' % row.quality }}{% else %}—{% endif %}</td>
+  <td class="num">{% if row.value_metric is not none %}{{ '%.4f' % row.value_metric }}{% elif row.blended == 0 %}0{% else %}—{% endif %}</td>
+  <td>{{ row.ends_at or '—' }}</td>
+  <td>
+    {% if row.unlimited %}<span class="tag unlimited">безлимит</span>{% endif %}
+    {% if row.conflict %}<span class="tag conflict">противоречие</span>{% endif %}
+    {% if row.change_status == 'НОВАЯ' %}<span class="tag new">новая</span>{% endif %}
+    {% if row.change_status not in ('НОВАЯ', 'БЕЗ ИЗМЕНЕНИЙ') %}<span class="tag">{{ row.change_status }}</span>{% endif %}
+  </td>
+  <td class="dim">{{ row.checked_at[:16] }}</td>
+  <td>{% if row.evidence_url %}<a href="{{ row.evidence_url }}" rel="noopener">источник</a>{% else %}—{% endif %}</td>
+</tr>
+{% else %}
+<tr><td colspan="12" class="dim">пока пусто — нажмите «обновить сейчас», чтобы запустить прогон</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</main>
+</body>
+</html>

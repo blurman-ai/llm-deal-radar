@@ -1,7 +1,12 @@
+import threading
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
+from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
 from llm_deal_radar import __version__
@@ -10,6 +15,11 @@ from llm_deal_radar.domain import TriggerKind
 from llm_deal_radar.logging import configure_logging
 from llm_deal_radar.pipeline.runner import expire_stored_runs, run_once
 from llm_deal_radar.pipeline.scheduler import create_scheduler
+from llm_deal_radar.storage.db import connect
+from llm_deal_radar.web.catalog import catalog_rows, last_run_banner
+
+TEMPLATES = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
+OFFER_TYPES = ("free_api", "trial_credits", "free_preview", "paid_api", "subscription", "discount")
 
 
 class HealthResponse(BaseModel):
@@ -42,5 +52,55 @@ def create_app(settings: Settings) -> FastAPI:
     @app.get("/health", response_model=HealthResponse)
     async def health() -> HealthResponse:
         return HealthResponse(status="ok", service="llm-deal-radar", version=__version__)
+
+    app.state.refresh_lock = threading.Lock()
+    app.state.refresh_running = False
+
+    @app.get("/", response_class=HTMLResponse)
+    async def dashboard(request: Request, type: str = "", group: str = "") -> HTMLResponse:
+        connection = connect(settings.database_path)
+        try:
+            rows = catalog_rows(connection)
+            banner = last_run_banner(connection, datetime.now(UTC))
+        finally:
+            connection.close()
+        filtered = [
+            row
+            for row in rows
+            if (not type or row.offer_type == type) and (not group or row.group_key == group)
+        ]
+        groups = {"unlimited": 0, "free": 0, "rated": 0, "unrated": 0}
+        for row in rows:
+            groups[row.group_key] = groups.get(row.group_key, 0) + 1
+        return TEMPLATES.TemplateResponse(
+            request,
+            "dashboard.html",
+            {
+                "rows": filtered,
+                "banner": banner,
+                "total": len(rows),
+                "groups": groups,
+                "conflicts": sum(1 for row in rows if row.conflict),
+                "types": OFFER_TYPES,
+                "type": type,
+                "group": group,
+                "refresh_running": app.state.refresh_running,
+            },
+        )
+
+    @app.post("/refresh")
+    async def refresh() -> RedirectResponse:
+        if app.state.refresh_lock.acquire(blocking=False):
+
+            def worker() -> None:
+                app.state.refresh_running = True
+                try:
+                    run_once(settings, TriggerKind.MANUAL)
+                finally:
+                    app.state.refresh_running = False
+                    app.state.refresh_lock.release()
+
+            threading.Thread(target=worker, daemon=True).start()
+        return RedirectResponse(url="/", status_code=303)
 
     return app
