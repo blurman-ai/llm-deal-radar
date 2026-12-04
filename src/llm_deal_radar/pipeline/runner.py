@@ -9,6 +9,7 @@ from llm_deal_radar.config import Settings
 from llm_deal_radar.domain import FailureCode, RunState, TriggerKind
 from llm_deal_radar.extraction.deepseek import DeepseekExtractor
 from llm_deal_radar.pipeline.catalogs import run_catalog_stage
+from llm_deal_radar.pipeline.discovery import run_discovery_stage
 from llm_deal_radar.pipeline.pages import (
     BudgetExceededError,
     Extractor,
@@ -58,6 +59,8 @@ def execute_run(
     api_key: str | None = None,
     budget_limit_usd: float | None = None,
     pages: "tuple[PricingPage, ...]" = PRICING_PAGES,
+    discovery_max_queries: int = 0,
+    discovery_max_pages: int = 0,
 ) -> RunState:
     logger = structlog.get_logger(__name__)
     transition_run(connection, run_id, RunState.RUNNING, RunTransitionData(at=clock()))
@@ -84,6 +87,20 @@ def execute_run(
             pages=pages,
         )
         failed_sources += pages_summary.failed
+        if discovery_max_queries > 0:
+            discovery_summary = run_discovery_stage(
+                connection,
+                run_id,
+                clock(),
+                today=clock().date().isoformat(),
+                extractor=extractor,
+                api_key=api_key,
+                fetcher=fetcher,
+                budget=budget,
+                max_queries=discovery_max_queries,
+                max_pages=discovery_max_pages,
+            )
+            failed_sources += 1 if discovery_summary.failed else 0
         final_state = RunState.PARTIAL if failed_sources else RunState.SUCCEEDED
         transition_run(connection, run_id, final_state, RunTransitionData(at=clock()))
     except BudgetExceededError:
@@ -156,6 +173,8 @@ def run_once(
                 api_key=api_key,
                 budget_limit_usd=settings.run_budget_usd,
                 pages=pages,
+                discovery_max_queries=settings.discovery_max_queries,
+                discovery_max_pages=settings.discovery_max_pages,
             )
             if request.created
             else None
