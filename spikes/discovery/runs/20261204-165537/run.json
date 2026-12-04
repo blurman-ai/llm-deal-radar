@@ -1,0 +1,239 @@
+{
+  "run_id": "20261204-165537",
+  "started": "2026-12-04T16:56:11",
+  "elapsed_sec": 33.5,
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "cost_usd": 0.0,
+  "usage": {
+    "input": 0,
+    "output": 0,
+    "reasoning": 0
+  },
+  "queries": [
+    {
+      "query": "free unlimited tokens coding agent",
+      "source": "general",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "LLM API free tier credits",
+      "source": "general",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "coding agent unlimited plan promo",
+      "source": "general",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "free LLM API no credit card",
+      "source": "general",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "LLM API price cut discount",
+      "source": "general",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "free tokens developer promo",
+      "source": "general",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "DeepSeek free",
+      "source": "grid:DeepSeek",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "DeepSeek coding plan",
+      "source": "grid:DeepSeek",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "GLM unlimited",
+      "source": "grid:GLM",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "GLM % off",
+      "source": "grid:GLM",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Kimi promo",
+      "source": "grid:Kimi",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Kimi free",
+      "source": "grid:Kimi",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "MiniMax free until",
+      "source": "grid:MiniMax",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Qwen credits",
+      "source": "grid:Qwen",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Qwen price cut",
+      "source": "grid:Qwen",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "SWE coding plan",
+      "source": "grid:SWE",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "SWE off-peak",
+      "source": "grid:SWE",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Devin price cut",
+      "source": "grid:Devin",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Devin unlimited",
+      "source": "grid:Devin",
+      "results": 10,
+      "error": null
+    },
+    {
+      "query": "Cursor discount",
+      "source": "grid:Cursor",
+      "results": 10,
+      "error": null
+    }
+  ],
+  "counts": {
+    "queries": 20,
+    "query_errors": 0,
+    "candidates": 191,
+    "fetched": 7,
+    "model_calls": 0,
+    "verified_offers": 0,
+    "unverified_offers": 0
+  },
+  "candidates": [
+    {
+      "url": "https://openrouter.ai/collections/discounted-models",
+      "title": "Discounted AI Model Prices: Current Provider Deals | OpenRouter",
+      "snippet": "Favicon for z-ai · Z.ai: GLM 5GLM 5. 40% off. 39.1B tokens. Roleplay (#33) · GLM-5 is Z.ai's flagship open-source foundation model engineered for complex ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "GLM % off",
+      "state": "model_failed",
+      "code": "model_rate_limited",
+      "sha256": "b6881fd79f67a17a42b8b87c6bcef937bd81592d4bbd0151e042d7703f060107",
+      "text_chars": 20035
+    },
+    {
+      "url": "https://www.kimi.com/en/help/kimi-api/api-free-trial",
+      "title": "Kimi API Free Trial Credit Guide - Kimi Help Center",
+      "snippet": "Learn how new users can claim Kimi API free trial credit, its validity period, and where it can be used, so you can try Kimi model capabilities at no cost.",
+      "engine": "google cse",
+      "published": "",
+      "query": "Kimi promo",
+      "state": "model_failed",
+      "code": "model_rate_limited",
+      "sha256": "ee2ca387706eecf32163a4447a8014dadc1f5e6c6e23950e2fc13909fbaef327",
+      "text_chars": 3101
+    },
+    {
+      "url": "https://github.com/mnfst/awesome-free-llm-apis",
+      "title": "GitHub - mnfst/awesome-free-llm-apis",
+      "snippet": "Free \"Trial\" API key, no credit card. 1,000 API calls/month. Non-commercial use only. Native API base URL: https://api.cohere.com/v2. OpenAI-compatible base ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "free LLM API no credit card",
+      "state": "model_failed",
+      "code": "model_rate_limited",
+      "sha256": "7f52a20332cfee9f63600b7b226502b08e109fbd4b5686ac046b9659fed2090c",
+      "text_chars": 20880
+    },
+    {
+      "url": "https://aihubmix.com/models/free",
+      "title": "Free AI Models - 80 Free LLM & Image APIs - AIHubMix",
+      "snippet": "Call 80 genuinely free AI models — GPT, Gemini, GLM, Kimi, MiniMax and more — through one OpenAI-compatible API. No credit card required, 10 trial calls on ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "free LLM API no credit card",
+      "state": "model_failed",
+      "code": "model_rate_limited",
+      "sha256": "0ca37ba43977ca8b071e703293f8c8b1cbf16fe5cdded76cd67e379d15f19327",
+      "text_chars": 13137
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=WoT5NBtPYXM",
+      "title": "FREE Grok Premium 100% OFF + FREE Cursor Premium (Step-by ...",
+      "snippet": "Nov 10, 2026 ... ... promo code\" 3. Open the Grok link and log in with your X account 4. Link your Cursor account 5. Check Settings → Billing: discount applied ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "Cursor discount",
+      "state": "fetch_failed",
+      "code": "fetch_empty_text"
+    },
+    {
+      "url": "https://devin.ai/pricing",
+      "title": "Plans and Pricing - Devin",
+      "snippet": "The Free plan includes a light quota to code with agents, limited model availability, unlimited inline edits, and unlimited Tab completions. Company. Careers ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "coding agent unlimited plan promo",
+      "state": "model_failed",
+      "code": "model_rate_limited",
+      "sha256": "63e0bacae649ef1bc4a9adb283684f7571d9f77d0464e8d64bd97ba9bbb8f027",
+      "text_chars": 4733
+    },
+    {
+      "url": "https://www.betterclaw.io/free-plan",
+      "title": "Free AI Agent (2026): No Credit Card, No Expiry | BetterClaw",
+      "snippet": "BetterClaw is a no-code AI agent builder, and the free plan includes the builder itself, not a cut-down demo of it: building an agent is 100% free. You describe ...",
+      "engine": "google cse",
+      "published": "",
+      "query": "free unlimited tokens coding agent",
+      "state": "model_failed",
+      "code": "model_rate_limited",
+      "sha256": "4c73febb6cc58d739ec4c330ea8b358c4c607b18a2527e31ac0bc2b59516e0d4",
+      "text_chars": 43926
+    },
+    {
+      "url": "https://freellmapihub.com/",
+      "title": "Free LLM API list (Dec 2026): 94 of 95 verified",
+      "snippet": "Free LLM APIs, Dec 2026: 48 ongoing free tiers + 47 trial credits, 94 of 95 verified. Limits, card, phone, commercial use: sourced and dated.",
+      "engine": "google cse",
+      "published": "",
+      "query": "LLM API free tier credits",
+      "state": "model_failed",
+      "code": "model_rate_limited",
+      "sha256": "8b7bfa3008fa40683e3ad89b907b55273c4ace397cdbc2bbf60745bb8005f0f9",
+      "text_chars": 42282
+    }
+  ]
+}

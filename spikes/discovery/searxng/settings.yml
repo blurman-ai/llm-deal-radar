@@ -1,0 +1,29 @@
+# SearXNG для спайка: JSON-выдача и общий набор движков без ключей.
+# По умолчанию включены только duckduckgo и google cse; 04.12.2026 на 44 запросах
+# подряд Google CSE ушёл в «Suspended: too many requests», DuckDuckGo — в timeout,
+# и выдача опустела. Ниже включены остальные бесплатные движки категории general,
+# чтобы падение одного не обнуляло поиск.
+use_default_settings: true
+server:
+  secret_key: "spike-only-not-secret"
+  limiter: false
+  image_proxy: false
+search:
+  formats:
+    - html
+    - json
+engines:
+  - name: bing
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: qwant
+    disabled: false
+  - name: yahoo
+    disabled: false
+  - name: wiby
+    disabled: false
+  # Единственный бесплатный движок с поддержкой фильтра по дате, который
+  # отвечает с этого IP: bing и wiby даты не отдают.
+  - name: bing news
+    disabled: false

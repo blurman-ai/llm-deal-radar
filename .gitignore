@@ -21,3 +21,14 @@ CLAUDE.local.md
 # То же у модулей: их приборы на Python, и первый прогон `check.py` кладёт кэш
 # в `.agents/modules`. Замер 13.09.2026 — там же, неотслеживаемым.
 .agents/modules/**/__pycache__/
+
+# --- проектные строки ---
+# Ключи и локальные настройки: только на машине, не в истории.
+.env
+.env.*
+!.env.example
+# Спайк task-0002: текст страниц — производное от URL и перекачивается прогоном;
+# в истории остаются run.json и REPORT.md. Логи и кэш не нужны вовсе.
+spikes/discovery/runs/*/pages/
+spikes/discovery/runs/logs/
+spikes/discovery/**/__pycache__/
