@@ -22,6 +22,10 @@ EVENTS: Final[frozenset[str]] = frozenset(
         "app_started",
         "app_stopping",
         "health_checked",
+        "run_started",
+        "run_finished",
+        "run_failed",
+        "run_refused",
     }
 )
 
@@ -49,12 +53,20 @@ def configure(level: str = "info") -> None:
         ],
         wrapper_class=structlog.make_filtering_bound_logger(_level(level)),
         logger_factory=structlog.PrintLoggerFactory(sys.stdout),
-        cache_logger_on_first_use=True,
+        # Кэш логгера держал бы прежний поток вывода: после смены конфигурации
+        # запись уходит в закрытый файл. Цена отказа — один вызов на событие.
+        cache_logger_on_first_use=False,
     )
 
 
 def _level(level: str) -> int:
-    return logging.getLevelNamesMapping().get(level.upper(), logging.INFO)
+    """Уровень из перечня: неизвестный — отказ при старте, а не тихое `info`."""
+    known = logging.getLevelNamesMapping()
+    name = level.upper()
+    if name not in known:
+        message = f"LOG_LEVEL: неизвестный уровень {level}; известны {sorted(known)}"
+        raise ValueError(message)
+    return known[name]
 
 
 def shape_fields(
