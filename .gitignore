@@ -32,3 +32,12 @@ CLAUDE.local.md
 spikes/discovery/runs/*/pages/
 spikes/discovery/runs/logs/
 spikes/discovery/**/__pycache__/
+# Сервис: окружение uv, кэши приборов, данные прогонов.
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+var/
