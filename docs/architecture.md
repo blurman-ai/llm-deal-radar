@@ -16,7 +16,8 @@
 | LLM | DeepSeek: Flash — запросы и извлечение, Pro — сводка и противоречия | дёшево, JSON output и tool calls, совместимо с OpenAI | task-0002 |
 | Веб-поиск | DeepSeek Search API (`POST /v1/tools/search`) | свой индекс, операторы `site:` и кавычки, $0.75 за 1000 успешных запросов, тот же ключ, что у извлечения; самохостный SearXNG с этой машины движки теряет | task-0008 |
 | Текст страниц | DeepSeek Fetch API (`POST /v1/tools/fetch`), при отказе — прямой загруз и trafilatura | страница приходит готовым Markdown, обходятся согласие Google и JS-рендеринг, $0.75 за 1000 успешных загрузок | task-0007 |
-| Хостинг | VDS у HostVDS, systemd или docker compose | у владельца уже есть | task-0011 |
+| Хостинг | VDS у HostVDS (`hostvds-xr2`), systemd или docker compose | у владельца уже есть | task-0011 |
+| Гейт в CI | self-hosted раннер на том же VDS, метка `self-hosted` | минуты GitHub оплачивает CEO; раннер без sudo, под пользователем `ghrunner` | — |
 
 ## Поиск и чтение страниц: замер 04.12.2026
 
