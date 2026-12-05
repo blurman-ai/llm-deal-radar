@@ -75,11 +75,11 @@
 {% if banner %}
 {% set stale = banner.age_hours is not none and banner.age_hours > 36 %}
 <div class="{% if stale %}banner{% else %}dim{% endif %}" style="{% if not stale %}font-size:12px;margin:0 0 10px{% endif %}">
-  {% if stale %}данные обновлены {{ banner.age_hours }} ч назад — показаны последние проверенные
-  {% else %}данные на {% if banner.finished_at %}{{ banner.finished_at[5:16].replace('T',' ') }} UTC{% else %}давно{% endif %}{% endif %}
+  {% if stale %}data updated {{ banner.age_hours }}h ago — showing last verified data
+  {% else %}data as of {% if banner.finished_at %}{{ banner.finished_at[5:16].replace('T',' ') }} UTC{% else %}unknown time{% endif %}{% endif %}
   {% if banner.state in ('failed', 'partial') %}
-  <details style="display:inline"><summary style="display:inline;cursor:pointer;opacity:.7">· тех. статус</summary>
-    <span>прогон: {{ banner.state }}{% if banner.failure_code %} ({{ banner.failure_code }}){% endif %}. Витрина показывает проверенные данные — сбой прогона не портит каталог.</span>
+  <details style="display:inline"><summary style="display:inline;cursor:pointer;opacity:.7">· technical status</summary>
+    <span>run: {{ banner.state }}{% if banner.failure_code %} ({{ banner.failure_code }}){% endif %}. The dashboard keeps showing verified data; a failed run does not damage the catalog.</span>
   </details>
   {% endif %}
 </div>
@@ -166,8 +166,8 @@
   <td>
     {% if row.is_new %}<span class="tag new">new</span>{% endif %}
     {% if row.unlimited and row.unlimited_state == 'confirmed' %}<span class="tag unlimited">unlimited</span>{% endif %}
-    {% if row.unlimited and row.unlimited_state == 'unverified' %}<span class="tag" title="заявлено источником, проверка лимитов ещё не подтвердила">unverified?</span>{% endif %}
-    {% if row.unlimited and row.unlimited_state == 'contradicted' %}<span class="tag conflict" title="наблюдения показывают числовую квоту">quota found</span>{% endif %}
+    {% if row.unlimited and row.unlimited_state == 'unverified' %}<span class="tag" title="claimed by the source; limit checks have not confirmed it yet">unverified?</span>{% endif %}
+    {% if row.unlimited and row.unlimited_state == 'contradicted' %}<span class="tag conflict" title="observations show a numeric quota">quota found</span>{% endif %}
     {% if row.conflict %}<span class="tag conflict">conflict</span>{% endif %}
   </td>
   <td class="dim" style="white-space:nowrap">{{ row.checked_at[5:16].replace('T', ' ') }}</td>

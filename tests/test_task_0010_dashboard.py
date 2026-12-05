@@ -63,6 +63,9 @@ def test_dashboard_shows_failure_banner(tmp_path: Path) -> None:
     assert response.status_code == 200
     assert "failed" in response.text
     assert "budget_exceeded" in response.text
+    assert "technical status" in response.text
+    assert "data as of 12-05 12:00 UTC" in response.text
+    assert not any("\u0400" <= char <= "\u04ff" for char in response.text)
     connection.close()
 
 
