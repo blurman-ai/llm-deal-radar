@@ -29,6 +29,7 @@ def facts(
     provider: str,
     product: str,
     offer_type: str,
+    model: str | None = None,
     subscription_price: float | None = None,
     quality: float | None = None,
     conditions: str = "",
@@ -39,7 +40,7 @@ def facts(
     return HotOfferFacts(
         offer_key=key,
         provider=provider,
-        model_id=product,
+        model_id=model or product,
         product_name=product,
         offer_type=offer_type,
         subscription_price=subscription_price,
@@ -85,7 +86,7 @@ def test_devin_and_opencode_rise_to_hot_top() -> None:
         facts(
             key="devin-pro",
             provider="Devin",
-            product="Pro plan",
+            product="Devin",
             offer_type="subscription",
             subscription_price=20.0,
         ),
@@ -121,20 +122,82 @@ def test_devin_and_opencode_rise_to_hot_top() -> None:
     assert "plain" not in by_key
 
 
+def test_unrelated_provider_subscription_is_not_access_price() -> None:
+    rows = [
+        facts(
+            key="minimax-audio-plan",
+            provider="MiniMax",
+            product="Audio",
+            offer_type="subscription",
+            subscription_price=5.0,
+        ),
+        facts(
+            key="minimax-code-promo",
+            provider="MiniMax",
+            product="MiniMax Code",
+            offer_type="free_preview",
+            conditions="Free for paid plans through December 31, 2026",
+            ends_at="2026-12-31",
+            regular_input=0.5,
+            regular_output=2.5,
+        ),
+        facts(
+            key="minimax-code-plan",
+            provider="MiniMax",
+            product="MiniMax Code",
+            offer_type="subscription",
+            subscription_price=11.0,
+        ),
+    ]
+
+    ranking = rank_hot_deals(rows, date(2026, 12, 5))
+    deal = {item.offer_key: item for item in ranking.deals}["minimax-code-promo"]
+
+    assert deal.access_price == 11.0
+    assert deal.access_inferred is True
+
+
+def test_unrelated_provider_subscription_alone_gives_no_access_price() -> None:
+    rows = [
+        facts(
+            key="minimax-audio-plan",
+            provider="MiniMax",
+            product="Audio",
+            offer_type="subscription",
+            subscription_price=5.0,
+        ),
+        facts(
+            key="minimax-code-promo",
+            provider="MiniMax",
+            product="MiniMax Code",
+            offer_type="free_preview",
+            conditions="Free for paid plans through December 31, 2026",
+            ends_at="2026-12-31",
+            regular_input=0.5,
+            regular_output=2.5,
+        ),
+    ]
+
+    ranking = rank_hot_deals(rows, date(2026, 12, 5))
+
+    assert "minimax-code-promo" not in {deal.offer_key for deal in ranking.deals}
+
+
 def test_free_window_uses_nearest_discount_price_not_list_upper_bound() -> None:
     rows = [
         facts(
             key="devin-pro",
             provider="Devin",
-            product="Pro plan",
+            product="Devin",
             offer_type="subscription",
             subscription_price=20.0,
         ),
         facts(
             key="devin-swe21-promo",
             provider="Cognition",
-            product="SWE-2.1",
+            product="Devin Desktop",
             offer_type="free_preview",
+            model="SWE-2.1",
             conditions="SWE-2.1 is free for self-serve plans",
             ends_at="2026-12-08",
             regular_input=2.0,
@@ -143,8 +206,9 @@ def test_free_window_uses_nearest_discount_price_not_list_upper_bound() -> None:
         facts(
             key="devin-swe21-discount",
             provider="Cognition",
-            product="SWE-2.1",
+            product="Devin Desktop",
             offer_type="discount",
+            model="SWE-2.1",
             ends_at="2027-01-30",
         ),
     ]
@@ -159,7 +223,7 @@ def test_expired_promo_is_not_hot() -> None:
         facts(
             key="devin-pro",
             provider="Devin",
-            product="Pro plan",
+            product="Devin",
             offer_type="subscription",
             subscription_price=20.0,
         ),
@@ -320,7 +384,7 @@ def test_dashboard_shows_hot_right_now_with_explanation(tmp_path: Path) -> None:
         evidence_id,
         "devin-pro-subscription",
         "Devin",
-        "Pro plan",
+        "Devin",
         "subscription",
         {"unlimited": False, "subscription_price_usd_per_month": 20},
     )

@@ -150,7 +150,7 @@ def _quality_factor(quality: float | None, median_quality: float) -> float:
 
 
 def _access_for(
-    fact: HotOfferFacts, cheapest_plan_by_family: dict[str, float]
+    fact: HotOfferFacts, subscriptions: list[HotOfferFacts]
 ) -> tuple[float | None, str, bool]:
     if fact.offer_type == "subscription" and fact.subscription_price is not None:
         return fact.subscription_price, "subscription_price", False
@@ -158,12 +158,17 @@ def _access_for(
         return fact.access_price_usd_per_month, "stated_access_price", False
     if fact.offer_type in BENEFIT_OFFER_TYPES and requires_paid_plan(fact.conditions):
         family = provider_family(fact.provider)
-        try:
-            cheapest = cheapest_plan_by_family[family]
-        except KeyError:
-            cheapest = None
-        if cheapest is not None:
-            return cheapest, "cheapest_paid_plan", True
+        product = normalized_model(fact.product_name)
+        prices = [
+            plan.subscription_price
+            for plan in subscriptions
+            if provider_family(plan.provider) == family
+            and plan.subscription_price is not None
+            and plan.subscription_price > 0
+            and product_family_matches(product, normalized_model(plan.product_name))
+        ]
+        if prices:
+            return min(prices), "cheapest_paid_plan", True
     return None, "none", False
 
 
@@ -245,30 +250,33 @@ def _active_facts(facts: list[HotOfferFacts], today: date) -> list[HotOfferFacts
     ]
 
 
-def _cheapest_plans(active: list[HotOfferFacts]) -> dict[str, float]:
-    cheapest_plan_by_family: dict[str, float] = {}
-    for fact in active:
-        if fact.offer_type == "subscription" and fact.subscription_price is not None:
-            if fact.subscription_price <= 0:
-                continue
-            family = provider_family(fact.provider)
-            try:
-                current = cheapest_plan_by_family[family]
-            except KeyError:
-                current = None
-            if current is None or fact.subscription_price < current:
-                cheapest_plan_by_family[family] = fact.subscription_price
-    return cheapest_plan_by_family
+def product_family_matches(benefit_product: str, plan_product: str) -> bool:
+    """Подписка — вход только в совместимый продукт, а не в любой продукт провайдера."""
+    return bool(
+        benefit_product
+        and plan_product
+        and (benefit_product in plan_product or plan_product in benefit_product)
+    )
+
+
+def _paid_subscriptions(active: list[HotOfferFacts]) -> list[HotOfferFacts]:
+    return [
+        fact
+        for fact in active
+        if fact.offer_type == "subscription"
+        and fact.subscription_price is not None
+        and fact.subscription_price > 0
+    ]
 
 
 def _prepare_fact(
     fact: HotOfferFacts,
     median_quality: float,
-    cheapest_plan_by_family: dict[str, float],
+    subscriptions: list[HotOfferFacts],
     active: list[HotOfferFacts],
 ) -> _Prepared | None:
     quality_factor = _quality_factor(fact.quality, median_quality)
-    access_price, access_basis, access_inferred = _access_for(fact, cheapest_plan_by_family)
+    access_price, access_basis, access_inferred = _access_for(fact, subscriptions)
     if access_price is None or access_price <= 0:
         return None
     monthly_value, value_basis = _value_for(fact, access_price, active)
@@ -317,12 +325,12 @@ def rank_hot_deals(facts: list[HotOfferFacts], today: date) -> HotRanking:
     active = _active_facts(facts, today)
     qualities = [fact.quality for fact in active if fact.quality is not None and fact.quality > 0]
     median_quality = median(qualities) if qualities else DEFAULT_QUALITY
-    cheapest_plan_by_family = _cheapest_plans(active)
+    subscriptions = _paid_subscriptions(active)
 
     prepared: list[_Prepared] = []
     baseline_scores = [1.0]
     for fact in active:
-        item = _prepare_fact(fact, median_quality, cheapest_plan_by_family, active)
+        item = _prepare_fact(fact, median_quality, subscriptions, active)
         if item is None:
             continue
         if fact.offer_type == "subscription":
