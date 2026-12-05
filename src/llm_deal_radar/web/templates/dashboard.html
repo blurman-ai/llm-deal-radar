@@ -127,13 +127,16 @@
   <td class="dim" style="white-space:nowrap">
     {% if row.limits_compact %}{{ row.limits_compact }}{% else %}—{% endif %}
     {% if row.limits_detail %}<details><summary>proof</summary><div class="quote">
+      <form method="post" action="/verify/{{ row.offer_id }}" style="margin:4px 0"><input type="password" name="token" placeholder="token" size="8"><button type="submit">recheck</button></form>
       {% for obs in row.limits_detail %}<div>{{ obs.metric }}: {{ obs.value_text or obs.value }} ({{ obs.confidence }}, {{ obs.checked_at }}){% if obs.source_url %} — <a href="{{ obs.source_url }}" rel="noopener">src</a>{% endif %}<br><span class="dim">“{{ obs.excerpt[:160] }}”</span></div>{% endfor %}
     </div></details>{% endif %}
   </td>
   <td>{{ row.ends_at or '—' }}</td>
   <td>
     {% if row.is_new %}<span class="tag new">new</span>{% endif %}
-    {% if row.unlimited %}<span class="tag unlimited">unlimited</span>{% endif %}
+    {% if row.unlimited and row.unlimited_state == 'confirmed' %}<span class="tag unlimited">unlimited</span>{% endif %}
+    {% if row.unlimited and row.unlimited_state == 'unverified' %}<span class="tag" title="заявлено источником, проверка лимитов ещё не подтвердила">unverified?</span>{% endif %}
+    {% if row.unlimited and row.unlimited_state == 'contradicted' %}<span class="tag conflict" title="наблюдения показывают числовую квоту">quota found</span>{% endif %}
     {% if row.conflict %}<span class="tag conflict">conflict</span>{% endif %}
   </td>
   <td class="dim" style="white-space:nowrap">{{ row.checked_at[5:16].replace('T', ' ') }}</td>

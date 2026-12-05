@@ -133,3 +133,28 @@ def test_subscription_offers_are_verification_targets() -> None:
     keys = {(t.provider, t.offer_type) for t in select_verification_targets(conn, 10)}
     assert ("Devin", "subscription") in keys, "подписки — тоже цели верификации лимитов"
     conn.close()
+
+
+def test_targets_prioritize_unlimited_offers() -> None:
+    from llm_deal_radar.pipeline.verification import select_verification_targets
+
+    conn = fresh()
+    conn.execute(
+        "INSERT INTO offers (offer_key, provider, model_id, product_name, offer_type,"
+        " first_seen_run_id, created_at) VALUES"
+        " ('k-lim', 'LimCo', 'm1', 'Limited', 'free_api', 1, 't'),"
+        " ('k-unl', 'UnlCo', 'm2', 'Unlimited', 'free_api', 1, 't')"
+    )
+    lim_id = conn.execute("SELECT id FROM offers WHERE offer_key='k-lim'").fetchone()["id"]
+    unl_id = conn.execute("SELECT id FROM offers WHERE offer_key='k-unl'").fetchone()["id"]
+    for offer_id, unl in ((lim_id, 0), (unl_id, 1)):
+        conn.execute(
+            "INSERT INTO offer_snapshots (offer_id, run_id, change_status, payload_json,"
+            " checked_at) VALUES (?, 1, 'БАЗА', ?, 't')",
+            (offer_id, f'{{"unlimited": {unl}}}'),
+        )
+    conn.commit()
+    targets = select_verification_targets(conn, 10)
+    keys = [t.offer_id for t in targets]
+    assert keys.index(unl_id) < keys.index(lim_id), "безлимитные — первые в очереди проверки"
+    conn.close()

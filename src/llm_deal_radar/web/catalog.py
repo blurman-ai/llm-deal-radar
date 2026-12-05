@@ -17,6 +17,8 @@ from llm_deal_radar.domain.value import (
 @dataclass(frozen=True)
 class OfferRow:
     offer_key: str
+    offer_id: int
+    unlimited_state: str
     provider: str
     model_id: str
     product_name: str
@@ -79,6 +81,36 @@ METRIC_ORDER = ("rpd", "rpm", "tpd", "tpm", "credits", "context", "concurrency")
 MAX_COMPACT_VALUE_CHARS = 18
 
 
+QUOTA_METRICS = {"rpd", "rpm", "tpd", "tpm", "credits", "concurrency"}
+STRONG_CONFIDENCE = {"official", "tested", "corroborated"}
+
+
+def unlimited_confidence(claimed: bool, observations: list[dict[str, str]]) -> str:  # noqa: FBT001
+    """Статус заявки на безлимит: confirmed / contradicted / unverified.
+
+    «Unlimited» со страницы — заявка, а не факт: верхняя полка витрины только
+    при подтверждении сильным наблюдением, числовая квота опровергает заявку.
+    """
+    if not claimed:
+        return "absent"
+    contradicting = any(
+        item["metric"] in QUOTA_METRICS
+        and (item["value"] or item["value_text"])
+        and item["confidence"] in STRONG_CONFIDENCE
+        for item in observations
+    )
+    if contradicting:
+        return "contradicted"
+    confirming = any(
+        "unlimited" in (item["value_text"] or "").lower()
+        and item["confidence"] in STRONG_CONFIDENCE
+        for item in observations
+    )
+    if confirming:
+        return "confirmed"
+    return "unverified"
+
+
 def load_limits_index(connection: sqlite3.Connection) -> dict[str, list[dict[str, str]]]:
     """Активные наблюдения лимитов по offer_key — чтение витрины, не запись."""
     rows = connection.execute(
@@ -136,7 +168,8 @@ def compact_limits(observations: list[dict[str, str]]) -> str:
 def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
     rows = connection.execute(
         """
-        SELECT offers.offer_key, offers.provider, offers.model_id, offers.product_name,
+        SELECT offers.id AS offer_id, offers.offer_key, offers.provider,
+               offers.model_id, offers.product_name,
                offers.created_at AS first_seen,
                offers.offer_type, s.change_status, s.payload_json, s.checked_at,
                s.input_price_usd_per_million, s.output_price_usd_per_million,
@@ -166,7 +199,12 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
             if isinstance(subscription_raw_for_group, int | float | str)
             else None
         )
-        group = cost_group(unlimited, blended, subscription_for_group, str(row["offer_type"]))
+        observations = limits_index.get(str(row["offer_key"]), [])
+        unlimited_state = unlimited_confidence(unlimited, observations)
+        unlimited_for_group = unlimited and unlimited_state == "confirmed"
+        group = cost_group(
+            unlimited_for_group, blended, subscription_for_group, str(row["offer_type"])
+        )
         subscription_raw = payload.get("subscription_price_usd_per_month")
         subscription_price = (
             float(str(subscription_raw))
@@ -179,6 +217,8 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
         out.append(
             OfferRow(
                 offer_key=str(row["offer_key"]),
+                offer_id=int(row["offer_id"]),
+                unlimited_state=unlimited_state,
                 provider=str(row["provider"]),
                 model_id=model_id,
                 product_name=str(row["product_name"]),

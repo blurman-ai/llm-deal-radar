@@ -74,13 +74,18 @@ def select_verification_targets(
     rows = connection.execute(
         """
         SELECT o.id, o.provider, o.model_id, o.product_name, o.offer_type,
-               MAX(lo.checked_at) AS last_checked
+               MAX(lo.checked_at) AS last_checked,
+               COALESCE(json_extract(
+                   (SELECT s.payload_json FROM offer_snapshots s
+                    WHERE s.offer_id = o.id ORDER BY s.id DESC LIMIT 1),
+                   '$.unlimited'
+               ), 0) AS is_unlimited
         FROM offers o
         LEFT JOIN limit_observations lo ON lo.offer_id = o.id
         WHERE o.offer_type IN ('free_api', 'trial_credits', 'free_preview', 'subscription')
           AND o.provider NOT IN ('Metabase')
         GROUP BY o.id
-        ORDER BY last_checked IS NOT NULL, last_checked ASC
+        ORDER BY last_checked IS NOT NULL, is_unlimited DESC, last_checked ASC
         LIMIT ?
         """,
         (limit,),
@@ -214,6 +219,7 @@ def run_verification_stage(  # noqa: C901 — линейный обход цел
     api_key: str | None,
     budget: object,
     max_targets: int = MAX_TARGETS_PER_RUN,
+    only_offer_id: int | None = None,
 ) -> VerificationSummary:
     """Сетевой обход: поиск лимитов по целям витрины, загрузка, извлечение.
 
@@ -227,7 +233,26 @@ def run_verification_stage(  # noqa: C901 — линейный обход цел
     from llm_deal_radar.sources.deepseek_fetch import fetch_page
     from llm_deal_radar.sources.deepseek_search import search_deepseek
 
-    targets = select_verification_targets(connection, max_targets)
+    if only_offer_id is not None:
+        row = connection.execute(
+            "SELECT id, provider, model_id, product_name, offer_type FROM offers WHERE id = ?",
+            (only_offer_id,),
+        ).fetchone()
+        targets = (
+            [
+                VerificationTarget(
+                    offer_id=int(row["id"]),
+                    provider=str(row["provider"]),
+                    model_id=str(row["model_id"] or ""),
+                    product_name=str(row["product_name"] or ""),
+                    offer_type=str(row["offer_type"]),
+                )
+            ]
+            if row is not None
+            else []
+        )
+    else:
+        targets = select_verification_targets(connection, max_targets)
     observations = 0
     pages_fetched = 0
     cost = 0.0

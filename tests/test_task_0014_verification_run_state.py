@@ -24,7 +24,8 @@ def seed_target(conn: sqlite3.Connection) -> None:
     conn.execute(
         "INSERT INTO offers (offer_key, provider, model_id, product_name, offer_type,"
         " first_seen_run_id, created_at) VALUES"
-        " ('k1', 'OpenAI', 'gpt-5.2', 'GPT', 'free_api', 1, 't')"
+        " ('k1', 'OpenAI', 'gpt-5.2', 'GPT', 'free_api', ?, 't')",
+        (run_id,),
     )
     conn.commit()
 

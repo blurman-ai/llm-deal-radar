@@ -12,7 +12,7 @@ from pydantic import BaseModel
 
 from llm_deal_radar import __version__
 from llm_deal_radar.config import Settings
-from llm_deal_radar.domain import TriggerKind
+from llm_deal_radar.domain import RunState, TriggerKind
 from llm_deal_radar.logging import configure_logging
 from llm_deal_radar.pipeline.runner import expire_stored_runs, run_once
 from llm_deal_radar.pipeline.scheduler import create_scheduler
@@ -45,6 +45,55 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     scheduler.start()
     yield
     scheduler.shutdown(wait=False)
+
+
+def _register_verify(app: FastAPI, settings: Settings) -> None:
+    @app.post("/verify/{offer_id}")
+    async def verify_offer(offer_id: int, token: str = Form(default="")) -> Response:
+        owner = settings.owner_token
+        if owner is None or not hmac.compare_digest(token, owner.get_secret_value()):
+            return PlainTextResponse("forbidden", status_code=403)
+
+        def worker() -> None:
+            from datetime import timedelta
+
+            from llm_deal_radar.pipeline.run_state import (
+                RunTransitionData,
+                create_run,
+                transition_run,
+            )
+            from llm_deal_radar.pipeline.verification import run_verification_stage
+            from llm_deal_radar.storage.db import connect as connect_db
+
+            key = settings.deepseek_api_key
+            if key is None:
+                return
+            connection = connect_db(settings.database_path)
+            try:
+                now = datetime.now(UTC)
+                run_id = create_run(connection, TriggerKind.MANUAL, now, timedelta(minutes=10))
+                transition_run(connection, run_id, RunState.RUNNING, RunTransitionData(at=now))
+                connection.commit()
+                summary = run_verification_stage(
+                    connection,
+                    run_id=run_id,
+                    at=now,
+                    today=now.date().isoformat(),
+                    api_key=key.get_secret_value(),
+                    budget=None,
+                    only_offer_id=offer_id,
+                )
+                final = RunState.PARTIAL if summary.failed_targets else RunState.SUCCEEDED
+                transition_run(connection, run_id, final, RunTransitionData(at=datetime.now(UTC)))
+                connection.commit()
+            except Exception:  # noqa: BLE001 — фоновая перепроверка не роняет сервис
+                connection.rollback()
+            finally:
+                connection.close()
+
+        threading.Thread(target=worker, daemon=True).start()
+        return RedirectResponse(url=".", status_code=303)
+
 
 
 def create_app(settings: Settings) -> FastAPI:
@@ -135,5 +184,7 @@ def create_app(settings: Settings) -> FastAPI:
 
             threading.Thread(target=worker, daemon=True).start()
         return RedirectResponse(url=".", status_code=303)
+
+    _register_verify(app, settings)
 
     return app
