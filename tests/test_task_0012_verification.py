@@ -166,3 +166,27 @@ def test_official_limit_pages_cover_verified_urls() -> None:
     assert "google" in OFFICIAL_LIMIT_PAGES
     assert "openrouter" in OFFICIAL_LIMIT_PAGES
     assert all(url.startswith("https://") for url in OFFICIAL_LIMIT_PAGES.values())
+
+
+def test_foreign_provider_domain_rejected() -> None:
+    from llm_deal_radar.pipeline.verification import foreign_provider_domain
+
+    target = VerificationTarget(
+        offer_id=1, provider="Google", model_id="gemma-4",
+        product_name="Gemma", offer_type="free_api"
+    )
+    assert foreign_provider_domain(
+        "https://developers.cloudflare.com/workers-ai/models/gemma/", target
+    ), "cloudflare про gemma — данные Cloudflare, не Google"
+    assert not foreign_provider_domain("https://ai.google.dev/gemini-api/docs/rate-limits", target)
+    assert not foreign_provider_domain("https://www.reddit.com/r/LocalLLaMA/comments/x", target)
+
+
+def test_own_provider_domain_accepted() -> None:
+    from llm_deal_radar.pipeline.verification import foreign_provider_domain
+
+    target = VerificationTarget(
+        offer_id=2, provider="Cloudflare Workers AI", model_id="gemma",
+        product_name="", offer_type="free_api"
+    )
+    assert not foreign_provider_domain("https://developers.cloudflare.com/workers-ai/", target)

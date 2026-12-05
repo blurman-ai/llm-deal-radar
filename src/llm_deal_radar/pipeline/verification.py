@@ -48,6 +48,29 @@ def provider_domain_matches(url: str, provider: str) -> bool:
     return any(v and v in host for v in variants)
 
 
+
+def foreign_provider_domain(url: str, target: "VerificationTarget") -> bool:
+    """Домен чужого провайдера — данные о ЕГО хостинге, не о предмете цели.
+
+    Страница cloudflare.com про gemma описывает лимиты Cloudflare Workers AI,
+    а не Google — для цели Google/gemma это чужие данные, даже если модель
+    упомянута. Агрегаторы и reddit провайдерскими доменами не считаются.
+    """
+    from urllib.parse import urlparse
+
+    from llm_deal_radar.sources.pages.registry import PRICING_PAGES
+
+    host = (urlparse(url).hostname or "").lower()
+    target_token = target.provider.lower().split()[0]
+    for page in PRICING_PAGES:
+        page_host = (urlparse(page.url).hostname or "").lower()
+        if not page_host or not (host == page_host or host.endswith("." + page_host)):
+            continue
+        owner_token = page.provider.lower().split()[0]
+        return owner_token != target_token
+    return False
+
+
 def subject_present(text: str, target: "VerificationTarget") -> bool:
     """Страница без упоминания предмета или провайдера — чужая, не доказательство."""
     low = text.lower()
@@ -207,7 +230,7 @@ def pick_verification_pages(
     results: list[tuple[str, str]], provider: str, max_pages: int = 2
 ) -> list[str]:
     """Официальный домен провайдера впереди, затем пользовательские площадки."""
-    provider_token = provider.lower().replace(" ", "").split()[0] if provider else ""
+    provider_token = provider.lower().split()[0] if provider else ""
 
     def score(item: tuple[str, str]) -> tuple[int, float]:
         url = item[0].lower()
@@ -221,7 +244,7 @@ def pick_verification_pages(
     return [url for url, _ in ordered[:max_pages]]
 
 
-def run_verification_stage(  # noqa: C901 — линейный обход целей с вложенными страницами
+def run_verification_stage(  # noqa: C901, PLR0912 — линейный обход целей со стражами страниц
     connection: sqlite3.Connection,
     run_id: int,
     at: datetime,
@@ -277,7 +300,7 @@ def run_verification_stage(  # noqa: C901 — линейный обход цел
                 if found:
                     break
             chosen = pick_verification_pages(found, target.provider)
-            provider_token = target.provider.lower().replace(" ", "").split()[0]
+            provider_token = target.provider.lower().split()[0]
             official_page = next(
                 (url for token, url in OFFICIAL_LIMIT_PAGES.items() if token in provider_token),
                 None,
@@ -292,6 +315,11 @@ def run_verification_stage(  # noqa: C901 — линейный обход цел
                     continue
                 pages_fetched += 1
                 cost += page.cost_usd
+                if foreign_provider_domain(url, target):
+                    logger.info(
+                    "verification_page_foreign_provider", url=url[:80], subject=subject[:40]
+                )
+                    continue
                 if not subject_present(page.text, target):
                     logger.info("verification_page_off_subject", url=url[:80], subject=subject[:40])
                     continue
