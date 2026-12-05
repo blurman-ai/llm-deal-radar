@@ -118,3 +118,18 @@ def test_off_subject_page_rejected() -> None:
     assert not subject_present("SambaNova rate limits for totally other models", target)
     assert subject_present("The gemma-4-31b model has limits", target)
     assert subject_present("Cerebras inference tier documentation", target)
+
+
+def test_subscription_offers_are_verification_targets() -> None:
+    from llm_deal_radar.pipeline.verification import select_verification_targets
+
+    conn = fresh()
+    conn.execute(
+        "INSERT INTO offers (offer_key, provider, model_id, product_name, offer_type,"
+        " first_seen_run_id, created_at) VALUES"
+        " ('k2', 'Devin', 'swe', 'Devin', 'subscription', 1, 't')"
+    )
+    conn.commit()
+    keys = {(t.provider, t.offer_type) for t in select_verification_targets(conn, 10)}
+    assert ("Devin", "subscription") in keys, "подписки — тоже цели верификации лимитов"
+    conn.close()

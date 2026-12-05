@@ -77,7 +77,7 @@ def select_verification_targets(
                MAX(lo.checked_at) AS last_checked
         FROM offers o
         LEFT JOIN limit_observations lo ON lo.offer_id = o.id
-        WHERE o.offer_type IN ('free_api', 'trial_credits', 'free_preview')
+        WHERE o.offer_type IN ('free_api', 'trial_credits', 'free_preview', 'subscription')
           AND o.provider NOT IN ('Metabase')
         GROUP BY o.id
         ORDER BY last_checked IS NOT NULL, last_checked ASC
