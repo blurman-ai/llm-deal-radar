@@ -12,6 +12,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from llm_deal_radar.domain import AssertionState
+from llm_deal_radar.domain.exclusions import is_excluded
 from llm_deal_radar.extraction.offers import ExtractedOffer
 from llm_deal_radar.extraction.verify import QuoteVerdict, check_quote
 from llm_deal_radar.pipeline.assertions import create_assertion, transition_assertion
@@ -23,6 +24,9 @@ from llm_deal_radar.pipeline.offer_diff import (
 from llm_deal_radar.storage.offers import insert_snapshot_values, upsert_offer_by_key
 
 SLUG_RE = re.compile(r"[^a-z0-9]+")
+
+
+NOISE_KEY_TOKENS = ("-plan", "-tier", "-pricing")
 
 
 def slug(text: str) -> str:
@@ -43,7 +47,11 @@ def extracted_offer_key(offer: ExtractedOffer) -> str:
     Две цены одной модели — два предложения (спека offers.md); бесплатный период
     и платный тариф одного продукта различаются типом.
     """
-    return f"llm:{slug(offer.provider)}:{slug(offer.product)}:{offer.offer_type.value}"
+    product_slug = slug(offer.product)
+    for noise in NOISE_KEY_TOKENS:
+        if product_slug.endswith(noise):
+            product_slug = product_slug[: -len(noise)]
+    return f"llm:{slug(offer.provider)}:{product_slug}:{offer.offer_type.value}"
 
 
 def canonical_payload(offer: ExtractedOffer) -> str:
@@ -70,6 +78,8 @@ def persist_extracted_offers(
     offers_written = 0
     seen_keys: set[str] = set()
     for offer in offers:
+        if is_excluded(offer.provider, offer.product):
+            continue
         key = extracted_offer_key(offer)
         if key in seen_keys:
             continue

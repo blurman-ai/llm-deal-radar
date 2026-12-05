@@ -5,6 +5,7 @@ import sqlite3
 from dataclasses import dataclass
 from datetime import datetime
 
+from llm_deal_radar.domain.exclusions import is_excluded
 from llm_deal_radar.domain.quality import quality_for
 from llm_deal_radar.domain.value import (
     api_value_metric,
@@ -92,9 +93,7 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
             if isinstance(subscription_raw_for_group, int | float | str)
             else None
         )
-        group = cost_group(
-            unlimited, blended, subscription_for_group, str(row["offer_type"])
-        )
+        group = cost_group(unlimited, blended, subscription_for_group, str(row["offer_type"]))
         subscription_raw = payload.get("subscription_price_usd_per_month")
         subscription_price = (
             float(str(subscription_raw))
@@ -132,6 +131,7 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
                 section=section_of(str(row["offer_type"])),
             )
         )
+    out = [row for row in out if not is_excluded(row.provider, row.product_name)]
     return _mark_conflicts(out)
 
 
