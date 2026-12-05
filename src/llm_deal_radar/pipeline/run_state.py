@@ -30,6 +30,14 @@ class InvalidTransitionError(StorageError):
     def source_check(cls, current: str, target: str) -> "InvalidTransitionError":
         return cls("source check", current, target)
 
+    @classmethod
+    def exploration_arm(cls, current: str, target: str) -> "InvalidTransitionError":
+        return cls("exploration arm", current, target)
+
+    @classmethod
+    def exploration_trial(cls, current: str, target: str) -> "InvalidTransitionError":
+        return cls("exploration trial", current, target)
+
 
 class RunConflictError(StorageError):
     pass

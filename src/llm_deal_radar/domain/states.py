@@ -46,6 +46,44 @@ class EvidenceKind(StrEnum):
     SMOKE_TEST = "smoke_test"
 
 
+class ExplorationArmKind(StrEnum):
+    SEARCH_QUERY = "search_query"
+    PAGE_URL = "page_url"
+    FEED_LEAD = "feed_lead"
+
+
+class ExplorationArmOrigin(StrEnum):
+    MANUAL_GRID = "manual_grid"
+    LLM_PLANNER = "llm_planner"
+    SNOWBALL_MODEL = "snowball_model"
+    SNOWBALL_LINK = "snowball_link"
+    LEAD_REGISTRY = "lead_registry"
+
+
+class ExplorationArmState(StrEnum):
+    PROPOSED = "proposed"
+    PROBING = "probing"
+    MEASURED = "measured"
+    FAILED = "failed"
+    RETIRED = "retired"
+
+
+class ExplorationTrialState(StrEnum):
+    QUEUED = "queued"
+    RUNNING = "running"
+    SUCCEEDED = "succeeded"
+    FAILED = "failed"
+    SKIPPED_BUDGET = "skipped_budget"
+
+
+class EvidenceLinkKind(StrEnum):
+    PRICING = "pricing"
+    BLOG = "blog"
+    PROMO = "promo"
+    AGGREGATOR = "aggregator"
+    OTHER = "other"
+
+
 class FailureCode(StrEnum):
     TIMEOUT = "timeout"
     HTTP_429 = "http_429"
@@ -99,6 +137,49 @@ ASSERTION_TRANSITIONS: dict[AssertionState, frozenset[AssertionState]] = {
     AssertionState.UNVERIFIED: frozenset(),
 }
 
+EXPLORATION_ARM_TRANSITIONS: dict[ExplorationArmState, frozenset[ExplorationArmState]] = {
+    ExplorationArmState.PROPOSED: frozenset(
+        {ExplorationArmState.PROBING, ExplorationArmState.RETIRED}
+    ),
+    ExplorationArmState.PROBING: frozenset(
+        {ExplorationArmState.MEASURED, ExplorationArmState.FAILED}
+    ),
+    ExplorationArmState.MEASURED: frozenset(
+        {ExplorationArmState.PROBING, ExplorationArmState.RETIRED}
+    ),
+    ExplorationArmState.FAILED: frozenset(
+        {ExplorationArmState.PROBING, ExplorationArmState.RETIRED}
+    ),
+    ExplorationArmState.RETIRED: frozenset(),
+}
+
+EXPLORATION_TRIAL_TRANSITIONS: dict[ExplorationTrialState, frozenset[ExplorationTrialState]] = {
+    ExplorationTrialState.QUEUED: frozenset(
+        {
+            ExplorationTrialState.RUNNING,
+            ExplorationTrialState.FAILED,
+            ExplorationTrialState.SKIPPED_BUDGET,
+        }
+    ),
+    ExplorationTrialState.RUNNING: frozenset(
+        {ExplorationTrialState.SUCCEEDED, ExplorationTrialState.FAILED}
+    ),
+    ExplorationTrialState.SUCCEEDED: frozenset(),
+    ExplorationTrialState.FAILED: frozenset(),
+    ExplorationTrialState.SKIPPED_BUDGET: frozenset(),
+}
+
+EXPLORATION_TRIAL_MEASURED_STATES = frozenset(
+    {ExplorationTrialState.SUCCEEDED, ExplorationTrialState.FAILED}
+)
+EXPLORATION_TRIAL_TERMINAL_STATES = frozenset(
+    {
+        ExplorationTrialState.SUCCEEDED,
+        ExplorationTrialState.FAILED,
+        ExplorationTrialState.SKIPPED_BUDGET,
+    }
+)
+
 
 def run_transition_allowed(current: RunState, target: RunState) -> bool:
     return target in RUN_TRANSITIONS[current]
@@ -114,6 +195,18 @@ def source_transition_allowed(current: SourceState, target: SourceState) -> bool
 
 def assertion_transition_allowed(current: AssertionState, target: AssertionState) -> bool:
     return target in ASSERTION_TRANSITIONS[current]
+
+
+def exploration_arm_transition_allowed(
+    current: ExplorationArmState, target: ExplorationArmState
+) -> bool:
+    return target in EXPLORATION_ARM_TRANSITIONS[current]
+
+
+def exploration_trial_transition_allowed(
+    current: ExplorationTrialState, target: ExplorationTrialState
+) -> bool:
+    return target in EXPLORATION_TRIAL_TRANSITIONS[current]
 
 
 # версия промпта извлечения — входит в хэш страницы, смена переизвлекает

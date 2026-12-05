@@ -11,6 +11,11 @@ from dataclasses import dataclass
 import httpx
 
 from llm_deal_radar.domain import FailureCode
+from llm_deal_radar.domain.exploration import (
+    OutgoingLink,
+    extract_html_links,
+    extract_markdown_links,
+)
 from llm_deal_radar.domain.states import PROMPT_VERSION
 from llm_deal_radar.sources.http import (
     HTTP_OK,
@@ -47,6 +52,7 @@ class FetchedPage:
     via: str
     cost_usd: float
     http_status: int
+    outgoing_links: tuple[OutgoingLink, ...]
 
 
 def hash_text(text: str) -> str:
@@ -54,7 +60,14 @@ def hash_text(text: str) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def _page(url: str, text: str, via: str, cost_usd: float, http_status: int) -> FetchedPage:
+def _page(
+    url: str,
+    text: str,
+    via: str,
+    cost_usd: float,
+    http_status: int,
+    outgoing_links: tuple[OutgoingLink, ...],
+) -> FetchedPage:
     if len(text) < MIN_TEXT_CHARS:
         raise PageFetchError(FailureCode.FETCH_EMPTY_TEXT, str(len(text)))
     return FetchedPage(
@@ -64,6 +77,7 @@ def _page(url: str, text: str, via: str, cost_usd: float, http_status: int) -> F
         via=via,
         cost_usd=cost_usd,
         http_status=http_status,
+        outgoing_links=outgoing_links,
     )
 
 
@@ -94,7 +108,14 @@ def fetch_page_api(
     if not isinstance(content, str):
         raise PageFetchError(FailureCode.PARSE_ERROR, "fetch api answer has no content")
     text = markdown_to_text(content)
-    return _page(url, text, "deepseek_fetch_api", FETCH_API_PRICE_PER_CALL, HTTP_OK)
+    return _page(
+        url,
+        text,
+        "deepseek_fetch_api",
+        FETCH_API_PRICE_PER_CALL,
+        HTTP_OK,
+        extract_markdown_links(content, url),
+    )
 
 
 def fetch_page_direct(url: str, fetcher: Fetcher | None = None) -> FetchedPage:
@@ -109,7 +130,14 @@ def fetch_page_direct(url: str, fetcher: Fetcher | None = None) -> FetchedPage:
         text = html_to_text(fetched.text)
     except TextExtractionError as exc:
         raise PageFetchError(FailureCode.PARSE_ERROR, str(exc)) from exc
-    return _page(url, text, "direct_http", 0.0, fetched.http_status)
+    return _page(
+        url,
+        text,
+        "direct_http",
+        0.0,
+        fetched.http_status,
+        extract_html_links(fetched.text, url),
+    )
 
 
 def fetch_page(url: str, api_key: str | None, fetcher: Fetcher | None = None) -> FetchedPage:

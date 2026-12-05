@@ -8,6 +8,11 @@ from llm_deal_radar.domain import (
     AssertionState,
     ChangeStatus,
     EvidenceKind,
+    EvidenceLinkKind,
+    ExplorationArmKind,
+    ExplorationArmOrigin,
+    ExplorationArmState,
+    ExplorationTrialState,
     FailureCode,
     OfferType,
     RunState,
@@ -40,6 +45,14 @@ class EntityNotFoundError(StorageError):
     @classmethod
     def source_check(cls, entity_id: int) -> "EntityNotFoundError":
         return cls(f"source check not found: {entity_id}")
+
+    @classmethod
+    def exploration_arm(cls, entity_id: int) -> "EntityNotFoundError":
+        return cls(f"exploration arm not found: {entity_id}")
+
+    @classmethod
+    def exploration_trial(cls, entity_id: int) -> "EntityNotFoundError":
+        return cls(f"exploration trial not found: {entity_id}")
 
 
 def connect(path: Path) -> sqlite3.Connection:
@@ -217,5 +230,47 @@ def initialize_schema(connection: sqlite3.Connection) -> None:
             summary TEXT NOT NULL,
             created_at TEXT NOT NULL
         );
+
+        CREATE TABLE IF NOT EXISTS exploration_arms (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            arm_key TEXT NOT NULL UNIQUE,
+            kind TEXT NOT NULL {_check_in("kind", ExplorationArmKind)},
+            origin TEXT NOT NULL {_check_in("origin", ExplorationArmOrigin)},
+            state TEXT NOT NULL {_check_in("state", ExplorationArmState)},
+            value TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            retired_at TEXT
+        );
+
+        CREATE TABLE IF NOT EXISTS exploration_trials (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            run_id INTEGER NOT NULL REFERENCES runs(id),
+            arm_id INTEGER NOT NULL REFERENCES exploration_arms(id),
+            state TEXT NOT NULL {_check_in("state", ExplorationTrialState)},
+            created_at TEXT NOT NULL,
+            started_at TEXT,
+            finished_at TEXT,
+            failure_code TEXT {_nullable_check_in("failure_code", FailureCode)},
+            cost_usd REAL NOT NULL,
+            leads_count INTEGER NOT NULL,
+            verified_count INTEGER NOT NULL,
+            UNIQUE (run_id, arm_id)
+        );
+
+        CREATE TABLE IF NOT EXISTS evidence_links (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            evidence_id INTEGER NOT NULL REFERENCES evidence(id),
+            url TEXT NOT NULL,
+            anchor TEXT NOT NULL,
+            link_kind TEXT NOT NULL {_check_in("link_kind", EvidenceLinkKind)},
+            created_at TEXT NOT NULL,
+            UNIQUE (evidence_id, url)
+        );
+
+        CREATE INDEX IF NOT EXISTS exploration_trials_arm_idx
+        ON exploration_trials(arm_id, state);
+        CREATE INDEX IF NOT EXISTS evidence_links_kind_idx
+        ON evidence_links(link_kind, url);
         """
     )

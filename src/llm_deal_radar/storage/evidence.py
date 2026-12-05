@@ -2,6 +2,7 @@ import sqlite3
 from datetime import datetime
 
 from llm_deal_radar.domain import EvidenceKind
+from llm_deal_radar.domain.exploration import PROMISING_LINK_KINDS, OutgoingLink
 from llm_deal_radar.storage.db import StorageError, immediate_transaction
 from llm_deal_radar.storage.records import format_time
 
@@ -66,3 +67,42 @@ def insert_evidence(
     if evidence_id is None:
         raise StorageError(EVIDENCE_INSERT_WITHOUT_ID)
     return int(evidence_id)
+
+
+def insert_evidence_links(
+    connection: sqlite3.Connection,
+    evidence_id: int,
+    links: tuple[OutgoingLink, ...],
+    at: datetime,
+) -> int:
+    if not links:
+        return 0
+    with immediate_transaction(connection) as transaction:
+        cursor = transaction.executemany(
+            """
+            INSERT INTO evidence_links (evidence_id, url, anchor, link_kind, created_at)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT (evidence_id, url) DO NOTHING
+            """,
+            [
+                (evidence_id, link.url, link.anchor, link.kind.value, format_time(at))
+                for link in links
+            ],
+        )
+    return cursor.rowcount if cursor.rowcount >= 0 else 0
+
+
+def promising_evidence_links(connection: sqlite3.Connection) -> tuple[sqlite3.Row, ...]:
+    kinds = tuple(sorted(kind.value for kind in PROMISING_LINK_KINDS))
+    rows = connection.execute(
+        """
+        SELECT DISTINCT evidence_links.url, evidence_links.anchor, evidence_links.link_kind,
+               evidence.url AS evidence_url
+        FROM evidence_links
+        JOIN evidence ON evidence.id = evidence_links.evidence_id
+        WHERE evidence_links.link_kind IN (?, ?, ?, ?)
+        ORDER BY evidence_links.id DESC
+        """,
+        kinds,
+    ).fetchall()
+    return tuple(rows)

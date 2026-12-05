@@ -6,6 +6,7 @@
 """
 
 import sqlite3
+import threading
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Protocol
@@ -19,7 +20,11 @@ from llm_deal_radar.domain import (
     SourceKind,
     SourceState,
 )
-from llm_deal_radar.extraction.deepseek import ExtractionError, ExtractionResult
+from llm_deal_radar.extraction.deepseek import (
+    ExtractionError,
+    ExtractionResult,
+    estimate_extraction_cost_usd,
+)
 from llm_deal_radar.pipeline.disappearance import mark_missing_offers
 from llm_deal_radar.pipeline.extraction_stage import persist_extracted_offers
 from llm_deal_radar.pipeline.offer_diff import mark_source_offers_unchecked
@@ -54,39 +59,53 @@ class BudgetExceededError(RuntimeError):
 
 
 class RunBudget:
-    """Потолок стоимости прогона: превышение — остановка, а не тихое продолжение.
+    """Потолок стоимости прогона: резерв до сети, факт после ответа.
 
-    Фактическая стоимость известна после вызова, поэтому учёт честный:
-    сколько потрачено, столько и записано; превышение останавливает прогон
-    на следующем шаге.
+    Объект разделяется параллельными работниками discovery, поэтому каждая
+    операция над остатком идёт под одной блокировкой. Сетевой timeout не
+    доказывает отсутствие списания: такой резерв закрывается через abandon
+    как консервативный расход, а не возвращается молча.
     """
 
     def __init__(self, limit_usd: float) -> None:
         self.limit_usd = limit_usd
         self.spent_usd = 0.0
         self.reserved_usd = 0.0
+        self._lock = threading.Lock()
 
     def spend(self, cost_usd: float) -> None:
-        self.spent_usd += cost_usd
-        if self.spent_usd > self.limit_usd:
-            raise BudgetExceededError(BUDGET_EXCEEDED_MESSAGE)
+        with self._lock:
+            self.spent_usd += cost_usd
+            if self.spent_usd > self.limit_usd:
+                raise BudgetExceededError(BUDGET_EXCEEDED_MESSAGE)
 
     def reserve(self, estimate_usd: float) -> None:
-        """Резерв до платного вызова: неизвестная стоимость не считается нулём.
+        """Резерв до платного вызова: неизвестная стоимость не считается нулём."""
+        with self._lock:
+            if self.spent_usd + self.reserved_usd + estimate_usd > self.limit_usd:
+                raise BudgetExceededError(BUDGET_EXCEEDED_MESSAGE)
+            self.reserved_usd += estimate_usd
 
-        Вызов дороже остатка отклоняется до сети; параллельные операции
-        не расходуют один остаток дважды — резерв держится до settle.
-        """
-        if self.spent_usd + self.reserved_usd + estimate_usd > self.limit_usd:
-            raise BudgetExceededError(BUDGET_EXCEEDED_MESSAGE)
-        self.reserved_usd += estimate_usd
+    def release(self, estimate_usd: float) -> None:
+        """Возврат резерва, когда вызов доказанно не был платным."""
+        with self._lock:
+            self.reserved_usd = max(0.0, self.reserved_usd - estimate_usd)
 
     def settle(self, estimate_usd: float, actual_usd: float) -> None:
         """Фактический расход закрывает резерв; остаток возвращается."""
-        self.reserved_usd = max(0.0, self.reserved_usd - estimate_usd)
-        self.spent_usd += actual_usd
-        if self.spent_usd > self.limit_usd:
-            raise BudgetExceededError(BUDGET_EXCEEDED_MESSAGE)
+        with self._lock:
+            self.reserved_usd = max(0.0, self.reserved_usd - estimate_usd)
+            self.spent_usd += actual_usd
+            if self.spent_usd > self.limit_usd:
+                raise BudgetExceededError(BUDGET_EXCEEDED_MESSAGE)
+
+    def abandon(self, estimate_usd: float) -> None:
+        """Исход вызова неизвестен: резерв считается потраченным консервативно."""
+        with self._lock:
+            self.reserved_usd = max(0.0, self.reserved_usd - estimate_usd)
+            self.spent_usd += estimate_usd
+            if self.spent_usd > self.limit_usd:
+                raise BudgetExceededError(BUDGET_EXCEEDED_MESSAGE)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -204,7 +223,7 @@ def fail_check(
     )
 
 
-def process_page(
+def process_page(  # noqa: PLR0911 — каждая ветка закрывает свой резерв бюджета
     connection: sqlite3.Connection,
     page: PricingPage,
     run_id: int,
@@ -224,8 +243,26 @@ def process_page(
     )
     try:
         budget.reserve(FETCH_RESERVE_USD)
+    except BudgetExceededError:
+        fail_check(
+            connection,
+            check_id,
+            source_id,
+            run_id,
+            at,
+            FailureCode.BUDGET_EXCEEDED,
+            None,
+        )
+        return PageOutcome(
+            checked=False, unchanged=False, extracted=False, verified=0, unverified=0, cost_usd=0.0
+        )
+    try:
         fetched_page = fetch_page(page.url, api_key, fetcher)
     except PageFetchError as failure:
+        budget.abandon(FETCH_RESERVE_USD)
+        record_run_usage(
+            connection, run_id, input_tokens=0, output_tokens=0, cost_usd=FETCH_RESERVE_USD
+        )
         fail_check(
             connection,
             check_id,
@@ -242,7 +279,12 @@ def process_page(
             detail=failure.detail[:120],
         )
         return PageOutcome(
-            checked=False, unchanged=False, extracted=False, verified=0, unverified=0, cost_usd=0.0
+            checked=False,
+            unchanged=False,
+            extracted=False,
+            verified=0,
+            unverified=0,
+            cost_usd=FETCH_RESERVE_USD,
         )
 
     budget.settle(FETCH_RESERVE_USD, fetched_page.cost_usd)
@@ -296,10 +338,35 @@ def process_page(
             cost_usd=fetched_page.cost_usd,
         )
 
+    extraction_reserve = estimate_extraction_cost_usd(fetched_page.text)
     try:
-        budget.reserve(EXTRACTION_RESERVE_USD)
+        budget.reserve(extraction_reserve)
+    except BudgetExceededError:
+        fail_check(
+            connection,
+            check_id,
+            source_id,
+            run_id,
+            at,
+            FailureCode.BUDGET_EXCEEDED,
+            fetched_page.http_status,
+            evidence_id,
+        )
+        return PageOutcome(
+            checked=False,
+            unchanged=False,
+            extracted=False,
+            verified=0,
+            unverified=0,
+            cost_usd=fetched_page.cost_usd,
+        )
+    try:
         extraction = extractor.extract(page.url, fetched_page.text, today)
     except ExtractionError as failure:
+        budget.abandon(extraction_reserve)
+        record_run_usage(
+            connection, run_id, input_tokens=0, output_tokens=0, cost_usd=extraction_reserve
+        )
         fail_check(
             connection,
             check_id,
@@ -321,11 +388,11 @@ def process_page(
             extracted=False,
             verified=0,
             unverified=0,
-            cost_usd=fetched_page.cost_usd,
+            cost_usd=fetched_page.cost_usd + extraction_reserve,
         )
 
     usage = extraction.usage
-    budget.settle(EXTRACTION_RESERVE_USD, usage.cost_usd)
+    budget.settle(extraction_reserve, usage.cost_usd)
     record_run_usage(
         connection,
         run_id,

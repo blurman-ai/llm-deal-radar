@@ -8,8 +8,10 @@ import structlog
 from llm_deal_radar.config import Settings
 from llm_deal_radar.domain import FailureCode, RunState, TriggerKind
 from llm_deal_radar.extraction.deepseek import DeepseekExtractor
+from llm_deal_radar.extraction.planner import DeepseekPlanner
 from llm_deal_radar.pipeline.catalogs import run_catalog_stage
 from llm_deal_radar.pipeline.discovery import run_discovery_stage
+from llm_deal_radar.pipeline.exploration_state import fail_open_exploration_trials
 from llm_deal_radar.pipeline.pages import (
     BudgetExceededError,
     Extractor,
@@ -100,6 +102,7 @@ def execute_run(
                 budget=budget,
                 max_queries=discovery_max_queries,
                 max_pages=discovery_max_pages,
+                planner=DeepseekPlanner(api_key) if api_key is not None else None,
             )
             failed_sources += 1 if discovery_summary.failed else 0
         if verification_max_targets > 0:
@@ -120,6 +123,7 @@ def execute_run(
         transition_run(connection, run_id, final_state, RunTransitionData(at=clock()))
     except BudgetExceededError:
         logger.info("run_budget_exceeded", run_id=run_id, spent_usd=budget.spent_usd)
+        fail_open_exploration_trials(connection, run_id, clock(), FailureCode.BUDGET_EXCEEDED)
         transition_run(
             connection,
             run_id,
@@ -129,6 +133,7 @@ def execute_run(
         return RunState.FAILED
     except Exception as exc:
         logger.exception("run_failed", run_id=run_id, failure_code=FailureCode.INTERNAL_ERROR.value)
+        fail_open_exploration_trials(connection, run_id, clock(), FailureCode.INTERNAL_ERROR)
         transition_run(
             connection,
             run_id,

@@ -75,6 +75,7 @@ def fake_fetch_page(url: str, api_key: str | None, fetcher: object):
         http_status=200,
         cost_usd=0.0,
         via="direct",
+        outgoing_links=(),
     )
 
 
@@ -178,7 +179,7 @@ def test_aggregator_leads_are_registered_and_checked() -> None:
     rows = connection.execute(
         "SELECT key, kind, state, official FROM sources WHERE key LIKE 'lead:%' ORDER BY key"
     ).fetchall()
-    assert len(rows) == 3
+    assert len(rows) == 10
     assert {row["kind"] for row in rows} == {"feed"}
     assert {row["state"] for row in rows} == {"active"}
     assert {row["official"] for row in rows} == {0}

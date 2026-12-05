@@ -10,6 +10,8 @@ STATE_FIELD_REGISTRY = {
     "changes.change_status": "not lifecycle: immutable change event",
     "assertions.state": "declared: AssertionState and ASSERTION_TRANSITIONS",
     "limit_observations.state": "declared: LimitObservationState, transitions in storage/limits.py",
+    "exploration_arms.state": "declared: ExplorationArmState and EXPLORATION_ARM_TRANSITIONS",
+    "exploration_trials.state": "declared: ExplorationTrialState and EXPLORATION_TRIAL_TRANSITIONS",
 }
 
 STATE_WRITE_GUARDS = {
@@ -23,6 +25,10 @@ STATE_WRITE_GUARDS = {
     "INSERT INTO assertions": {"src/llm_deal_radar/pipeline/assertions.py"},
     "UPDATE limit_observations": {"src/llm_deal_radar/storage/limits.py"},
     "INSERT INTO limit_observations": {"src/llm_deal_radar/storage/limits.py"},
+    "UPDATE exploration_arms": {"src/llm_deal_radar/pipeline/exploration_state.py"},
+    "INSERT INTO exploration_arms": {"src/llm_deal_radar/pipeline/exploration_state.py"},
+    "UPDATE exploration_trials": {"src/llm_deal_radar/pipeline/exploration_state.py"},
+    "INSERT INTO exploration_trials": {"src/llm_deal_radar/pipeline/exploration_state.py"},
 }
 
 

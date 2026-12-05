@@ -92,6 +92,20 @@ def usage_cost(usage: Usage, now: datetime | None = None) -> float:
     )
 
 
+def estimate_extraction_cost_usd(text: str) -> float:
+    """Консервативная оценка extraction до вызова.
+
+    Вход оценивается потокенно по байтам UTF-8: это дороже обычного текста,
+    но неполная оценка здесь означает платный вызов сверх потолка, который
+    система уже не может отменить. К выходу прибавляется полный max_tokens.
+    """
+    estimated_input = max(1, len(text.encode("utf-8")) + 2048)
+    cost = (
+        estimated_input * PRICE_PEAK["input_miss"] + MAX_TOKENS * PRICE_PEAK["output"]
+    ) / 1_000_000
+    return round(cost * 1.05, 6)
+
+
 def _int(value: object) -> int:
     if isinstance(value, bool) or value is None:
         return 0
