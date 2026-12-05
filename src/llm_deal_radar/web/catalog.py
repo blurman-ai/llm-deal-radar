@@ -331,7 +331,7 @@ def catalog_rows(connection: sqlite3.Connection, now: datetime) -> list[OfferRow
 
 def last_run_banner(connection: sqlite3.Connection, now: datetime) -> RunBanner | None:
     row = connection.execute(
-        "SELECT state, finished_at, cost_usd, failure_code FROM runs ORDER BY id DESC LIMIT 1"
+        "SELECT state, finished_at, cost_usd, failure_code FROM runs WHERE finished_at IS NOT NULL ORDER BY id DESC LIMIT 1"
     ).fetchone()
     if row is None:
         return None

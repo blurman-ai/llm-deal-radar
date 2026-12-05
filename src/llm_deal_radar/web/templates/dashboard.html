@@ -67,10 +67,16 @@
   {% endif %}
 </header>
 <main>
-{% if banner and banner.state in ('failed', 'partial') %}
-<div class="banner">
-  last run: <b>{{ banner.state }}</b>{% if banner.failure_code %} ({{ banner.failure_code }}){% endif %}{% if banner.age_hours is not none %},
-  data is {{ banner.age_hours }} h old{% endif %}. Showing last verified data.
+{% if banner %}
+{% set stale = banner.age_hours is not none and banner.age_hours > 36 %}
+<div class="{% if stale %}banner{% else %}dim{% endif %}" style="{% if not stale %}font-size:12px;margin:0 0 10px{% endif %}">
+  {% if stale %}данные обновлены {{ banner.age_hours }} ч назад — показаны последние проверенные
+  {% else %}данные на {% if banner.finished_at %}{{ banner.finished_at[5:16].replace('T',' ') }} UTC{% else %}давно{% endif %}{% endif %}
+  {% if banner.state in ('failed', 'partial') %}
+  <details style="display:inline"><summary style="display:inline;cursor:pointer;opacity:.7">· тех. статус</summary>
+    <span>прогон: {{ banner.state }}{% if banner.failure_code %} ({{ banner.failure_code }}){% endif %}. Витрина показывает проверенные данные — сбой прогона не портит каталог.</span>
+  </details>
+  {% endif %}
 </div>
 {% endif %}
 
