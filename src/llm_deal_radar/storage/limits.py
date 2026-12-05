@@ -129,3 +129,17 @@ def observations_state_counts(connection: sqlite3.Connection) -> dict[str, int]:
         "SELECT state, COUNT(*) c FROM limit_observations GROUP BY state"
     ).fetchall()
     return {str(row["state"]): int(row["c"]) for row in rows}
+
+
+def retract_observations(
+    connection: sqlite3.Connection, observation_ids: list[int], at: datetime
+) -> int:
+    """Отзыв ошибочных наблюдений — переход active → retracted, записи не стираются."""
+    count = 0
+    for observation_id in observation_ids:
+        cursor = connection.execute(
+            "UPDATE limit_observations SET state = ? WHERE id = ? AND state = 'active'",
+            (LimitObservationState.RETRACTED.value, observation_id),
+        )
+        count += cursor.rowcount
+    return count

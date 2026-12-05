@@ -24,8 +24,38 @@ logger = structlog.get_logger(__name__)
 TARGET_TYPES = ("free_api", "trial_credits", "free_preview", "subscription")
 MAX_TARGETS_PER_RUN = 8
 MAX_SEARCH_RESULTS = 4
+MIN_SUBJECT_TOKEN_CHARS = 4
 
 USER_REPORT_HOSTS = ("reddit.com", "github.com", "news.ycombinator.com", "x.com", "twitter.com")
+
+KNOWN_AGGREGATORS = (
+    "freellm.net",
+    "ayautomate.com",
+    "llmpricing.dev",
+    "omegai.me",
+    "apifox.com",
+    "models.dev",
+)
+
+
+def provider_domain_matches(url: str, provider: str) -> bool:
+    """OFFICIAL — только с домена самого провайдера, не с агрегатора."""
+    token = provider.lower().replace(" ", "").replace("-", "")
+    host = url.lower().split("/")[2] if "//" in url else url.lower()
+    if any(host.endswith(agg) or "." + agg in host for agg in KNOWN_AGGREGATORS):
+        return False
+    variants = {token, token.replace("ai", ""), token + "ai"}
+    return any(v and v in host for v in variants)
+
+
+def subject_present(text: str, target: "VerificationTarget") -> bool:
+    """Страница без упоминания предмета или провайдера — чужая, не доказательство."""
+    low = text.lower()
+    for token in {target.model_id, target.product_name, target.provider}:
+        clean = (token or "").strip().lower()
+        if len(clean) >= MIN_SUBJECT_TOKEN_CHARS and clean in low:
+            return True
+    return False
 
 
 @dataclass(frozen=True)
@@ -91,6 +121,7 @@ def observation_from_item(
     if (
         any(host in source_url for host in USER_REPORT_HOSTS)
         or str(item.get("limit_kind")) == "observed"
+        or not provider_domain_matches(source_url, target.provider)
     ):
         host_kind = "observed"
         confidence = LimitConfidence.REPORTED
@@ -174,7 +205,8 @@ def pick_verification_pages(
     return [url for url, _ in ordered[:max_pages]]
 
 
-def run_verification_stage(
+def run_verification_stage(  # noqa: C901 — линейный обход целей с вложенными страницами
+
     connection: sqlite3.Connection,
     run_id: int,
     at: datetime,
@@ -215,6 +247,9 @@ def run_verification_stage(
                     continue
                 pages_fetched += 1
                 cost += page.cost_usd
+                if not subject_present(page.text, target):
+                    logger.info("verification_page_off_subject", url=url[:80], subject=subject[:40])
+                    continue
                 items, usage = extract_limits_deepseek(api_key, url, page.text, today, subject)
                 cost += usage.cost_usd
                 answers = {url: json.dumps({"limits": items}, ensure_ascii=False)}

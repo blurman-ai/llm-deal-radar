@@ -94,3 +94,27 @@ def test_compact_limits_marks_confidence() -> None:
     assert "rpd 20/day†" in cell, "пользовательское наблюдение с отметкой"
     assert "rpm 60" in cell and "rpm 60†" not in cell, "официальное без отметки"
     assert compact_limits([]) == ""
+
+
+def test_aggregator_source_not_official() -> None:
+    from llm_deal_radar.pipeline.verification import provider_domain_matches
+
+    assert not provider_domain_matches("https://freellm.net/models/x", "Cerebras")
+    assert not provider_domain_matches("https://www.ayautomate.com/free-models/x", "NVIDIA")
+    assert provider_domain_matches("https://cerebras.ai/pricing", "Cerebras")
+    assert provider_domain_matches("https://build.nvidia.com/docs", "NVIDIA")
+
+
+def test_off_subject_page_rejected() -> None:
+    from llm_deal_radar.pipeline.verification import subject_present
+
+    target = VerificationTarget(
+        offer_id=1,
+        provider="Cerebras",
+        model_id="gemma-4-31b",
+        product_name="Free",
+        offer_type="free_api",
+    )
+    assert not subject_present("SambaNova rate limits for totally other models", target)
+    assert subject_present("The gemma-4-31b model has limits", target)
+    assert subject_present("Cerebras inference tier documentation", target)
