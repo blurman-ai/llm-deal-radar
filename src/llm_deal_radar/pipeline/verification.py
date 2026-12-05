@@ -258,8 +258,8 @@ def run_verification_stage(  # noqa: C901 — линейный обход цел
         except Exception as exc:  # noqa: BLE001 — сбой цели не роняет этап
             logger.info("verification_target_failed", subject=subject[:40], error=str(exc)[:120])
             continue
-    if hasattr(budget, "spend"):
-        budget.spend(cost)
+    if hasattr(budget, "settle"):
+        budget.settle(cost, cost)
     logger.info(
         "verification_stage_finished",
         run_id=run_id,

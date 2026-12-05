@@ -40,6 +40,8 @@ from llm_deal_radar.sources.pages.registry import PRICING_PAGES, PricingPage
 from llm_deal_radar.storage.evidence import insert_evidence, latest_evidence
 from llm_deal_radar.storage.offers import copy_observation_snapshot, latest_source_observations
 
+FETCH_RESERVE_USD = 0.005
+EXTRACTION_RESERVE_USD = 0.02
 BUDGET_EXCEEDED_MESSAGE = "run budget exceeded"
 
 
@@ -62,9 +64,27 @@ class RunBudget:
     def __init__(self, limit_usd: float) -> None:
         self.limit_usd = limit_usd
         self.spent_usd = 0.0
+        self.reserved_usd = 0.0
 
     def spend(self, cost_usd: float) -> None:
         self.spent_usd += cost_usd
+        if self.spent_usd > self.limit_usd:
+            raise BudgetExceededError(BUDGET_EXCEEDED_MESSAGE)
+
+    def reserve(self, estimate_usd: float) -> None:
+        """Резерв до платного вызова: неизвестная стоимость не считается нулём.
+
+        Вызов дороже остатка отклоняется до сети; параллельные операции
+        не расходуют один остаток дважды — резерв держится до settle.
+        """
+        if self.spent_usd + self.reserved_usd + estimate_usd > self.limit_usd:
+            raise BudgetExceededError(BUDGET_EXCEEDED_MESSAGE)
+        self.reserved_usd += estimate_usd
+
+    def settle(self, estimate_usd: float, actual_usd: float) -> None:
+        """Фактический расход закрывает резерв; остаток возвращается."""
+        self.reserved_usd = max(0.0, self.reserved_usd - estimate_usd)
+        self.spent_usd += actual_usd
         if self.spent_usd > self.limit_usd:
             raise BudgetExceededError(BUDGET_EXCEEDED_MESSAGE)
 
@@ -182,6 +202,7 @@ def process_page(
         connection, check_id, SourceCheckState.FETCHING, SourceCheckTransitionData(at=at)
     )
     try:
+        budget.reserve(FETCH_RESERVE_USD)
         fetched_page = fetch_page(page.url, api_key, fetcher)
     except PageFetchError as failure:
         fail_check(
@@ -203,7 +224,7 @@ def process_page(
             checked=False, unchanged=False, extracted=False, verified=0, unverified=0, cost_usd=0.0
         )
 
-    budget.spend(fetched_page.cost_usd)
+    budget.settle(FETCH_RESERVE_USD, fetched_page.cost_usd)
     previous = latest_evidence(connection, source_id)
     same_text = previous is not None and previous[1] == fetched_page.content_hash
     evidence_id = insert_evidence(
@@ -252,6 +273,7 @@ def process_page(
         )
 
     try:
+        budget.reserve(EXTRACTION_RESERVE_USD)
         extraction = extractor.extract(page.url, fetched_page.text, today)
     except ExtractionError as failure:
         fail_check(
@@ -279,7 +301,7 @@ def process_page(
         )
 
     usage = extraction.usage
-    budget.spend(usage.cost_usd)
+    budget.settle(EXTRACTION_RESERVE_USD, usage.cost_usd)
     record_run_usage(
         connection,
         run_id,
