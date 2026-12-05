@@ -69,20 +69,20 @@ def create_app(settings: Settings) -> FastAPI:
         finally:
             connection.close()
         deals_only = not type and not cost and not view
+        alive = [
+            row for row in rows if not row.is_dead and not row.is_unchecked and not row.is_stale
+        ]
+        ended_rows = [row for row in rows if row.is_dead][:20]
         filtered = [
             row
-            for row in rows
+            for row in alive
             if (not type or row.offer_type == type)
             and (not cost or row.group_key == cost)
             and (view != "new" or row.is_new)
-            and not (
-                deals_only
-                and row.offer_type == "paid_api"
-                and row.group_key == "paid"
-            )
+            and not (deals_only and row.offer_type == "paid_api" and row.group_key == "paid")
         ]
         groups = {"unlimited": 0, "free": 0, "paid": 0}
-        for row in rows:
+        for row in alive:
             groups[row.group_key] = groups.get(row.group_key, 0) + 1
         rank = {"unlimited": 0, "free": 1, "paid": 2}
         filtered = sorted(
@@ -100,10 +100,11 @@ def create_app(settings: Settings) -> FastAPI:
             request,
             "dashboard.html",
             {
+                "ended_rows": ended_rows,
                 "agents_rows": [row for row in filtered if row.section == "agents"],
                 "api_rows": [row for row in filtered if row.section == "api"],
                 "banner": banner,
-                "total": len(rows),
+                "total": len(alive),
                 "new_count": sum(1 for row in rows if row.is_new),
                 "groups": groups,
                 "conflicts": sum(1 for row in rows if row.conflict),

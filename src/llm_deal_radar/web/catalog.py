@@ -40,6 +40,9 @@ class OfferRow:
     first_seen: str
     is_new: bool
     section: str
+    is_dead: bool
+    is_unchecked: bool
+    is_stale: bool
 
 
 @dataclass(frozen=True)
@@ -129,6 +132,9 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
                 first_seen=str(row["first_seen"] or ""),
                 is_new=False,
                 section=section_of(str(row["offer_type"])),
+                is_dead=str(row["change_status"]) == "НЕДОСТУПНА",
+                is_unchecked=str(row["change_status"]) == "НЕ ПРОВЕРЕНА",
+                is_stale=False,
             )
         )
     out = [row for row in out if not is_excluded(row.provider, row.product_name)]
@@ -172,6 +178,7 @@ def mark_conflicts_from_assertions(
 
 AGENT_TYPES = ("subscription", "free_preview", "discount")
 NEW_DAYS = 7
+STALE_DAYS = 14
 
 
 def section_of(offer_type: str) -> str:
@@ -182,9 +189,11 @@ def mark_new(rows: list[OfferRow], now: datetime) -> list[OfferRow]:
     from datetime import timedelta
 
     edge = now - timedelta(days=NEW_DAYS)
+    stale_edge = now - timedelta(days=STALE_DAYS)
     out: list[OfferRow] = []
     for row in rows:
         is_new = False
+        is_stale = False
         try:
             seen_dt = datetime.fromisoformat(str(row.first_seen).replace("Z", "+00:00"))
             if seen_dt.tzinfo is None:
@@ -192,7 +201,14 @@ def mark_new(rows: list[OfferRow], now: datetime) -> list[OfferRow]:
             is_new = seen_dt >= edge
         except ValueError:
             is_new = False
-        out.append(OfferRow(**{**row.__dict__, "is_new": is_new}))
+        try:
+            checked_dt = datetime.fromisoformat(str(row.checked_at).replace("Z", "+00:00"))
+            if checked_dt.tzinfo is None:
+                checked_dt = checked_dt.replace(tzinfo=edge.tzinfo)
+            is_stale = checked_dt < stale_edge
+        except ValueError:
+            is_stale = False
+        out.append(OfferRow(**{**row.__dict__, "is_new": is_new, "is_stale": is_stale}))
     return out
 
 

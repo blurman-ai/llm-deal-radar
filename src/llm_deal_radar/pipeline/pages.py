@@ -20,6 +20,7 @@ from llm_deal_radar.domain import (
     SourceState,
 )
 from llm_deal_radar.extraction.deepseek import ExtractionError, ExtractionResult
+from llm_deal_radar.pipeline.disappearance import mark_missing_offers
 from llm_deal_radar.pipeline.extraction_stage import persist_extracted_offers
 from llm_deal_radar.pipeline.offer_diff import mark_source_offers_unchecked
 from llm_deal_radar.pipeline.run_state import record_run_usage
@@ -296,6 +297,11 @@ def process_page(
         fetched_page.text,
         at,
     )
+    if extraction.offers and not extraction.truncated:
+        from llm_deal_radar.pipeline.extraction_stage import extracted_offer_key
+
+        found_keys = frozenset(extracted_offer_key(o) for o in extraction.offers)
+        mark_missing_offers(connection, run_id, source_id, evidence_id, found_keys, at)
     transition_source_check(
         connection,
         check_id,

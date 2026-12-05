@@ -144,6 +144,26 @@
 
 <h2>API access</h2>
 {{ offer_table(api_rows) }}
+
+{% if ended_rows %}
+<h2>Recently ended</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>provider</th><th>model / product</th><th>type</th><th>last checked</th><th>source</th></tr></thead>
+<tbody>
+{% for row in ended_rows %}
+<tr>
+  <td>{{ row.provider }}</td>
+  <td><b>{{ row.model_id }}</b>{% if row.product_name and row.product_name != row.model_id %}<span class="prod">{{ row.product_name }}</span>{% endif %}</td>
+  <td>{{ row.offer_type.replace('_', ' ') }}</td>
+  <td class="dim">{{ row.checked_at[5:16].replace('T', ' ') }}</td>
+  <td>{% if row.evidence_url %}<a href="{{ row.evidence_url }}" rel="noopener">source</a>{% else %}—{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
 </main>
 </body>
 </html>
