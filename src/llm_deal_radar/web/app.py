@@ -19,6 +19,7 @@ from llm_deal_radar.storage.db import connect
 from llm_deal_radar.web.catalog import catalog_rows, last_run_banner
 
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
+STALE_HOURS = 24
 OFFER_TYPES = ("free_api", "trial_credits", "free_preview", "paid_api", "subscription", "discount")
 
 
@@ -57,34 +58,46 @@ def create_app(settings: Settings) -> FastAPI:
     app.state.refresh_running = False
 
     @app.get("/", response_class=HTMLResponse)
-    async def dashboard(request: Request, type: str = "", group: str = "") -> HTMLResponse:
+    async def dashboard(
+        request: Request, type: str = "", group: str = "", view: str = ""
+    ) -> HTMLResponse:
+        now = datetime.now(UTC)
         connection = connect(settings.database_path)
         try:
-            rows = catalog_rows(connection)
-            banner = last_run_banner(connection, datetime.now(UTC))
+            rows = catalog_rows(connection, now)
+            banner = last_run_banner(connection, now)
         finally:
             connection.close()
         filtered = [
             row
             for row in rows
-            if (not type or row.offer_type == type) and (not group or row.group_key == group)
+            if (not type or row.offer_type == type)
+            and (not group or row.group_key == group)
+            and (view != "new" or row.is_new)
         ]
         groups = {"unlimited": 0, "free": 0, "rated": 0, "unrated": 0}
         for row in rows:
             groups[row.group_key] = groups.get(row.group_key, 0) + 1
+        data_fresh = (
+            banner is not None and banner.age_hours is not None and banner.age_hours < STALE_HOURS
+        )
         return TEMPLATES.TemplateResponse(
             request,
             "dashboard.html",
             {
-                "rows": filtered,
+                "agents_rows": [row for row in filtered if row.section == "agents"],
+                "api_rows": [row for row in filtered if row.section == "api"],
                 "banner": banner,
                 "total": len(rows),
+                "new_count": sum(1 for row in rows if row.is_new),
                 "groups": groups,
                 "conflicts": sum(1 for row in rows if row.conflict),
                 "types": OFFER_TYPES,
                 "type": type,
                 "group": group,
+                "view": view,
                 "refresh_running": app.state.refresh_running,
+                "show_refresh": not data_fresh,
             },
         )
 

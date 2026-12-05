@@ -46,7 +46,7 @@ def test_dashboard_renders_empty(tmp_path: Path) -> None:
     response = client.get("/")
     assert response.status_code == 200
     assert "llm-deal-radar" in response.text
-    assert "пока пусто" in response.text
+    assert "nothing here yet" in response.text
     connection.close()
 
 
@@ -81,7 +81,7 @@ def test_dashboard_lists_offer_with_evidence_link(tmp_path: Path) -> None:
     assert "SWE-2.1" in response.text
     assert "https://devin.ai/pricing" in response.text
     assert "2026-12-08" in response.text
-    assert "новая" in response.text
+    assert "new" in response.text
     connection.close()
 
 

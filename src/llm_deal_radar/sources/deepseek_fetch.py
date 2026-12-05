@@ -11,6 +11,7 @@ from dataclasses import dataclass
 import httpx
 
 from llm_deal_radar.domain import FailureCode
+from llm_deal_radar.domain.states import PROMPT_VERSION
 from llm_deal_radar.sources.http import (
     HTTP_OK,
     HTTP_TOO_MANY_REQUESTS,
@@ -49,7 +50,8 @@ class FetchedPage:
 
 
 def hash_text(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    payload = f"{PROMPT_VERSION}:{text}"
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
 def _page(url: str, text: str, via: str, cost_usd: float, http_status: int) -> FetchedPage:

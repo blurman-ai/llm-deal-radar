@@ -114,3 +114,7 @@ def source_transition_allowed(current: SourceState, target: SourceState) -> bool
 
 def assertion_transition_allowed(current: AssertionState, target: AssertionState) -> bool:
     return target in ASSERTION_TRANSITIONS[current]
+
+
+# версия промпта извлечения — входит в хэш страницы, смена переизвлекает
+PROMPT_VERSION = "v2"

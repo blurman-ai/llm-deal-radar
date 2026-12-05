@@ -36,6 +36,9 @@ class OfferRow:
     value_metric: float | None
     group_key: str
     conflict: bool
+    first_seen: str
+    is_new: bool
+    section: str
 
 
 @dataclass(frozen=True)
@@ -61,6 +64,7 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
     rows = connection.execute(
         """
         SELECT offers.offer_key, offers.provider, offers.model_id, offers.product_name,
+               offers.created_at AS first_seen,
                offers.offer_type, s.change_status, s.payload_json, s.checked_at,
                s.input_price_usd_per_million, s.output_price_usd_per_million,
                s.evidence_id,
@@ -115,6 +119,9 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
                 value_metric=api_value_metric(blended, quality),
                 group_key=group.key,
                 conflict=False,
+                first_seen=str(row["first_seen"] or ""),
+                is_new=False,
+                section=section_of(str(row["offer_type"])),
             )
         )
     return _mark_conflicts(out)
@@ -155,8 +162,35 @@ def mark_conflicts_from_assertions(
     ]
 
 
-def catalog_rows(connection: sqlite3.Connection) -> list[OfferRow]:
-    return mark_conflicts_from_assertions(connection, latest_offer_rows(connection))
+AGENT_TYPES = ("subscription", "free_preview", "discount")
+NEW_DAYS = 7
+
+
+def section_of(offer_type: str) -> str:
+    return "agents" if offer_type in AGENT_TYPES else "api"
+
+
+def mark_new(rows: list[OfferRow], now: datetime) -> list[OfferRow]:
+    from datetime import timedelta
+
+    edge = now - timedelta(days=NEW_DAYS)
+    out: list[OfferRow] = []
+    for row in rows:
+        is_new = False
+        try:
+            seen_dt = datetime.fromisoformat(str(row.first_seen).replace("Z", "+00:00"))
+            if seen_dt.tzinfo is None:
+                seen_dt = seen_dt.replace(tzinfo=edge.tzinfo)
+            is_new = seen_dt >= edge
+        except ValueError:
+            is_new = False
+        out.append(OfferRow(**{**row.__dict__, "is_new": is_new}))
+    return out
+
+
+def catalog_rows(connection: sqlite3.Connection, now: datetime) -> list[OfferRow]:
+    rows = mark_conflicts_from_assertions(connection, latest_offer_rows(connection))
+    return mark_new(rows, now)
 
 
 def last_run_banner(connection: sqlite3.Connection, now: datetime) -> RunBanner | None:
