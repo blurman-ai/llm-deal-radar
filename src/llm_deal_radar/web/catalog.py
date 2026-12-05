@@ -9,7 +9,7 @@ from llm_deal_radar.domain.quality import quality_for
 from llm_deal_radar.domain.value import (
     api_value_metric,
     blended_price_per_million,
-    group_of,
+    cost_group,
 )
 
 
@@ -86,7 +86,15 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
         output_price = row["output_price_usd_per_million"]
         blended = blended_price_per_million(input_price, output_price)
         unlimited = bool(payload.get("unlimited"))
-        group = group_of(unlimited, blended, quality)
+        subscription_raw_for_group = payload.get("subscription_price_usd_per_month")
+        subscription_for_group = (
+            float(str(subscription_raw_for_group))
+            if isinstance(subscription_raw_for_group, int | float | str)
+            else None
+        )
+        group = cost_group(
+            unlimited, blended, subscription_for_group, str(row["offer_type"])
+        )
         subscription_raw = payload.get("subscription_price_usd_per_month")
         subscription_price = (
             float(str(subscription_raw))

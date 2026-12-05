@@ -51,21 +51,33 @@ class ValueGroup:
     title_ru: str
 
 
-GROUP_UNLIMITED = ValueGroup("unlimited", "безлимит")
-GROUP_FREE = ValueGroup("free", "бесплатно")
-GROUP_UNRATED = ValueGroup("unrated", "без оценки качества")
-GROUP_RATED = ValueGroup("rated", "с оценкой")
+GROUP_UNLIMITED = ValueGroup("unlimited", "unlimited")
+GROUP_FREE = ValueGroup("free", "free")
+GROUP_PAID = ValueGroup("paid", "paid")
+
+FREE_OFFER_TYPES = ("free_api", "trial_credits", "free_preview")
 
 
-def group_of(
+def cost_group(
     unlimited: bool,  # noqa: FBT001
     blended: float | None,
-    quality: float | None,
+    subscription_price: float | None,
+    offer_type: str,
 ) -> ValueGroup:
+    """Ось стоимости — одна размерность, без смеси с качеством.
+
+    Факты цены сильнее ярлыка типа: нулевые цены — значит free, положительные —
+    значит paid, даже если тип ошибочно говорит обратное. Безлимит — верхняя
+    группа по спеке value.md.
+    """
     if unlimited:
         return GROUP_UNLIMITED
-    if blended == 0:
+    positive_price = (blended is not None and blended > 0) or (
+        subscription_price is not None and subscription_price > 0
+    )
+    zero_price = blended == 0 or subscription_price == 0
+    if positive_price and not zero_price:
+        return GROUP_PAID
+    if zero_price or offer_type in FREE_OFFER_TYPES:
         return GROUP_FREE
-    if quality is None:
-        return GROUP_UNRATED
-    return GROUP_RATED
+    return GROUP_PAID

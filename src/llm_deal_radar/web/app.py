@@ -59,7 +59,7 @@ def create_app(settings: Settings) -> FastAPI:
 
     @app.get("/", response_class=HTMLResponse)
     async def dashboard(
-        request: Request, type: str = "", group: str = "", view: str = ""
+        request: Request, type: str = "", cost: str = "", view: str = ""
     ) -> HTMLResponse:
         now = datetime.now(UTC)
         connection = connect(settings.database_path)
@@ -72,10 +72,10 @@ def create_app(settings: Settings) -> FastAPI:
             row
             for row in rows
             if (not type or row.offer_type == type)
-            and (not group or row.group_key == group)
+            and (not cost or row.group_key == cost)
             and (view != "new" or row.is_new)
         ]
-        groups = {"unlimited": 0, "free": 0, "rated": 0, "unrated": 0}
+        groups = {"unlimited": 0, "free": 0, "paid": 0}
         for row in rows:
             groups[row.group_key] = groups.get(row.group_key, 0) + 1
         data_fresh = (
@@ -94,7 +94,7 @@ def create_app(settings: Settings) -> FastAPI:
                 "conflicts": sum(1 for row in rows if row.conflict),
                 "types": OFFER_TYPES,
                 "type": type,
-                "group": group,
+                "cost": cost,
                 "view": view,
                 "refresh_running": app.state.refresh_running,
                 "show_refresh": not data_fresh,

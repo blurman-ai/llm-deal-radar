@@ -3,12 +3,11 @@
 from llm_deal_radar.domain.quality import quality_for
 from llm_deal_radar.domain.value import (
     GROUP_FREE,
-    GROUP_RATED,
+    GROUP_PAID,
     GROUP_UNLIMITED,
-    GROUP_UNRATED,
     api_value_metric,
     blended_price_per_million,
-    group_of,
+    cost_group,
     subscription_value_metric,
 )
 
@@ -36,11 +35,15 @@ def test_subscription_metric() -> None:
     assert subscription_value_metric(200.0, 0.0) is None
 
 
-def test_groups() -> None:
-    assert group_of(unlimited=True, blended=5.0, quality=80.0) is GROUP_UNLIMITED
-    assert group_of(unlimited=False, blended=0.0, quality=80.0) is GROUP_FREE
-    assert group_of(unlimited=False, blended=5.0, quality=None) is GROUP_UNRATED
-    assert group_of(unlimited=False, blended=5.0, quality=80.0) is GROUP_RATED
+def test_cost_groups() -> None:
+    assert cost_group(True, 5.0, None, "paid_api") is GROUP_UNLIMITED
+    assert cost_group(False, 0.0, None, "paid_api") is GROUP_FREE  # цена сильнее типа
+    assert cost_group(False, None, None, "free_api") is GROUP_FREE  # free_api без цены — free
+    assert cost_group(False, None, None, "trial_credits") is GROUP_FREE
+    assert cost_group(False, None, None, "free_preview") is GROUP_FREE
+    assert cost_group(False, 5.0, None, "free_api") is GROUP_PAID  # цена сильнее типа
+    assert cost_group(False, None, 20.0, "subscription") is GROUP_PAID
+    assert cost_group(False, None, None, "paid_api") is GROUP_PAID
 
 
 def test_quality_seed_lookup() -> None:
