@@ -43,7 +43,9 @@
   .summary { display:flex; gap:12px; flex-wrap:wrap; margin:0 0 14px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 14px; }
   .card b { font-size:19px; display:block; }
-  .card a { text-decoration:none; color:inherit; }
+  .card a { text-decoration:none; color:inherit; display:block; }
+  .card.active { border-color:var(--link); }
+  .card a:hover b { color:var(--link); }
   .prod { color:var(--dim); font-size:12px; display:block; }
 </style>
 </head>
@@ -71,10 +73,10 @@
 {% endif %}
 
 <div class="summary">
-  <div class="card"><b>{{ total }}</b><span class="dim">offers</span></div>
-  <div class="card"><a href="?view=new&type={{ type }}&cost={{ cost }}"><b>{{ new_count }}</b><span class="dim">new this week</span></a></div>
-  <div class="card"><b>{{ groups['free'] }}</b><span class="dim">free</span></div>
-  <div class="card"><b>{{ groups['unlimited'] }}</b><span class="dim">unlimited</span></div>
+  <div class="card{% if not type and not cost and not view %} active{% endif %}"><a href="?"><b>{{ total }}</b><span class="dim">offers</span></a></div>
+  <div class="card{% if view == 'new' %} active{% endif %}"><a href="?{% if view != 'new' %}view=new&{% endif %}type={{ type }}&cost={{ cost }}"><b>{{ new_count }}</b><span class="dim">new this week</span></a></div>
+  <div class="card{% if cost == 'free' %} active{% endif %}"><a href="?type={{ type }}{% if cost != 'free' %}&cost=free{% endif %}{% if view %}&view={{ view }}{% endif %}"><b>{{ groups['free'] }}</b><span class="dim">free</span></a></div>
+  <div class="card{% if cost == 'unlimited' %} active{% endif %}"><a href="?type={{ type }}{% if cost != 'unlimited' %}&cost=unlimited{% endif %}{% if view %}&view={{ view }}{% endif %}"><b>{{ groups['unlimited'] }}</b><span class="dim">unlimited</span></a></div>
   <div class="card"><b>{{ conflicts }}</b><span class="dim">conflicts</span></div>
 </div>
 
