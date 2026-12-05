@@ -133,6 +133,27 @@ def ensure_page_source(
     )
 
 
+def extraction_done_for_hash(
+    connection: sqlite3.Connection, source_id: int, content_hash: str
+) -> bool:
+    """Успешное извлечение именно этой версии контента — не просто её загрузка.
+
+    Хэш включает версию промпта, поэтому совпадение означает и применимую
+    версию извлекателя. Ошибка LLM, невалидный ответ или сбой записи не
+    помечают страницу обработанной — следующий прогон попробует снова.
+    """
+    row = connection.execute(
+        """
+        SELECT 1 FROM source_checks sc
+        JOIN evidence e ON e.id = sc.evidence_id
+        WHERE sc.source_id = ? AND sc.state IN ('ok', 'unchanged') AND e.content_hash = ?
+        LIMIT 1
+        """,
+        (source_id, content_hash),
+    ).fetchone()
+    return row is not None
+
+
 def copy_forward_snapshots(
     connection: sqlite3.Connection,
     source_id: int,
@@ -233,7 +254,10 @@ def process_page(
     record_run_usage(
         connection, run_id, input_tokens=0, output_tokens=0, cost_usd=fetched_page.cost_usd
     )
-    if same_text:
+    extraction_done = same_text and extraction_done_for_hash(
+        connection, source_id, fetched_page.content_hash
+    )
+    if same_text and extraction_done:
         copy_forward_snapshots(connection, source_id, run_id, evidence_id, at)
         transition_source_check(
             connection,

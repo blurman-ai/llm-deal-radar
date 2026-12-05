@@ -220,7 +220,9 @@ def run_verification_stage(  # noqa: C901 — линейный обход цел
     Сбой одной цели не роняет этап: остальные проверяются, ошибка идёт в лог.
     """
     if not api_key or max_targets <= 0:
-        return VerificationSummary(targets=0, observations=0, pages_fetched=0, cost_usd=0.0, failed_targets=0)
+        return VerificationSummary(
+            targets=0, observations=0, pages_fetched=0, cost_usd=0.0, failed_targets=0
+        )
     from llm_deal_radar.extraction.limit_deepseek import extract_limits_deepseek
     from llm_deal_radar.sources.deepseek_fetch import fetch_page
     from llm_deal_radar.sources.deepseek_search import search_deepseek
