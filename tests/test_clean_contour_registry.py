@@ -9,6 +9,7 @@ STATE_FIELD_REGISTRY = {
     "offer_snapshots.change_status": "not lifecycle: immutable snapshot verdict",
     "changes.change_status": "not lifecycle: immutable change event",
     "assertions.state": "declared: AssertionState and ASSERTION_TRANSITIONS",
+    "limit_observations.state": "declared: LimitObservationState, transitions in storage/limits.py",
 }
 
 STATE_WRITE_GUARDS = {
@@ -20,6 +21,8 @@ STATE_WRITE_GUARDS = {
     "INSERT INTO sources": {"src/llm_deal_radar/pipeline/source_registry.py"},
     "UPDATE assertions": {"src/llm_deal_radar/pipeline/assertions.py"},
     "INSERT INTO assertions": {"src/llm_deal_radar/pipeline/assertions.py"},
+    "UPDATE limit_observations": {"src/llm_deal_radar/storage/limits.py"},
+    "INSERT INTO limit_observations": {"src/llm_deal_radar/storage/limits.py"},
 }
 
 

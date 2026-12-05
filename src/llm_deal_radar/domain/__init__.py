@@ -1,5 +1,11 @@
 from llm_deal_radar.domain.catalogs import CatalogOffer, CatalogParseResult
-from llm_deal_radar.domain.offers import ChangeStatus, Confidence, OfferType
+from llm_deal_radar.domain.offers import (
+    ChangeStatus,
+    Confidence,
+    LimitConfidence,
+    LimitObservationState,
+    OfferType,
+)
 from llm_deal_radar.domain.states import (
     ASSERTION_TRANSITIONS,
     RUN_TRANSITIONS,
@@ -31,6 +37,8 @@ __all__ = [
     "Confidence",
     "EvidenceKind",
     "FailureCode",
+    "LimitConfidence",
+    "LimitObservationState",
     "OfferType",
     "RunState",
     "SourceCheckState",

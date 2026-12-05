@@ -24,3 +24,22 @@ class Confidence(StrEnum):
     CONFIRMED = "confirmed"
     REPORTED = "reported"
     CONFLICT = "conflict"
+
+
+class LimitConfidence(StrEnum):
+    """Достоверность наблюдения лимита — вид доказательства, не гарантия."""
+
+    OFFICIAL = "official"
+    TESTED = "tested"
+    CORROBORATED = "corroborated"
+    REPORTED = "reported"
+    CONFLICTING = "conflicting"
+    UNKNOWN = "unknown"
+
+
+class LimitObservationState(StrEnum):
+    """Контур наблюдения лимита: активно → вытеснено/отозвано."""
+
+    ACTIVE = "active"
+    SUPERSEDED = "superseded"
+    RETRACTED = "retracted"

@@ -169,6 +169,29 @@ def initialize_schema(connection: sqlite3.Connection) -> None:
             UNIQUE (offer_id, run_id, evidence_id)
         );
 
+        CREATE TABLE IF NOT EXISTS limit_observations (
+            id INTEGER PRIMARY KEY,
+            offer_id INTEGER NOT NULL REFERENCES offers(id),
+            metric TEXT NOT NULL,
+            value REAL,
+            value_text TEXT,
+            unit TEXT,
+            window TEXT,
+            scope TEXT,
+            plan TEXT,
+            model_id TEXT,
+            endpoint TEXT,
+            limit_kind TEXT NOT NULL,
+            confidence TEXT NOT NULL,
+            state TEXT NOT NULL DEFAULT 'active',
+            source_url TEXT,
+            source_type TEXT,
+            excerpt TEXT NOT NULL DEFAULT '',
+            evidence_id INTEGER REFERENCES evidence(id),
+            verification_run_id INTEGER NOT NULL REFERENCES runs(id),
+            checked_at TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS assertions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             run_id INTEGER NOT NULL REFERENCES runs(id),
