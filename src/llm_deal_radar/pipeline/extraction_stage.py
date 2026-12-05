@@ -45,12 +45,17 @@ def extracted_offer_key(offer: ExtractedOffer) -> str:
     """Ключ из продукта и типа: акция и тариф одной модели — разные предложения.
 
     Две цены одной модели — два предложения (спека offers.md); бесплатный период
-    и платный тариф одного продукта различаются типом.
+    и платный тариф одного продукта различаются типом. Одномодельная строка
+    получает модель в ключ: квоты разных моделей одного API не склеиваются.
     """
     product_slug = slug(offer.product)
     for noise in NOISE_KEY_TOKENS:
         if product_slug.endswith(noise):
             product_slug = product_slug[: -len(noise)]
+    if len(offer.models) == 1:
+        model_slug = slug(offer.models[0])
+        if model_slug and model_slug not in product_slug:
+            product_slug = f"{product_slug}:{model_slug}"
     return f"llm:{slug(offer.provider)}:{product_slug}:{offer.offer_type.value}"
 
 
