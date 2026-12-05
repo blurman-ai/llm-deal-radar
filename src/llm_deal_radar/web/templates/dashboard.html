@@ -105,7 +105,7 @@
   <th>provider</th><th>model / product</th><th>type</th>
   <th class="num">in $/1M</th><th class="num">out $/1M</th>
   <th class="num">sub $/mo</th><th class="num">quality</th>
-  <th class="num">price/quality</th><th>ends</th><th>marks</th><th>checked</th><th>source</th>
+  <th class="num">price/quality</th><th>limits</th><th>ends</th><th>marks</th><th>checked</th><th>source</th>
 </tr>
 </thead>
 <tbody>
@@ -122,6 +122,12 @@
   <td class="num">{% if row.subscription_price is not none %}{{ '%.2f' % row.subscription_price }}{% else %}—{% endif %}</td>
   <td class="num">{% if row.quality is not none %}{{ '%.0f' % row.quality }}{% else %}—{% endif %}</td>
   <td class="num">{% if row.value_metric is not none %}{{ '%.4f' % row.value_metric }}{% elif row.blended == 0 %}0{% else %}—{% endif %}</td>
+  <td class="dim" style="white-space:nowrap">
+    {% if row.limits_compact %}{{ row.limits_compact }}{% else %}—{% endif %}
+    {% if row.limits_detail %}<details><summary>proof</summary><div class="quote">
+      {% for obs in row.limits_detail %}<div>{{ obs.metric }}: {{ obs.value_text or obs.value }} ({{ obs.confidence }}, {{ obs.checked_at }}){% if obs.source_url %} — <a href="{{ obs.source_url }}" rel="noopener">src</a>{% endif %}<br><span class="dim">“{{ obs.excerpt[:160] }}”</span></div>{% endfor %}
+    </div></details>{% endif %}
+  </td>
   <td>{{ row.ends_at or '—' }}</td>
   <td>
     {% if row.is_new %}<span class="tag new">new</span>{% endif %}
@@ -132,11 +138,12 @@
   <td>{% if row.evidence_url %}<a href="{{ row.evidence_url }}" rel="noopener">source</a>{% else %}—{% endif %}</td>
 </tr>
 {% else %}
-<tr><td colspan="12" class="dim">nothing here yet</td></tr>
+<tr><td colspan="13" class="dim">nothing here yet</td></tr>
 {% endfor %}
 </tbody>
 </table>
 </div>
+<p class="dim" style="font-size:11px;margin-top:2px">limits: no mark = official docs, ✓ tested, ‡ corroborated, † user report, ⚡ conflicting</p>
 {% endmacro %}
 
 <h2>Coding agents &amp; subscriptions</h2>

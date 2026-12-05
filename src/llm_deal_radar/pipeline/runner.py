@@ -61,6 +61,7 @@ def execute_run(
     pages: "tuple[PricingPage, ...]" = PRICING_PAGES,
     discovery_max_queries: int = 0,
     discovery_max_pages: int = 0,
+    verification_max_targets: int = 0,
 ) -> RunState:
     logger = structlog.get_logger(__name__)
     transition_run(connection, run_id, RunState.RUNNING, RunTransitionData(at=clock()))
@@ -101,6 +102,18 @@ def execute_run(
                 max_pages=discovery_max_pages,
             )
             failed_sources += 1 if discovery_summary.failed else 0
+        if verification_max_targets > 0:
+            from llm_deal_radar.pipeline.verification import run_verification_stage
+
+            run_verification_stage(
+                connection,
+                run_id,
+                clock(),
+                today=clock().date().isoformat(),
+                api_key=api_key,
+                budget=budget,
+                max_targets=verification_max_targets,
+            )
         final_state = RunState.PARTIAL if failed_sources else RunState.SUCCEEDED
         transition_run(connection, run_id, final_state, RunTransitionData(at=clock()))
     except BudgetExceededError:
@@ -173,6 +186,7 @@ def run_once(
                 api_key=api_key,
                 budget_limit_usd=settings.run_budget_usd,
                 pages=pages,
+                verification_max_targets=getattr(settings, "verification_max_targets", 0),
                 discovery_max_queries=settings.discovery_max_queries,
                 discovery_max_pages=settings.discovery_max_pages,
             )

@@ -43,6 +43,8 @@ class OfferRow:
     is_dead: bool
     is_unchecked: bool
     is_stale: bool
+    limits_compact: str
+    limits_detail: tuple[dict[str, str], ...]
 
 
 @dataclass(frozen=True)
@@ -64,6 +66,73 @@ def _payload_dict(raw: str | None) -> dict[str, object]:
     return data if isinstance(data, dict) else {}
 
 
+CONFIDENCE_MARKS = {
+    "official": "",
+    "tested": "\u2713",
+    "corroborated": "\u2021",
+    "reported": "\u2020",
+    "conflicting": "\u26a1",
+    "unknown": "?",
+}
+
+METRIC_ORDER = ("rpd", "rpm", "tpd", "tpm", "credits", "context", "concurrency")
+MAX_COMPACT_VALUE_CHARS = 18
+
+
+def load_limits_index(connection: sqlite3.Connection) -> dict[str, list[dict[str, str]]]:
+    """Активные наблюдения лимитов по offer_key — чтение витрины, не запись."""
+    rows = connection.execute(
+        """
+        SELECT o.offer_key, lo.metric, lo.value, lo.value_text, lo.unit, lo.window,
+               lo.confidence, lo.source_url, lo.excerpt, lo.checked_at, lo.limit_kind
+        FROM limit_observations lo
+        JOIN offers o ON o.id = lo.offer_id
+        WHERE lo.state = 'active'
+        ORDER BY o.offer_key, lo.metric
+        """
+    ).fetchall()
+    index: dict[str, list[dict[str, str]]] = {}
+    for row in rows:
+        index.setdefault(str(row["offer_key"]), []).append(
+            {
+                "metric": str(row["metric"]),
+                "value": str(row["value"]) if row["value"] is not None else "",
+                "value_text": str(row["value_text"] or ""),
+                "unit": str(row["unit"] or ""),
+                "window": str(row["window"] or ""),
+                "confidence": str(row["confidence"]),
+                "source_url": str(row["source_url"] or ""),
+                "excerpt": str(row["excerpt"] or ""),
+                "checked_at": str(row["checked_at"] or "")[:10],
+                "limit_kind": str(row["limit_kind"] or ""),
+            }
+        )
+    return index
+
+
+def compact_limits(observations: list[dict[str, str]]) -> str:
+    """Компактная ячейка: rpd 20 — знак достоверности у каждого значения."""
+    if not observations:
+        return ""
+    by_metric: dict[str, dict[str, str]] = {}
+    for item in observations:
+        metric = item["metric"]
+        if metric not in by_metric or item["confidence"] in {"official", "tested"}:
+            by_metric[metric] = item
+    parts: list[str] = []
+    for metric in METRIC_ORDER:
+        found = by_metric.get(metric)
+        if found is None:
+            continue
+        obs: dict[str, str] = found
+        value = obs["value_text"] or obs["value"] or "?"
+        if len(value) > MAX_COMPACT_VALUE_CHARS:
+            value = value[: MAX_COMPACT_VALUE_CHARS - 2] + "…"
+        mark = CONFIDENCE_MARKS.get(obs["confidence"], "?")
+        parts.append(f"{metric} {value}{mark}")
+    return " · ".join(parts[:4])
+
+
 def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
     rows = connection.execute(
         """
@@ -80,6 +149,7 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
         ORDER BY offers.provider, offers.model_id
         """
     ).fetchall()
+    limits_index = load_limits_index(connection)
     out: list[OfferRow] = []
     for row in rows:
         payload = _payload_dict(row["payload_json"])
@@ -135,6 +205,8 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
                 is_dead=str(row["change_status"]) == "НЕДОСТУПНА",
                 is_unchecked=str(row["change_status"]) == "НЕ ПРОВЕРЕНА",
                 is_stale=False,
+                limits_compact=compact_limits(limits_index.get(str(row["offer_key"]), [])),
+                limits_detail=tuple(limits_index.get(str(row["offer_key"]), [])),
             )
         )
     out = [row for row in out if not is_excluded(row.provider, row.product_name)]

@@ -15,6 +15,7 @@ from typing import Any
 import structlog
 
 from llm_deal_radar.domain import LimitConfidence
+from llm_deal_radar.extraction.limit_parse import parse_limits_answer
 from llm_deal_radar.extraction.verify import check_quote
 from llm_deal_radar.storage.limits import LimitObservation, insert_limit_observation
 
@@ -73,22 +74,6 @@ def verification_queries(target: VerificationTarget) -> tuple[str, ...]:
         f'"{subject}" requests per day quota',
         f"{target.provider} {target.product_name} free tier limits",
     )
-
-
-def parse_limits_answer(answer: str) -> list[dict[str, Any]]:
-    """JSON-список лимитов из ответа модели; битые элементы отбрасываются."""
-    start = answer.find("{")
-    end = answer.rfind("}")
-    if start < 0 or end <= start:
-        return []
-    try:
-        payload = json.loads(answer[start : end + 1])
-    except json.JSONDecodeError:
-        return []
-    items = payload.get("limits") if isinstance(payload, dict) else None
-    if not isinstance(items, list):
-        return []
-    return [item for item in items if isinstance(item, dict) and item.get("quote")]
 
 
 def observation_from_item(
@@ -161,3 +146,93 @@ def verify_target_with_pages(
             insert_limit_observation(connection, observation, at)
             written += 1
     return written
+
+
+@dataclass(frozen=True)
+class VerificationSummary:
+    targets: int
+    observations: int
+    pages_fetched: int
+    cost_usd: float
+
+
+def pick_verification_pages(
+    results: list[tuple[str, str]], provider: str, max_pages: int = 2
+) -> list[str]:
+    """Официальный домен провайдера впереди, затем пользовательские площадки."""
+    provider_token = provider.lower().replace(" ", "").split()[0] if provider else ""
+
+    def score(item: tuple[str, str]) -> tuple[int, float]:
+        url = item[0].lower()
+        if provider_token and provider_token in url:
+            return (0, 0.0)
+        if any(host in url for host in USER_REPORT_HOSTS):
+            return (1, 0.0)
+        return (2, 0.0)
+
+    ordered = sorted(results, key=score)
+    return [url for url, _ in ordered[:max_pages]]
+
+
+def run_verification_stage(
+    connection: sqlite3.Connection,
+    run_id: int,
+    at: datetime,
+    today: str,
+    api_key: str | None,
+    budget: object,
+    max_targets: int = MAX_TARGETS_PER_RUN,
+) -> VerificationSummary:
+    """Сетевой обход: поиск лимитов по целям витрины, загрузка, извлечение.
+
+    Сбой одной цели не роняет этап: остальные проверяются, ошибка идёт в лог.
+    """
+    if not api_key or max_targets <= 0:
+        return VerificationSummary(targets=0, observations=0, pages_fetched=0, cost_usd=0.0)
+    from llm_deal_radar.extraction.limit_deepseek import extract_limits_deepseek
+    from llm_deal_radar.sources.deepseek_fetch import fetch_page
+    from llm_deal_radar.sources.deepseek_search import search_deepseek
+
+    targets = select_verification_targets(connection, max_targets)
+    observations = 0
+    pages_fetched = 0
+    cost = 0.0
+    for target in targets:
+        subject = target.model_id or target.product_name or target.provider
+        try:
+            found: list[tuple[str, str]] = []
+            for query in verification_queries(target)[:2]:
+                for result in search_deepseek(query, api_key, MAX_SEARCH_RESULTS):
+                    found.append((result.url, result.title))
+                if found:
+                    break
+            chosen = pick_verification_pages(found, target.provider)
+            for url in chosen:
+                try:
+                    page = fetch_page(url, api_key, None)
+                except Exception as exc:  # noqa: BLE001 — сбой страницы не роняет цель
+                    logger.info("verification_fetch_failed", url=url[:80], error=str(exc)[:80])
+                    continue
+                pages_fetched += 1
+                cost += page.cost_usd
+                items, usage = extract_limits_deepseek(api_key, url, page.text, today, subject)
+                cost += usage.cost_usd
+                answers = {url: json.dumps({"limits": items}, ensure_ascii=False)}
+                observations += verify_target_with_pages(
+                    connection, target, [(url, page.text)], answers, run_id, at
+                )
+        except Exception as exc:  # noqa: BLE001 — сбой цели не роняет этап
+            logger.info("verification_target_failed", subject=subject[:40], error=str(exc)[:120])
+            continue
+    if hasattr(budget, "spend"):
+        budget.spend(cost)
+    logger.info(
+        "verification_stage_finished",
+        run_id=run_id,
+        targets=len(targets),
+        observations=observations,
+        cost_usd=cost,
+    )
+    return VerificationSummary(
+        targets=len(targets), observations=observations, pages_fetched=pages_fetched, cost_usd=cost
+    )

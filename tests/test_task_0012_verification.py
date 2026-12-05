@@ -81,3 +81,16 @@ def test_reddit_source_becomes_reported() -> None:
 def test_garbage_json_yields_nothing() -> None:
     assert parse_limits_answer("not json at all") == []
     assert parse_limits_answer('{"limits": [{"no_quote": 1}]}') == []
+
+
+def test_compact_limits_marks_confidence() -> None:
+    from llm_deal_radar.web.catalog import compact_limits
+
+    rows = [
+        {"metric": "rpd", "value": "20", "value_text": "20/day", "confidence": "reported"},
+        {"metric": "rpm", "value": "60", "value_text": "", "confidence": "official"},
+    ]
+    cell = compact_limits(rows)
+    assert "rpd 20/day†" in cell, "пользовательское наблюдение с отметкой"
+    assert "rpm 60" in cell and "rpm 60†" not in cell, "официальное без отметки"
+    assert compact_limits([]) == ""

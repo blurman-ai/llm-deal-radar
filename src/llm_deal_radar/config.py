@@ -33,6 +33,7 @@ class Settings(BaseSettings):
     run_budget_usd: float = 0.50
     discovery_max_queries: int = 0
     discovery_max_pages: int = 0
+    verification_max_targets: int = 0
     schedule_enabled: bool = True
     schedule_hour: int = 6
     owner_token: SecretStr | None = None
