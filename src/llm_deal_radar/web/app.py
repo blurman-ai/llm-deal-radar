@@ -1,11 +1,12 @@
+import hmac
 import threading
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi import FastAPI, Form, Request, Response
+from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
@@ -118,7 +119,10 @@ def create_app(settings: Settings) -> FastAPI:
         )
 
     @app.post("/refresh")
-    async def refresh() -> RedirectResponse:
+    async def refresh(token: str = Form(default="")) -> Response:
+        owner = settings.owner_token
+        if owner is None or not hmac.compare_digest(token, owner.get_secret_value()):
+            return PlainTextResponse("forbidden", status_code=403)
         if app.state.refresh_lock.acquire(blocking=False):
 
             def worker() -> None:

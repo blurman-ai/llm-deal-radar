@@ -56,6 +56,8 @@
   {% if show_refresh %}
   <form class="refresh" method="post" action="refresh">
     <span class="dim" style="font-size:12px">runs daily; data is stale</span>
+    <input type="password" name="token" placeholder="owner token" required
+           style="background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:4px 8px;font-size:12px;width:110px">
     <button type="submit" {% if refresh_running %}disabled{% endif %}>
       {% if refresh_running %}running…{% else %}refresh now{% endif %}
     </button>

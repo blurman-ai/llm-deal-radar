@@ -206,7 +206,6 @@ def pick_verification_pages(
 
 
 def run_verification_stage(  # noqa: C901 — линейный обход целей с вложенными страницами
-
     connection: sqlite3.Connection,
     run_id: int,
     at: datetime,
