@@ -185,6 +185,7 @@ class VerificationSummary:
     observations: int
     pages_fetched: int
     cost_usd: float
+    failed_targets: int = 0
 
 
 def pick_verification_pages(
@@ -219,7 +220,7 @@ def run_verification_stage(  # noqa: C901 — линейный обход цел
     Сбой одной цели не роняет этап: остальные проверяются, ошибка идёт в лог.
     """
     if not api_key or max_targets <= 0:
-        return VerificationSummary(targets=0, observations=0, pages_fetched=0, cost_usd=0.0)
+        return VerificationSummary(targets=0, observations=0, pages_fetched=0, cost_usd=0.0, failed_targets=0)
     from llm_deal_radar.extraction.limit_deepseek import extract_limits_deepseek
     from llm_deal_radar.sources.deepseek_fetch import fetch_page
     from llm_deal_radar.sources.deepseek_search import search_deepseek
@@ -228,6 +229,7 @@ def run_verification_stage(  # noqa: C901 — линейный обход цел
     observations = 0
     pages_fetched = 0
     cost = 0.0
+    failed_targets = 0
     for target in targets:
         subject = target.model_id or target.product_name or target.provider
         try:
@@ -256,6 +258,7 @@ def run_verification_stage(  # noqa: C901 — линейный обход цел
                     connection, target, [(url, page.text)], answers, run_id, at
                 )
         except Exception as exc:  # noqa: BLE001 — сбой цели не роняет этап
+            failed_targets += 1
             logger.info("verification_target_failed", subject=subject[:40], error=str(exc)[:120])
             continue
     if hasattr(budget, "settle"):
@@ -268,5 +271,9 @@ def run_verification_stage(  # noqa: C901 — линейный обход цел
         cost_usd=cost,
     )
     return VerificationSummary(
-        targets=len(targets), observations=observations, pages_fetched=pages_fetched, cost_usd=cost
+        targets=len(targets),
+        observations=observations,
+        pages_fetched=pages_fetched,
+        cost_usd=cost,
+        failed_targets=failed_targets,
     )

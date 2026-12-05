@@ -105,7 +105,7 @@ def execute_run(
         if verification_max_targets > 0:
             from llm_deal_radar.pipeline.verification import run_verification_stage
 
-            run_verification_stage(
+            verification_summary = run_verification_stage(
                 connection,
                 run_id,
                 clock(),
@@ -114,6 +114,8 @@ def execute_run(
                 budget=budget,
                 max_targets=verification_max_targets,
             )
+            if verification_summary.failed_targets:
+                failed_sources += 1
         final_state = RunState.PARTIAL if failed_sources else RunState.SUCCEEDED
         transition_run(connection, run_id, final_state, RunTransitionData(at=clock()))
     except BudgetExceededError:
