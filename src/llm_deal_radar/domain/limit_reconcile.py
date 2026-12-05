@@ -10,6 +10,8 @@ from urllib.parse import urlparse
 
 from llm_deal_radar.domain import LimitConfidence
 
+MIN_CORROBORATING = 2
+
 
 def source_identity(url: str | None, excerpt: str) -> str:
     """Идентичность источника: домен+авторская часть пути, не полный URL.
@@ -48,27 +50,27 @@ def dedupe_reprints(observations: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def group_confidence(observations: list[dict[str, Any]]) -> LimitConfidence:
     """Итоговая достоверность группы сопоставимых наблюдений одного предмета."""
-    if not observations:
-        return LimitConfidence.UNKNOWN
-    kinds = {str(o.get("confidence")) for o in observations}
-    if "official" in kinds and len(kinds) == 1:
-        return LimitConfidence.OFFICIAL
-    if "tested" in kinds:
-        return LimitConfidence.TESTED
-    unique = dedupe_reprints(
-        [o for o in observations if str(o.get("confidence")) in {"reported", "official"}]
-    )
-    values = {str(o.get("value")) for o in unique if o.get("value") is not None}
-    comparable = [o for o in unique if str(o.get("confidence")) == "reported"]
-    if len(comparable) >= 2:
-        reported_values = {str(o.get("value")) for o in comparable}
-        if len(reported_values) == 1:
-            return LimitConfidence.CORROBORATED
-        return LimitConfidence.CONFLICTING
-    if len(values) > 1 and len(unique) > 1:
-        return LimitConfidence.CONFLICTING
-    if "official" in kinds:
-        return LimitConfidence.OFFICIAL
-    if "reported" in kinds:
-        return LimitConfidence.REPORTED
-    return LimitConfidence.UNKNOWN
+    result = LimitConfidence.UNKNOWN
+    if observations:
+        kinds = {str(o.get("confidence")) for o in observations}
+        unique = dedupe_reprints(
+            [o for o in observations if str(o.get("confidence")) in {"reported", "official"}]
+        )
+        values = {str(o.get("value")) for o in unique if o.get("value") is not None}
+        comparable = [o for o in unique if str(o.get("confidence")) == "reported"]
+        if "tested" in kinds:
+            result = LimitConfidence.TESTED
+        elif len(comparable) >= MIN_CORROBORATING:
+            reported_values = {str(o.get("value")) for o in comparable}
+            result = (
+                LimitConfidence.CORROBORATED
+                if len(reported_values) == 1
+                else LimitConfidence.CONFLICTING
+            )
+        elif len(values) > 1 and len(unique) > 1:
+            result = LimitConfidence.CONFLICTING
+        elif "official" in kinds:
+            result = LimitConfidence.OFFICIAL
+        elif "reported" in kinds:
+            result = LimitConfidence.REPORTED
+    return result

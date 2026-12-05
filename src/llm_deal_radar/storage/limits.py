@@ -12,6 +12,10 @@ from datetime import datetime
 from llm_deal_radar.domain import LimitConfidence, LimitObservationState
 
 
+class LimitStorageError(RuntimeError):
+    pass
+
+
 @dataclass(frozen=True)
 class LimitObservation:
     offer_id: int
@@ -106,7 +110,7 @@ def insert_limit_observation(
     )
     rowid = cursor.lastrowid
     if rowid is None:
-        raise RuntimeError("limit observation insert returned no id")
+        raise LimitStorageError
     return int(rowid)
 
 
