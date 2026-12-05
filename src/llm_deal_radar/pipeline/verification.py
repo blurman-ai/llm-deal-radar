@@ -193,6 +193,16 @@ class VerificationSummary:
     failed_targets: int = 0
 
 
+
+# Официальные страницы лимитов — проверены HTTP 200 05.12.2026. Идут первыми
+# кандидатами для своего провайдера: первичный источник сильнее поисковой выдачи.
+OFFICIAL_LIMIT_PAGES: dict[str, str] = {
+    "google": "https://ai.google.dev/gemini-api/docs/rate-limits",
+    "openrouter": "https://openrouter.ai/docs/api-reference/limits",
+    "cloudflare": "https://developers.cloudflare.com/workers-ai/platform/limits/",
+}
+
+
 def pick_verification_pages(
     results: list[tuple[str, str]], provider: str, max_pages: int = 2
 ) -> list[str]:
@@ -267,6 +277,13 @@ def run_verification_stage(  # noqa: C901 — линейный обход цел
                 if found:
                     break
             chosen = pick_verification_pages(found, target.provider)
+            provider_token = target.provider.lower().replace(" ", "").split()[0]
+            official_page = next(
+                (url for token, url in OFFICIAL_LIMIT_PAGES.items() if token in provider_token),
+                None,
+            )
+            if official_page and official_page not in chosen:
+                chosen = [official_page] + chosen[:1]
             for url in chosen:
                 try:
                     page = fetch_page(url, api_key, None)

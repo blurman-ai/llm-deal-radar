@@ -158,3 +158,11 @@ def test_targets_prioritize_unlimited_offers() -> None:
     keys = [t.offer_id for t in targets]
     assert keys.index(unl_id) < keys.index(lim_id), "безлимитные — первые в очереди проверки"
     conn.close()
+
+
+def test_official_limit_pages_cover_verified_urls() -> None:
+    from llm_deal_radar.pipeline.verification import OFFICIAL_LIMIT_PAGES
+
+    assert "google" in OFFICIAL_LIMIT_PAGES
+    assert "openrouter" in OFFICIAL_LIMIT_PAGES
+    assert all(url.startswith("https://") for url in OFFICIAL_LIMIT_PAGES.values())
