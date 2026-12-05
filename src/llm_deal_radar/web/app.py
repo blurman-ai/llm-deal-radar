@@ -12,16 +12,17 @@ from pydantic import BaseModel
 
 from llm_deal_radar import __version__
 from llm_deal_radar.config import Settings
-from llm_deal_radar.domain import RunState, TriggerKind
+from llm_deal_radar.domain import OfferType, RunState, TriggerKind
+from llm_deal_radar.domain.hot import hot_explanation, rank_hot_deals
 from llm_deal_radar.logging import configure_logging
 from llm_deal_radar.pipeline.runner import expire_stored_runs, run_once
 from llm_deal_radar.pipeline.scheduler import create_scheduler
 from llm_deal_radar.storage.db import connect
-from llm_deal_radar.web.catalog import catalog_rows, last_run_banner
+from llm_deal_radar.web.catalog import catalog_rows, hot_facts_from_rows, last_run_banner
 
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 STALE_HOURS = 24
-OFFER_TYPES = ("free_api", "trial_credits", "free_preview", "paid_api", "subscription", "discount")
+OFFER_TYPES = tuple(member.value for member in OfferType)
 
 
 class HealthResponse(BaseModel):
@@ -95,7 +96,6 @@ def _register_verify(app: FastAPI, settings: Settings) -> None:
         return RedirectResponse(url=".", status_code=303)
 
 
-
 def create_app(settings: Settings) -> FastAPI:
     app = FastAPI(title="llm-deal-radar", lifespan=_lifespan)
     app.state.settings = settings
@@ -146,10 +146,13 @@ def create_app(settings: Settings) -> FastAPI:
         data_fresh = (
             banner is not None and banner.age_hours is not None and banner.age_hours < STALE_HOURS
         )
+        hot_ranking = rank_hot_deals(hot_facts_from_rows(alive), now.date())
         return TEMPLATES.TemplateResponse(
             request,
             "dashboard.html",
             {
+                "hot_deals": hot_ranking.deals,
+                "hot_explain": hot_explanation,
                 "ended_rows": ended_rows,
                 "agents_rows": [row for row in filtered if row.section == "agents"],
                 "api_rows": [row for row in filtered if row.section == "api"],

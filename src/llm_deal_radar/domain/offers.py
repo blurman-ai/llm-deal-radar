@@ -43,3 +43,10 @@ class LimitObservationState(StrEnum):
     ACTIVE = "active"
     SUPERSEDED = "superseded"
     RETRACTED = "retracted"
+
+
+# Типы, которые участвуют в витрине подписок и горячих предложений.
+# Строки, а не enum: на входе здесь уже прочитанное из БД значение.
+SUBSCRIPTION_FAMILY_TYPES = ("subscription", "free_preview", "discount")
+BENEFIT_OFFER_TYPES = ("free_preview", "discount")
+PRICE_REFERENCE_OFFER_TYPES = ("discount", "paid_api")

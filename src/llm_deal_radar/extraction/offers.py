@@ -34,6 +34,10 @@ class ExtractedOffer:
     ends_at: str | None
     conditions: str
     quote: str
+    included_value_usd_per_month: float | None = None
+    regular_input_price_usd_per_million: float | None = None
+    regular_output_price_usd_per_million: float | None = None
+    access_price_usd_per_month: float | None = None
 
     def model_label(self) -> str:
         if self.models:
@@ -56,6 +60,10 @@ class ExtractedOffer:
             "card_required": self.card_required,
             "ends_at": self.ends_at,
             "conditions": self.conditions,
+            "included_value_usd_per_month": self.included_value_usd_per_month,
+            "regular_input_price_usd_per_million": self.regular_input_price_usd_per_million,
+            "regular_output_price_usd_per_million": self.regular_output_price_usd_per_million,
+            "access_price_usd_per_month": self.access_price_usd_per_month,
         }
 
 
@@ -127,6 +135,14 @@ def parse_offer_item(item: object) -> ExtractedOffer | None:
         ends_at=_date_or_none(item.get("ends_at")),
         conditions=_text(item.get("conditions")),
         quote=quote,
+        included_value_usd_per_month=_number(item.get("included_value_usd_per_month")),
+        regular_input_price_usd_per_million=_number(
+            item.get("regular_input_price_usd_per_million")
+        ),
+        regular_output_price_usd_per_million=_number(
+            item.get("regular_output_price_usd_per_million")
+        ),
+        access_price_usd_per_month=_number(item.get("access_price_usd_per_month")),
     )
 
 

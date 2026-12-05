@@ -117,4 +117,4 @@ def assertion_transition_allowed(current: AssertionState, target: AssertionState
 
 
 # версия промпта извлечения — входит в хэш страницы, смена переизвлекает
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4"

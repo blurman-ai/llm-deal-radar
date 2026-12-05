@@ -44,15 +44,25 @@ KEYWORDS: tuple[str, ...] = (
     "% off",
     "off-peak",
     "unlimited tokens",
+    "deal",
+    "included",
+    "allowance",
+    "включили",
 )
 
 GENERAL: tuple[str, ...] = (
+    "coding agent promo credits deal included",
+    "LLM API promo credits deal included",
     "free unlimited tokens coding agent",
     "LLM API free tier credits",
     "coding agent unlimited plan promo",
     "free LLM API no credit card",
     "LLM API price cut discount",
     "free tokens developer promo",
+    "site:reddit.com/r/ChatGPTCoding coding agent promo credits deal",
+    "site:reddit.com/r/LocalLLaMA LLM API free credits deal",
+    "AI coding subscription included tokens deal",
+    "кодинг агент включили токены промо",
 )
 
 OFFER_WORDS: tuple[str, ...] = (
@@ -67,6 +77,9 @@ OFFER_WORDS: tuple[str, ...] = (
     "trial",
     "no credit card",
     "included",
+    "deal",
+    "allowance",
+    "включили",
 )
 
 KNOWN_DOMAINS: tuple[str, ...] = (

@@ -44,6 +44,7 @@ from llm_deal_radar.sources.deepseek_search import (
 )
 from llm_deal_radar.sources.feeds import search_gnews, search_hn
 from llm_deal_radar.sources.http import Fetcher
+from llm_deal_radar.sources.leads import LEAD_SOURCES
 from llm_deal_radar.storage.evidence import insert_evidence
 
 SEARCH_SOURCE_KEY = "deepseek-search"
@@ -109,6 +110,42 @@ def ensure_search_source(connection: sqlite3.Connection, at: datetime) -> int:
         ),
         at,
     )
+
+
+def ensure_lead_sources(
+    connection: sqlite3.Connection, run_id: int, at: datetime
+) -> dict[str, tuple[int, int]]:
+    """Проверенные агрегаторы — активные feed-источники и их проверки прогона.
+
+    Ключ результата — нормализованный URL страницы-лида; значение —
+    `(source_id, check_id)`. RETIRED источник не воскрешается молча.
+    """
+    result: dict[str, tuple[int, int]] = {}
+    for lead in LEAD_SOURCES:
+        existing = fetch_source_by_key(connection, lead.key)
+        if existing is None:
+            source_id = create_source(
+                connection,
+                SourceDefinition(
+                    key=lead.key,
+                    kind=SourceKind.FEED,
+                    name=lead.name,
+                    url=lead.url,
+                    official=False,
+                    initial_state=SourceState.ACTIVE,
+                ),
+                at,
+            )
+        elif existing.state is SourceState.ACTIVE:
+            source_id = existing.id
+        else:
+            continue
+        check_id = create_source_check(connection, run_id, source_id, at)
+        transition_source_check(
+            connection, check_id, SourceCheckState.FETCHING, SourceCheckTransitionData(at=at)
+        )
+        result[norm_url(lead.url)] = (source_id, check_id)
+    return result
 
 
 def snowball_terms(connection: sqlite3.Connection) -> tuple[str, ...]:
@@ -265,6 +302,8 @@ def persist_works(
     check_id: int,
     works: list[PageWork],
     at: datetime,
+    source_by_url: dict[str, int],
+    check_by_url: dict[str, int],
 ) -> PersistResult:
     verified_total = 0
     unverified_total = 0
@@ -277,8 +316,17 @@ def persist_works(
         if work.page_text is None:
             continue
         fetched_count += 1
+        normalized = norm_url(work.url)
+        try:
+            work_source_id = source_by_url[normalized]
+        except KeyError:
+            work_source_id = source_id
+        try:
+            work_check_id = check_by_url[normalized]
+        except KeyError:
+            work_check_id = check_id
         evidence_id = insert_evidence(
-            connection, source_id, work.url, at, work.content_hash, work.page_text
+            connection, work_source_id, work.url, at, work.content_hash, work.page_text
         )
         if work.skipped_seen:
             skipped_seen += 1
@@ -292,8 +340,8 @@ def persist_works(
             connection,
             run_id,
             evidence_id,
-            check_id,
-            source_id,
+            work_check_id,
+            work_source_id,
             work.extraction.offers,
             work.page_text,
             at,
@@ -363,6 +411,10 @@ def run_discovery_stage(
         connection, check_id, SourceCheckState.FETCHING, SourceCheckTransitionData(at=at)
     )
 
+    lead_context = ensure_lead_sources(connection, run_id, at)
+    lead_source_by_url = {url: ids[0] for url, ids in lead_context.items()}
+    lead_check_by_url = {url: ids[1] for url, ids in lead_context.items()}
+
     grid = build_grid(max_queries, snowball_terms(connection))
     outcomes = run_queries(grid, api_key, per_query, search_fn)
     if with_feeds:
@@ -392,7 +444,9 @@ def run_discovery_stage(
         key=lambda row: row[1],
         reverse=True,
     )
-    selected = select_candidates(scored, max_pages)
+    discovered = select_candidates(scored, max_pages)
+    lead_urls = list(lead_context)
+    selected = lead_urls + [url for url in discovered if url not in lead_context]
 
     seen_map = evidence_hash_map(connection)
     works: list[PageWork] = []
@@ -412,7 +466,48 @@ def run_discovery_stage(
             ]
             works = [future.result() for future in futures]
 
-    persisted = persist_works(connection, run_id, source_id, check_id, works, at)
+    persisted = persist_works(
+        connection,
+        run_id,
+        source_id,
+        check_id,
+        works,
+        at,
+        lead_source_by_url,
+        lead_check_by_url,
+    )
+    for lead_url, (_lead_source_id, lead_check_id) in lead_context.items():
+        lead_work = next((work for work in works if norm_url(work.url) == lead_url), None)
+        if lead_work is None:
+            transition_source_check(
+                connection,
+                lead_check_id,
+                SourceCheckState.FAILED,
+                SourceCheckTransitionData(at=at, failure_code=FailureCode.INTERNAL_ERROR),
+            )
+        elif lead_work.error is not None:
+            transition_source_check(
+                connection,
+                lead_check_id,
+                SourceCheckState.FAILED,
+                SourceCheckTransitionData(
+                    at=at, failure_code=lead_work.error, http_status=lead_work.http_status
+                ),
+            )
+        elif lead_work.skipped_seen:
+            transition_source_check(
+                connection,
+                lead_check_id,
+                SourceCheckState.UNCHANGED,
+                SourceCheckTransitionData(at=at, http_status=lead_work.http_status),
+            )
+        else:
+            transition_source_check(
+                connection,
+                lead_check_id,
+                SourceCheckState.OK,
+                SourceCheckTransitionData(at=at, http_status=lead_work.http_status),
+            )
     fetch_cost = persisted.fetch_cost_usd
     extraction_cost = persisted.extraction_cost_usd
     total_cost = search_cost + fetch_cost + extraction_cost

@@ -42,8 +42,9 @@ def offer() -> ExtractedOffer:
 
 class FakeExtractor:
     def extract(self, url: str, text: str, today: str) -> ExtractionResult:
+        offers = (offer(),) if "devin.ai" in url else ()
         return ExtractionResult(
-            offers=(offer(),),
+            offers=offers,
             dropped_items=0,
             usage=Usage(
                 input_tokens=10,
@@ -169,3 +170,23 @@ def test_score_candidate_rewards_offer_words() -> None:
     high = score_candidate("https://devin.ai/p", "free unlimited pricing", "", 2.0)
     low = score_candidate("https://random-blog.example/p", "some news", "", None)
     assert high > low
+
+
+def test_aggregator_leads_are_registered_and_checked() -> None:
+    connection = fresh_db()
+    run_stage(connection)
+    rows = connection.execute(
+        "SELECT key, kind, state, official FROM sources WHERE key LIKE 'lead:%' ORDER BY key"
+    ).fetchall()
+    assert len(rows) == 3
+    assert {row["kind"] for row in rows} == {"feed"}
+    assert {row["state"] for row in rows} == {"active"}
+    assert {row["official"] for row in rows} == {0}
+    checks = connection.execute(
+        """
+        SELECT sc.state FROM source_checks sc
+        JOIN sources s ON s.id = sc.source_id
+        WHERE s.key LIKE 'lead:%'
+        """
+    ).fetchall()
+    assert checks and {row["state"] for row in checks} == {"ok"}

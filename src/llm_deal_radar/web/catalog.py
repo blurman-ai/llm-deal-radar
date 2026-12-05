@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from llm_deal_radar.domain.exclusions import is_excluded
+from llm_deal_radar.domain.hot import HotOfferFacts
+from llm_deal_radar.domain.offers import SUBSCRIPTION_FAMILY_TYPES
 from llm_deal_radar.domain.quality import quality_for
 from llm_deal_radar.domain.value import (
     api_value_metric,
@@ -47,6 +49,11 @@ class OfferRow:
     is_stale: bool
     limits_compact: str
     limits_detail: tuple[dict[str, str], ...]
+    included_value_usd_per_month: float | None
+    regular_input_price_usd_per_million: float | None
+    regular_output_price_usd_per_million: float | None
+    access_price_usd_per_month: float | None
+    evidence_official: bool
 
 
 @dataclass(frozen=True)
@@ -56,6 +63,17 @@ class RunBanner:
     cost_usd: float
     age_hours: float | None
     failure_code: str | None
+
+
+def _payload_float(payload: dict[str, object], key: str) -> float | None:
+    if key not in payload:
+        return None
+    value = payload[key]
+    if value is None:
+        return None
+    if isinstance(value, int | float | str):
+        return float(str(value))
+    raise ValueError(PAYLOAD_FIELD_NOT_NUMERIC, key)
 
 
 def _payload_dict(raw: str | None) -> dict[str, object]:
@@ -79,6 +97,7 @@ CONFIDENCE_MARKS = {
 
 METRIC_ORDER = ("rpd", "rpm", "tpd", "tpm", "credits", "context", "concurrency")
 MAX_COMPACT_VALUE_CHARS = 18
+PAYLOAD_FIELD_NOT_NUMERIC = "payload field is not numeric"
 
 
 QUOTA_METRICS = {"rpd", "rpm", "tpd", "tpm", "credits", "concurrency"}
@@ -174,10 +193,12 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
                offers.offer_type, s.change_status, s.payload_json, s.checked_at,
                s.input_price_usd_per_million, s.output_price_usd_per_million,
                s.evidence_id,
-               e.url AS evidence_url, e.quote AS evidence_quote
+               e.url AS evidence_url, e.quote AS evidence_quote,
+               CASE WHEN evidence_source.official = 1 THEN 1 ELSE 0 END AS evidence_official
         FROM offers
         JOIN offer_snapshots s ON s.offer_id = offers.id
         LEFT JOIN evidence e ON e.id = s.evidence_id
+        LEFT JOIN sources evidence_source ON evidence_source.id = e.source_id
         WHERE s.id = (SELECT MAX(s2.id) FROM offer_snapshots s2 WHERE s2.offer_id = offers.id)
         ORDER BY offers.provider, offers.model_id
         """
@@ -247,6 +268,17 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
                 is_stale=False,
                 limits_compact=compact_limits(limits_index.get(str(row["offer_key"]), [])),
                 limits_detail=tuple(limits_index.get(str(row["offer_key"]), [])),
+                included_value_usd_per_month=_payload_float(
+                    payload, "included_value_usd_per_month"
+                ),
+                regular_input_price_usd_per_million=_payload_float(
+                    payload, "regular_input_price_usd_per_million"
+                ),
+                regular_output_price_usd_per_million=_payload_float(
+                    payload, "regular_output_price_usd_per_million"
+                ),
+                access_price_usd_per_month=_payload_float(payload, "access_price_usd_per_month"),
+                evidence_official=bool(row["evidence_official"]),
             )
         )
     out = [row for row in out if not is_excluded(row.provider, row.product_name)]
@@ -288,7 +320,7 @@ def mark_conflicts_from_assertions(
     ]
 
 
-AGENT_TYPES = ("subscription", "free_preview", "discount")
+AGENT_TYPES = SUBSCRIPTION_FAMILY_TYPES
 NEW_DAYS = 7
 STALE_DAYS = 14
 
@@ -324,6 +356,33 @@ def mark_new(rows: list[OfferRow], now: datetime) -> list[OfferRow]:
     return out
 
 
+def hot_facts_from_rows(rows: list[OfferRow]) -> list[HotOfferFacts]:
+    return [
+        HotOfferFacts(
+            offer_key=row.offer_key,
+            provider=row.provider,
+            model_id=row.model_id,
+            product_name=row.product_name,
+            offer_type=row.offer_type,
+            subscription_price=row.subscription_price,
+            input_price=row.input_price,
+            output_price=row.output_price,
+            included_value_usd_per_month=row.included_value_usd_per_month,
+            regular_input_price_usd_per_million=row.regular_input_price_usd_per_million,
+            regular_output_price_usd_per_million=row.regular_output_price_usd_per_million,
+            access_price_usd_per_month=row.access_price_usd_per_month,
+            quality=row.quality,
+            unlimited=row.unlimited,
+            ends_at=row.ends_at,
+            conditions=row.conditions,
+            quote=row.quote,
+            evidence_url=row.evidence_url,
+            evidence_official=row.evidence_official,
+        )
+        for row in rows
+    ]
+
+
 def catalog_rows(connection: sqlite3.Connection, now: datetime) -> list[OfferRow]:
     rows = mark_conflicts_from_assertions(connection, latest_offer_rows(connection))
     return mark_new(rows, now)
@@ -331,7 +390,10 @@ def catalog_rows(connection: sqlite3.Connection, now: datetime) -> list[OfferRow
 
 def last_run_banner(connection: sqlite3.Connection, now: datetime) -> RunBanner | None:
     row = connection.execute(
-        "SELECT state, finished_at, cost_usd, failure_code FROM runs WHERE finished_at IS NOT NULL ORDER BY id DESC LIMIT 1"
+        """
+        SELECT state, finished_at, cost_usd, failure_code FROM runs
+        WHERE finished_at IS NOT NULL ORDER BY id DESC LIMIT 1
+        """
     ).fetchone()
     if row is None:
         return None
