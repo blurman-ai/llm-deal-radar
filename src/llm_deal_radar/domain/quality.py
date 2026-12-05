@@ -35,11 +35,25 @@ SEED_RATINGS: tuple[QualityRating, ...] = (
 )
 
 
+def identity_match(needle: str, pattern: str) -> bool:
+    """Совпадение по концу имени с небуквенной границей — без наследования.
+
+    openai/gpt-5.2 и zai-glm-4.7 — та же модель с пространством имён провайдера;
+    gpt-5.2-codex-max — уже другая, оценку базовой не получает.
+    """
+    if not needle.endswith(pattern):
+        return False
+    if needle == pattern:
+        return True
+    boundary = needle[-len(pattern) - 1]
+    return not boundary.isalnum()
+
+
 def quality_for(model_id: str) -> QualityRating | None:
     needle = model_id.lower()
     best: QualityRating | None = None
     for rating in SEED_RATINGS:
-        if rating.model_pattern in needle and (
+        if identity_match(needle, rating.model_pattern) and (
             best is None or len(rating.model_pattern) > len(best.model_pattern)
         ):
             best = rating
