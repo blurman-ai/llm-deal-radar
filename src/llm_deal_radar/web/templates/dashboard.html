@@ -48,7 +48,7 @@
 <header>
   <h1>llm-deal-radar</h1>
   <span class="dim">бесплатные и щедрые предложения LLM и coding agents</span>
-  <form class="refresh" method="post" action="/refresh">
+  <form class="refresh" method="post" action="refresh">
     <button type="submit" {% if refresh_running %}disabled{% endif %}>
       {% if refresh_running %}прогон идёт…{% else %}обновить сейчас{% endif %}
     </button>
@@ -80,14 +80,14 @@
 
 <div class="filters">
   <span class="dim">тип:</span>
-  <a href="/?type=&group={{ group }}" class="{% if not type %}on{% endif %}">все</a>
+  <a href="?type=&group={{ group }}" class="{% if not type %}on{% endif %}">все</a>
   {% for t in types %}
-  <a href="/?type={{ t }}&group={{ group }}" class="{% if type == t %}on{% endif %}">{{ t }}</a>
+  <a href="?type={{ t }}&group={{ group }}" class="{% if type == t %}on{% endif %}">{{ t }}</a>
   {% endfor %}
   <span class="dim">группа:</span>
-  <a href="/?type={{ type }}" class="{% if not group %}on{% endif %}">все</a>
+  <a href="?type={{ type }}" class="{% if not group %}on{% endif %}">все</a>
   {% for g in ('unlimited', 'free', 'rated', 'unrated') %}
-  <a href="/?type={{ type }}&group={{ g }}" class="{% if group == g %}on{% endif %}">{{ g }}</a>
+  <a href="?type={{ type }}&group={{ g }}" class="{% if group == g %}on{% endif %}">{{ g }}</a>
   {% endfor %}
 </div>
 

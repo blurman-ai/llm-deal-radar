@@ -101,6 +101,6 @@ def create_app(settings: Settings) -> FastAPI:
                     app.state.refresh_lock.release()
 
             threading.Thread(target=worker, daemon=True).start()
-        return RedirectResponse(url="/", status_code=303)
+        return RedirectResponse(url=".", status_code=303)
 
     return app
