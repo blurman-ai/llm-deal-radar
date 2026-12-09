@@ -61,6 +61,13 @@
   details.prov table { border-radius:0; }
   .plim { color:var(--ok); font-size:12px; margin-left:8px; }
   td.lim { max-width:320px; }
+  .pgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:10px; }
+  .pblock { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:0 0 10px; }
+  .pblock h3 { font-size:14px; margin:2px 0 6px; }
+  .plist { list-style:none; margin:0; padding:0; }
+  .plist li { padding:7px 0; border-bottom:1px solid var(--line); }
+  .plist li:last-child { border-bottom:none; }
+  .pcond { color:var(--dim); font-size:12px; margin-top:3px; }
 </style>
 </head>
 <body>
@@ -124,6 +131,42 @@
   {% if q %}<a href="{{ link(s='') }}" class="dim">clear</a>{% endif %}
 </form>
 
+{% macro promo_line(p) %}{% set r = p.main %}
+<li>
+  <b>{{ r.provider }}</b> · {{ r.model_id }}{% if r.product_name and r.product_name != r.model_id %} <span class="dim">({{ r.product_name }})</span>{% endif %}
+  <span class="tag">{{ r.offer_type.replace('_', ' ') }}</span>
+  {% if r.subscription_price %}<span class="tag">${{ '%g' % r.subscription_price }}/mo</span>{% endif %}
+  {% if p.unlimited %}<span class="tag unlimited">unlimited</span>{% endif %}
+  {% if r.is_new %}<span class="tag new">new</span>{% endif %}
+  {% if p.days_left is not none %}<span class="tag {% if p.days_left <= 7 %}conflict{% endif %}">{% if p.days_left < 0 %}ended {{ p.ends }}{% elif p.days_left == 0 %}ends today{% else %}{{ p.days_left }}d left · {{ p.ends }}{% endif %}</span>{% endif %}
+  {% if r.evidence_url %}<a href="{{ r.evidence_url }}" rel="noopener">source</a>{% endif %}
+  {% if r.conditions %}<div class="pcond">{{ r.conditions[:260] }}</div>{% endif %}
+  {% if p.variants %}<details><summary>+{{ p.variants|length }} source{% if p.variants|length != 1 %}s{% endif %}</summary><div class="quote">{% for v in p.variants %}<div>{{ v.provider }} · {{ v.product_name }}{% if v.conditions %} — {{ v.conditions[:140] }}{% endif %}{% if v.evidence_url %} — <a href="{{ v.evidence_url }}" rel="noopener">src</a>{% endif %}</div>{% endfor %}</div></details>{% endif %}
+</li>
+{% endmacro %}
+
+{% macro promo_block(title, hint, items, limit) %}
+{% if items %}
+<div class="pblock">
+  <h3>{{ title }} <span class="dim">{{ items|length }} · {{ hint }}</span></h3>
+  <ul class="plist">{% for p in items[:limit] %}{{ promo_line(p) }}{% endfor %}</ul>
+  {% if items|length > limit %}<details><summary>show all {{ items|length }}</summary><ul class="plist">{% for p in items[limit:] %}{{ promo_line(p) }}{% endfor %}</ul></details>{% endif %}
+</div>
+{% endif %}
+{% endmacro %}
+
+<h2>Promos{% if q %} for “{{ q }}”{% endif %}</h2>
+{% if promos.ending_soon or promos.new or promos.unlimited or promos.others %}
+<div class="pgrid">
+{{ promo_block('Ending soon', 'catch before the date', promos.ending_soon, 12) }}
+{{ promo_block('Unlimited inside a plan', 'a model free or unlimited within a plan', promos.unlimited, 12) }}
+{{ promo_block('New this week', 'first seen in the last 7 days', promos.new, 12) }}
+</div>
+{{ promo_block('All other promos', 'free previews, discounts, starter credits without a date', promos.others, 0) }}
+{{ promo_block('Recently ended', 'for reference', promos.ended, 0) }}
+{% else %}<p class="dim">no promos{% if q %} for “{{ q }}”{% endif %}</p>{% endif %}
+
+<h2>Catalog</h2>
 <div class="summary">
   <div class="card{% if not type and not cost and not view %} active{% endif %}"><a href="{{ link('', '', '') }}"><b>{{ total }}</b><span class="dim">offers</span></a></div>
   <div class="card{% if view == 'new' %} active{% endif %}"><a href="{{ link(v='' if view == 'new' else 'new') }}"><b>{{ new_count }}</b><span class="dim">new this week</span></a></div>

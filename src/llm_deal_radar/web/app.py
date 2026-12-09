@@ -20,6 +20,7 @@ from llm_deal_radar.pipeline.scheduler import create_scheduler
 from llm_deal_radar.storage.db import connect
 from llm_deal_radar.web.catalog import catalog_rows, hot_facts_from_rows, last_run_banner
 from llm_deal_radar.web.grouping import group_rows, matches
+from llm_deal_radar.web.promos import promo_feed
 
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 STALE_HOURS = 24
@@ -151,11 +152,13 @@ def create_app(settings: Settings) -> FastAPI:
             banner is not None and banner.age_hours is not None and banner.age_hours < STALE_HOURS
         )
         hot_ranking = rank_hot_deals(hot_facts_from_rows(alive), now.date())
+        searched = [row for row in alive if not query or matches(row, query)]
         return TEMPLATES.TemplateResponse(
             request,
             "dashboard.html",
             {
                 "hot_deals": hot_ranking.deals,
+                "promos": promo_feed(searched, now.date()),
                 "hot_explain": hot_explanation,
                 "ended_rows": ended_rows,
                 "agents_groups": group_rows([row for row in filtered if row.section == "agents"]),
