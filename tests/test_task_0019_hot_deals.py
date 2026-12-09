@@ -398,7 +398,7 @@ def test_dashboard_shows_hot_right_now_with_explanation(tmp_path: Path) -> None:
         "free_preview",
         {
             "unlimited": False,
-            "ends_at": "2026-12-08",
+            "ends_at": (datetime.now(UTC).date() + timedelta(days=3)).isoformat(),
             "conditions": "SWE-2.1 is free for self-serve plans through December 8, 2026",
             "regular_input_price_usd_per_million": 0.5,
             "regular_output_price_usd_per_million": 2.5,

@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     discovery_max_queries: int = 0
     discovery_max_pages: int = 0
     verification_max_targets: int = 0
+    provider_limits_max_pages: int = 9
     schedule_enabled: bool = True
     schedule_hour: int = 6
     owner_token: SecretStr | None = None

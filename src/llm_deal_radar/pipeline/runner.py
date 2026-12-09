@@ -64,6 +64,7 @@ def execute_run(
     discovery_max_queries: int = 0,
     discovery_max_pages: int = 0,
     verification_max_targets: int = 0,
+    provider_limits_max_pages: int = 0,
 ) -> RunState:
     logger = structlog.get_logger(__name__)
     transition_run(connection, run_id, RunState.RUNNING, RunTransitionData(at=clock()))
@@ -118,6 +119,20 @@ def execute_run(
                 max_targets=verification_max_targets,
             )
             if verification_summary.failed_targets:
+                failed_sources += 1
+        if provider_limits_max_pages > 0 and api_key is not None:
+            from llm_deal_radar.pipeline.provider_limits import (
+                ProviderLimitsRun,
+                deepseek_tools,
+                run_provider_limits_stage,
+            )
+
+            limits_summary = run_provider_limits_stage(
+                connection,
+                ProviderLimitsRun(run_id, clock(), provider_limits_max_pages, budget),
+                deepseek_tools(api_key, clock().date().isoformat()),
+            )
+            if limits_summary.failed_pages:
                 failed_sources += 1
         final_state = RunState.PARTIAL if failed_sources else RunState.SUCCEEDED
         transition_run(connection, run_id, final_state, RunTransitionData(at=clock()))
@@ -194,6 +209,7 @@ def run_once(
                 budget_limit_usd=settings.run_budget_usd,
                 pages=pages,
                 verification_max_targets=getattr(settings, "verification_max_targets", 0),
+                provider_limits_max_pages=settings.provider_limits_max_pages,
                 discovery_max_queries=settings.discovery_max_queries,
                 discovery_max_pages=settings.discovery_max_pages,
             )

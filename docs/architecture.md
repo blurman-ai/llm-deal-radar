@@ -60,6 +60,8 @@
 - **OpenRouter** `/api/v1/models` без ключа — точные ID, цены, варианты `:free`.
 - **cheahjs/free-llm-api-resources** — бесплатные тарифы и стартовые кредиты с
   лимитами.
+- **Free LLM API Hub** `providers.json` (MIT) — бесплатные тарифы ~95 провайдеров
+  со структурированными лимитами и областью их действия (task-0021).
 - **Artificial Analysis**, SWE-bench, Aider leaderboard — оценки качества.
 - Ленты: HN Algolia API, Reddit JSON, RSS провайдеров.
 

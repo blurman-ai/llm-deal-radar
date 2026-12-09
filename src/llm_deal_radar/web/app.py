@@ -19,9 +19,11 @@ from llm_deal_radar.pipeline.runner import expire_stored_runs, run_once
 from llm_deal_radar.pipeline.scheduler import create_scheduler
 from llm_deal_radar.storage.db import connect
 from llm_deal_radar.web.catalog import catalog_rows, hot_facts_from_rows, last_run_banner
+from llm_deal_radar.web.grouping import group_rows, matches
 
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 STALE_HOURS = 24
+MAX_QUERY_CHARS = 80
 OFFER_TYPES = tuple(member.value for member in OfferType)
 
 
@@ -109,7 +111,7 @@ def create_app(settings: Settings) -> FastAPI:
 
     @app.get("/", response_class=HTMLResponse)
     async def dashboard(
-        request: Request, type: str = "", cost: str = "", view: str = ""
+        request: Request, type: str = "", cost: str = "", view: str = "", q: str = ""
     ) -> HTMLResponse:
         now = datetime.now(UTC)
         connection = connect(settings.database_path)
@@ -118,6 +120,7 @@ def create_app(settings: Settings) -> FastAPI:
             banner = last_run_banner(connection, now)
         finally:
             connection.close()
+        query = " ".join(q.split())[:MAX_QUERY_CHARS]
         deals_only = not type and not cost and not view
         alive = [
             row for row in rows if not row.is_dead and not row.is_unchecked and not row.is_stale
@@ -130,6 +133,7 @@ def create_app(settings: Settings) -> FastAPI:
             and (not cost or row.group_key == cost)
             and (view != "new" or row.is_new)
             and not (deals_only and row.offer_type == "paid_api" and row.group_key == "paid")
+            and (not query or matches(row, query))
         ]
         groups = {"unlimited": 0, "free": 0, "paid": 0}
         for row in alive:
@@ -154,11 +158,13 @@ def create_app(settings: Settings) -> FastAPI:
                 "hot_deals": hot_ranking.deals,
                 "hot_explain": hot_explanation,
                 "ended_rows": ended_rows,
-                "agents_rows": [row for row in filtered if row.section == "agents"],
-                "api_rows": [row for row in filtered if row.section == "api"],
+                "agents_groups": group_rows([row for row in filtered if row.section == "agents"]),
+                "api_groups": group_rows([row for row in filtered if row.section == "api"]),
+                "shown": len(filtered),
+                "q": query,
                 "banner": banner,
                 "total": len(alive),
-                "new_count": sum(1 for row in rows if row.is_new),
+                "new_count": sum(1 for row in alive if row.is_new),
                 "groups": groups,
                 "conflicts": sum(1 for row in rows if row.conflict),
                 "types": OFFER_TYPES,

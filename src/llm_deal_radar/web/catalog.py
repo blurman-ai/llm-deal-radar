@@ -7,7 +7,7 @@ from datetime import datetime
 
 from llm_deal_radar.domain.exclusions import is_excluded
 from llm_deal_radar.domain.hot import HotOfferFacts
-from llm_deal_radar.domain.offers import SUBSCRIPTION_FAMILY_TYPES
+from llm_deal_radar.domain.offers import SUBSCRIPTION_FAMILY_TYPES, ChangeStatus
 from llm_deal_radar.domain.quality import quality_for
 from llm_deal_radar.domain.value import (
     api_value_metric,
@@ -54,6 +54,8 @@ class OfferRow:
     regular_output_price_usd_per_million: float | None
     access_price_usd_per_month: float | None
     evidence_official: bool
+    community_limits: str = ""
+    first_status: str = ""
 
 
 @dataclass(frozen=True)
@@ -161,6 +163,21 @@ def load_limits_index(connection: sqlite3.Connection) -> dict[str, list[dict[str
     return index
 
 
+def _compact_value(text: str, number: str) -> str:
+    """Короткий текст как есть; длинный — числом («50 requests per day…» → 50)."""
+    if text and len(text) <= MAX_COMPACT_VALUE_CHARS:
+        return text
+    try:
+        value = float(number)
+    except ValueError:
+        value = None
+    if value is not None:
+        return f"{value:,.0f}" if value.is_integer() else f"{value:g}"
+    if not text:
+        return "?"
+    return text[: MAX_COMPACT_VALUE_CHARS - 2] + "…"
+
+
 def compact_limits(observations: list[dict[str, str]]) -> str:
     """Компактная ячейка: rpd 20 — знак достоверности у каждого значения."""
     if not observations:
@@ -176,12 +193,17 @@ def compact_limits(observations: list[dict[str, str]]) -> str:
         if found is None:
             continue
         obs: dict[str, str] = found
-        value = obs["value_text"] or obs["value"] or "?"
-        if len(value) > MAX_COMPACT_VALUE_CHARS:
-            value = value[: MAX_COMPACT_VALUE_CHARS - 2] + "…"
+        value = _compact_value(obs["value_text"], obs["value"])
         mark = CONFIDENCE_MARKS.get(obs["confidence"], "?")
         parts.append(f"{metric} {value}{mark}")
     return " · ".join(parts[:4])
+
+
+def community_limits(payload: dict[str, object]) -> str:
+    """Лимит из каталога сообщества (cheahjs, Free LLM API Hub) — не наблюдение."""
+    extra = payload.get("extra")
+    limits = extra.get("limits") if isinstance(extra, dict) else None
+    return " ".join(str(limits).split()) if limits else ""
 
 
 def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
@@ -190,6 +212,8 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
         SELECT offers.id AS offer_id, offers.offer_key, offers.provider,
                offers.model_id, offers.product_name,
                offers.created_at AS first_seen,
+               (SELECT s3.change_status FROM offer_snapshots s3
+                WHERE s3.offer_id = offers.id ORDER BY s3.id LIMIT 1) AS first_status,
                offers.offer_type, s.change_status, s.payload_json, s.checked_at,
                s.input_price_usd_per_million, s.output_price_usd_per_million,
                s.evidence_id,
@@ -279,6 +303,8 @@ def latest_offer_rows(connection: sqlite3.Connection) -> list[OfferRow]:
                 ),
                 access_price_usd_per_month=_payload_float(payload, "access_price_usd_per_month"),
                 evidence_official=bool(row["evidence_official"]),
+                community_limits=community_limits(payload),
+                first_status=str(row["first_status"] or ""),
             )
         )
     out = [row for row in out if not is_excluded(row.provider, row.product_name)]
@@ -322,6 +348,7 @@ def mark_conflicts_from_assertions(
 
 AGENT_TYPES = SUBSCRIPTION_FAMILY_TYPES
 NEW_DAYS = 7
+NEW_STATUS = ChangeStatus.NEW.value
 STALE_DAYS = 14
 
 
@@ -342,7 +369,7 @@ def mark_new(rows: list[OfferRow], now: datetime) -> list[OfferRow]:
             seen_dt = datetime.fromisoformat(str(row.first_seen).replace("Z", "+00:00"))
             if seen_dt.tzinfo is None:
                 seen_dt = seen_dt.replace(tzinfo=edge.tzinfo)
-            is_new = seen_dt >= edge
+            is_new = seen_dt >= edge and row.first_status == NEW_STATUS
         except ValueError:
             is_new = False
         try:

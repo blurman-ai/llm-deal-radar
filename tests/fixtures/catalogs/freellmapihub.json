@@ -1,0 +1,15 @@
+{"dataset": "free-llm-api-hub", "providers": [
+ {"slug": "groq", "name": "Groq", "category": "ongoing", "is_text_llm": true,
+  "free_tier": "Open-weight models on the Free plan", "docs_url": "https://console.groq.com/docs/rate-limits",
+  "rate_limits": "30 RPM/1K RPD", "card_required": null, "phone_required": null,
+  "models_free": ["openai/gpt-oss-120b", "whisper-large-v3"],
+  "free_limits": {"requests_per_minute": 30, "requests_per_day": 1000, "tokens_per_day": 200000,
+                  "scope": "free plan, each of openai/gpt-oss-120b; limits vary by model"}},
+ {"slug": "google", "name": "Google Gemini API (AI Studio)", "category": "ongoing", "is_text_llm": true,
+  "models_free": ["gemini-4-hydrogen"],
+  "free_limits": {"requests_per_minute": 200, "scope": "Gemini Decision 1 on the Decisions API only"}},
+ {"slug": "kilo", "name": "Kilo Gateway", "category": "ongoing", "is_text_llm": true,
+  "models_free": null, "rate_limits": "200 requests/hour per IP address", "free_limits": null},
+ {"slug": "nim", "name": "NVIDIA NIM", "category": "trial", "is_text_llm": true, "models_free": ["nvidia/nemotron"]},
+ {"slug": "tts", "name": "Speech Co", "category": "ongoing", "is_text_llm": false, "models_free": ["voice-1"]}
+]}

@@ -18,6 +18,7 @@ FIXTURES = Path(__file__).parent / "fixtures" / "catalogs"
 OPENROUTER_ZERO = "0"
 OPENROUTER_INPUT = "0.2"
 OPENROUTER_OUTPUT = "1"
+HUB_FREE_OFFERS = 4  # fixture freellmapihub.json: zero-priced, the trial one has no price
 
 
 def fixture(name: str) -> str:
@@ -92,6 +93,8 @@ class FixtureFetcher:
             text = fixture("nvidia.json")
         elif url == CATALOG_COLLECTORS[3].url:
             text = fixture("cheahjs.md")
+        elif url == CATALOG_COLLECTORS[4].url:
+            text = fixture("freellmapihub.json")
         else:
             message = f"unexpected url: {url}"
             raise AssertionError(message)
@@ -129,7 +132,12 @@ def test_task_0005_injected_429_fails_one_source_and_rest_stay_ok(tmp_path: Path
     assert rows["openrouter-models"]["state"] == SourceCheckState.FAILED.value
     assert rows["openrouter-models"]["failure_code"] == FailureCode.HTTP_429.value
     assert rows["openrouter-models"]["http_status"] == 429
-    for key in ("models-dev-api", "nvidia-nim-models", "cheahjs-free-llm-api-resources"):
+    for key in (
+        "models-dev-api",
+        "nvidia-nim-models",
+        "cheahjs-free-llm-api-resources",
+        "freellmapihub-providers",
+    ):
         assert rows[key]["state"] == SourceCheckState.OK.value
         assert rows[key]["failure_code"] is None
     free_rows = connection.execute(
@@ -146,9 +154,9 @@ def test_task_0005_injected_429_fails_one_source_and_rest_stay_ok(tmp_path: Path
     ).fetchone()[0]
     evidence_count = connection.execute("SELECT COUNT(*) FROM evidence").fetchone()[0]
     connection.close()
-    assert free_rows == 3
-    assert free_offers == 2
-    assert evidence_count == 3
+    assert free_rows == 3 + HUB_FREE_OFFERS
+    assert free_offers == 2 + HUB_FREE_OFFERS
+    assert evidence_count == 4
 
 
 def test_task_0005_second_identical_catalog_is_unchanged(tmp_path: Path) -> None:
@@ -170,7 +178,9 @@ def test_task_0005_second_identical_catalog_is_unchanged(tmp_path: Path) -> None
         (second.run_id,),
     ).fetchall()
     connection.close()
-    assert [row["state"] for row in latest] == [SourceCheckState.UNCHANGED.value] * 4
+    assert [row["state"] for row in latest] == [SourceCheckState.UNCHANGED.value] * len(
+        CATALOG_COLLECTORS
+    )
 
 
 def test_task_0005_empty_catalog_is_parse_failure_not_success(tmp_path: Path) -> None:

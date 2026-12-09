@@ -52,6 +52,15 @@
   .hotscore { color:var(--warn); font-weight:700; font-size:18px; float:right; }
   .hotwhy { color:var(--ink); font-size:13px; margin:6px 0; }
   .hotmeta { color:var(--dim); font-size:12px; }
+  form.search { display:flex; gap:8px; align-items:center; margin:0 0 14px; }
+  form.search input[type=search] { flex:1; max-width:560px; background:var(--panel); color:var(--ink);
+         border:1px solid var(--line); border-radius:8px; padding:9px 12px; font-size:15px; }
+  details.prov { background:var(--panel); border:1px solid var(--line); border-radius:8px; margin:0 0 6px; }
+  details.prov > summary { padding:9px 12px; color:var(--ink); font-size:14px; list-style-position:inside; }
+  details.prov[open] > summary { border-bottom:1px solid var(--line); }
+  details.prov table { border-radius:0; }
+  .plim { color:var(--ok); font-size:12px; margin-left:8px; }
+  td.lim { max-width:320px; }
 </style>
 </head>
 <body>
@@ -105,88 +114,103 @@
 </div>
 {% endif %}
 
+{% macro link(t=type, c=cost, v=view, s=q) %}?{% if t %}type={{ t }}&{% endif %}{% if c %}cost={{ c }}&{% endif %}{% if v %}view={{ v }}&{% endif %}{% if s %}q={{ s|urlencode }}{% endif %}{% endmacro %}
+<form class="search" method="get" action="">
+  {% if type %}<input type="hidden" name="type" value="{{ type }}">{% endif %}
+  {% if cost %}<input type="hidden" name="cost" value="{{ cost }}">{% endif %}
+  {% if view %}<input type="hidden" name="view" value="{{ view }}">{% endif %}
+  <input type="search" name="q" value="{{ q }}" placeholder="search provider or model: groq, gemini, gpt-oss, deepseek…" autofocus>
+  <button type="submit">search</button>
+  {% if q %}<a href="{{ link(s='') }}" class="dim">clear</a>{% endif %}
+</form>
+
 <div class="summary">
-  <div class="card{% if not type and not cost and not view %} active{% endif %}"><a href="?"><b>{{ total }}</b><span class="dim">offers</span></a></div>
-  <div class="card{% if view == 'new' %} active{% endif %}"><a href="?{% if view != 'new' %}view=new&{% endif %}type={{ type }}&cost={{ cost }}"><b>{{ new_count }}</b><span class="dim">new this week</span></a></div>
-  <div class="card{% if cost == 'free' %} active{% endif %}"><a href="?type={{ type }}{% if cost != 'free' %}&cost=free{% endif %}{% if view %}&view={{ view }}{% endif %}"><b>{{ groups['free'] }}</b><span class="dim">free</span></a></div>
-  <div class="card{% if cost == 'unlimited' %} active{% endif %}"><a href="?type={{ type }}{% if cost != 'unlimited' %}&cost=unlimited{% endif %}{% if view %}&view={{ view }}{% endif %}"><b>{{ groups['unlimited'] }}</b><span class="dim">unlimited</span></a></div>
+  <div class="card{% if not type and not cost and not view %} active{% endif %}"><a href="{{ link('', '', '') }}"><b>{{ total }}</b><span class="dim">offers</span></a></div>
+  <div class="card{% if view == 'new' %} active{% endif %}"><a href="{{ link(v='' if view == 'new' else 'new') }}"><b>{{ new_count }}</b><span class="dim">new this week</span></a></div>
+  <div class="card{% if cost == 'free' %} active{% endif %}"><a href="{{ link(c='' if cost == 'free' else 'free') }}"><b>{{ groups['free'] }}</b><span class="dim">free</span></a></div>
+  <div class="card{% if cost == 'unlimited' %} active{% endif %}"><a href="{{ link(c='' if cost == 'unlimited' else 'unlimited') }}"><b>{{ groups['unlimited'] }}</b><span class="dim">unlimited</span></a></div>
   <div class="card"><b>{{ conflicts }}</b><span class="dim">conflicts</span></div>
 </div>
 
-{% macro qparam(extra) %}{% endmacro %}
 <div class="filters">
   <span class="dim">cost:</span>
-  <a href="?type={{ type }}{% if view %}&view={{ view }}{% endif %}" class="{% if not cost %}on{% endif %}">all</a>
+  <a href="{{ link(c='') }}" class="{% if not cost %}on{% endif %}">all</a>
   {% for c in ('unlimited', 'free', 'paid') %}
-  <a href="?type={{ type }}&cost={{ c }}{% if view %}&view={{ view }}{% endif %}" class="{% if cost == c %}on{% endif %}">{{ c }}</a>
+  <a href="{{ link(c=c) }}" class="{% if cost == c %}on{% endif %}">{{ c }}</a>
   {% endfor %}
-  {% if view == 'new' %}<a href="?type={{ type }}&cost={{ cost }}" class="on">new ✕</a>{% endif %}
+  {% if view == 'new' %}<a href="{{ link(v='') }}" class="on">new ✕</a>{% endif %}
 </div>
 <div class="filters">
   <span class="dim">type:</span>
-  <a href="?cost={{ cost }}{% if view %}&view={{ view }}{% endif %}" class="{% if not type %}on{% endif %}">all</a>
+  <a href="{{ link(t='') }}" class="{% if not type %}on{% endif %}">all</a>
   {% for t in types %}
-  <a href="?type={{ t }}&cost={{ cost }}{% if view %}&view={{ view }}{% endif %}" class="{% if type == t %}on{% endif %}">{{ t.replace('_', ' ') }}</a>
+  <a href="{{ link(t=t) }}" class="{% if type == t %}on{% endif %}">{{ t.replace('_', ' ') }}</a>
   {% endfor %}
 </div>
+<p class="dim" style="font-size:12px;margin:0 0 10px">{{ shown }} offers shown{% if q %} for “{{ q }}”{% endif %}; one row per model, other sources under “+N sources”.{% if not type and not cost and not view %} Paid API price lists are hidden — pick “paid” to see them.{% endif %}</p>
 
-{% macro offer_table(rows) %}
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-  <th>provider</th><th>model / product</th><th>type</th>
-  <th class="num">in $/1M</th><th class="num">out $/1M</th>
-  <th class="num">sub $/mo</th><th class="num">quality</th>
-  <th class="num">price/quality</th><th>limits</th><th>ends</th><th>marks</th><th>checked</th><th>source</th>
-</tr>
-</thead>
-<tbody>
-{% for row in rows %}
-<tr>
-  <td>{{ row.provider }}</td>
-  <td><b>{{ row.model_id }}</b>
-    {% if row.product_name and row.product_name != row.model_id %}<span class="prod">{{ row.product_name }}</span>{% endif %}
-    {% if row.quote %}<details><summary>quote</summary><div class="quote">“{{ row.quote }}”</div></details>{% endif %}
-  </td>
-  <td>{{ row.offer_type.replace('_', ' ') }}</td>
-  <td class="num">{% if row.input_price is not none %}{{ '%.2f' % row.input_price }}{% else %}—{% endif %}</td>
-  <td class="num">{% if row.output_price is not none %}{{ '%.2f' % row.output_price }}{% else %}—{% endif %}</td>
-  <td class="num">{% if row.subscription_price is not none %}{{ '%.2f' % row.subscription_price }}{% else %}—{% endif %}</td>
-  <td class="num">{% if row.quality is not none %}{{ '%.0f' % row.quality }}{% else %}—{% endif %}</td>
-  <td class="num">{% if row.value_metric is not none %}{{ '%.4f' % row.value_metric }}{% elif row.blended == 0 %}0{% else %}—{% endif %}</td>
-  <td class="dim" style="white-space:nowrap">
-    {% if row.limits_compact %}{{ row.limits_compact }}{% else %}—{% endif %}
-    {% if row.limits_detail %}<details><summary>proof</summary><div class="quote">
-      <form method="post" action="/verify/{{ row.offer_id }}" style="margin:4px 0"><input type="password" name="token" placeholder="token" size="8"><button type="submit">recheck</button></form>
-      {% for obs in row.limits_detail %}<div>{{ obs.metric }}: {{ obs.value_text or obs.value }} ({{ obs.confidence }}, {{ obs.checked_at }}){% if obs.source_url %} — <a href="{{ obs.source_url }}" rel="noopener">src</a>{% endif %}<br><span class="dim">“{{ obs.excerpt[:160] }}”</span></div>{% endfor %}
-    </div></details>{% endif %}
-  </td>
-  <td>{{ row.ends_at or '—' }}</td>
-  <td>
-    {% if row.is_new %}<span class="tag new">new</span>{% endif %}
-    {% if row.unlimited and row.unlimited_state == 'confirmed' %}<span class="tag unlimited">unlimited</span>{% endif %}
-    {% if row.unlimited and row.unlimited_state == 'unverified' %}<span class="tag" title="claimed by the source; limit checks have not confirmed it yet">unverified?</span>{% endif %}
-    {% if row.unlimited and row.unlimited_state == 'contradicted' %}<span class="tag conflict" title="observations show a numeric quota">quota found</span>{% endif %}
-    {% if row.conflict %}<span class="tag conflict">conflict</span>{% endif %}
-  </td>
-  <td class="dim" style="white-space:nowrap">{{ row.checked_at[5:16].replace('T', ' ') }}</td>
-  <td>{% if row.evidence_url %}<a href="{{ row.evidence_url }}" rel="noopener">source</a>{% else %}—{% endif %}</td>
-</tr>
+{% macro price(row) %}{% if row.subscription_price is not none %}${{ '%g' % row.subscription_price }}/mo{% elif row.input_price is not none and row.output_price is not none %}{% if row.input_price == 0 and row.output_price == 0 %}free{% else %}${{ '%g' % row.input_price }} / ${{ '%g' % row.output_price }}{% endif %}{% else %}—{% endif %}{% endmacro %}
+
+{% macro limits_cell(m) %}
+  {% if m.limits %}{% if m.limits_community %}<span class="tag" title="from a community catalog (cheahjs / Free LLM API Hub), not verified against the provider yet">community</span> {% endif %}{{ m.limits }}{% else %}—{% endif %}
+  {% if m.main.limits_detail %}<details><summary>proof</summary><div class="quote">
+    <form method="post" action="/verify/{{ m.main.offer_id }}" style="margin:4px 0"><input type="password" name="token" placeholder="token" size="8"><button type="submit">recheck</button></form>
+    {% for obs in m.main.limits_detail %}<div>{{ obs.metric }}: {{ obs.value_text or obs.value }} ({{ obs.confidence }}, {{ obs.checked_at }}){% if obs.source_url %} — <a href="{{ obs.source_url }}" rel="noopener">src</a>{% endif %}<br><span class="dim">“{{ obs.excerpt[:160] }}”</span></div>{% endfor %}
+  </div></details>{% endif %}
+{% endmacro %}
+
+{% macro provider_list(groups) %}
+{% for g in groups %}
+<details class="prov"{% if q or groups|length <= 3 %} open{% endif %}>
+  <summary>
+    <b>{{ g.name }}</b>
+    <span class="dim">{{ g.models|length }} model{% if g.models|length != 1 %}s{% endif %}{% for t, n in g.type_counts %} · {{ n }} {{ t.replace('_', ' ') }}{% endfor %}</span>
+    {% if g.unlimited %}<span class="tag unlimited">unlimited</span>{% endif %}
+    {% if g.limits %}<span class="plim">{{ g.limits }}</span>{% endif %}
+  </summary>
+  <div class="tablewrap">
+  <table>
+  <thead><tr><th>model / product</th><th>type</th><th class="num">price</th><th>limits</th><th>ends</th><th>marks</th><th>source</th></tr></thead>
+  <tbody>
+  {% for m in g.models %}{% set row = m.main %}
+  <tr>
+    <td><b>{{ row.model_id }}</b>{% if row.quality is not none %} <span class="dim" title="quality score">Q{{ '%.0f' % row.quality }}</span>{% endif %}
+      {% if row.product_name and row.product_name != row.model_id %}<span class="prod">{{ row.product_name }}</span>{% endif %}
+      {% if row.provider != g.name %}<span class="prod">via {{ row.provider }}</span>{% endif %}
+      {% if row.quote %}<details><summary>quote</summary><div class="quote">“{{ row.quote }}”</div></details>{% endif %}
+      {% if m.variants %}<details><summary>+{{ m.variants|length }} source{% if m.variants|length != 1 %}s{% endif %}</summary><div class="quote">
+        {% for v in m.variants %}<div>{{ v.provider }} · {{ v.product_name }} · {{ price(v) }}{% if v.community_limits %} · {{ v.community_limits[:80] }}{% endif %}{% if v.evidence_url %} — <a href="{{ v.evidence_url }}" rel="noopener">src</a>{% endif %}</div>{% endfor %}
+      </div></details>{% endif %}
+    </td>
+    <td>{{ row.offer_type.replace('_', ' ') }}</td>
+    <td class="num">{{ price(row) }}</td>
+    <td class="dim lim">{{ limits_cell(m) }}</td>
+    <td>{{ row.ends_at or '—' }}</td>
+    <td>
+      {% if row.is_new %}<span class="tag new">new</span>{% endif %}
+      {% if row.unlimited and row.unlimited_state == 'confirmed' %}<span class="tag unlimited">unlimited</span>{% endif %}
+      {% if row.unlimited and row.unlimited_state == 'unverified' %}<span class="tag" title="claimed by the source; limit checks have not confirmed it yet">unverified?</span>{% endif %}
+      {% if row.unlimited and row.unlimited_state == 'contradicted' %}<span class="tag conflict" title="observations show a numeric quota">quota found</span>{% endif %}
+      {% if row.conflict %}<span class="tag conflict">conflict</span>{% endif %}
+    </td>
+    <td>{% if row.evidence_url %}<a href="{{ row.evidence_url }}" rel="noopener">source</a>{% else %}—{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+  </table>
+  </div>
+</details>
 {% else %}
-<tr><td colspan="13" class="dim">nothing here yet</td></tr>
+<p class="dim">nothing here yet</p>
 {% endfor %}
-</tbody>
-</table>
-</div>
-<p class="dim" style="font-size:11px;margin-top:2px">limits: no mark = official docs, ✓ tested, ‡ corroborated, † user report, ⚡ conflicting</p>
 {% endmacro %}
 
 <h2>Coding agents &amp; subscriptions</h2>
-{{ offer_table(agents_rows) }}
+{{ provider_list(agents_groups) }}
 
 <h2>API access</h2>
-{{ offer_table(api_rows) }}
+{{ provider_list(api_groups) }}
+<p class="dim" style="font-size:11px;margin-top:6px">limits: no mark = official docs, ✓ tested, ‡ corroborated, † user report, ⚡ conflicting; “community” = community catalog, not yet verified</p>
 
 {% if ended_rows %}
 <h2>Recently ended</h2>

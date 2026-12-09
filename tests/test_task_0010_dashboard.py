@@ -53,10 +53,11 @@ def test_dashboard_renders_empty(tmp_path: Path) -> None:
 def test_dashboard_shows_failure_banner(tmp_path: Path) -> None:
     client, connection = make_client(tmp_path)
     run_id = create_run(connection, TriggerKind.MANUAL, AT, timedelta(seconds=100))
+    finished = (datetime.now(UTC) - timedelta(hours=1)).isoformat()
     connection.execute(
         "UPDATE runs SET state = 'failed', failure_code = 'budget_exceeded',"
-        " finished_at = '2026-12-05T12:00:00+00:00' WHERE id = ?",
-        (run_id,),
+        " finished_at = ? WHERE id = ?",
+        (finished, run_id),
     )
     connection.commit()
     response = client.get("/")
@@ -64,7 +65,7 @@ def test_dashboard_shows_failure_banner(tmp_path: Path) -> None:
     assert "failed" in response.text
     assert "budget_exceeded" in response.text
     assert "technical status" in response.text
-    assert "data as of 12-05 12:00 UTC" in response.text
+    assert f"data as of {finished[5:16].replace('T', ' ')} UTC" in response.text
     assert not any("\u0400" <= char <= "\u04ff" for char in response.text)
     connection.close()
 
